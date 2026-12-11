@@ -1777,6 +1777,6 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 if(PWA&&'launchQueue' in window)try{launchQueue.setConsumer(async p=>{for(const h of p.files||[]){try{const f=await h.getFile();importText(await f.text())}catch(e){}}})}catch(e){}
 }
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+<script>if("serviceWorker" in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!rl){rl=true;location.reload()}});addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update()})}).catch(()=>{}))}</script>
 </body>
 </html>
