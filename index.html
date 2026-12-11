@@ -326,6 +326,54 @@ textarea.notes{min-height:84px;resize:vertical;line-height:1.4}
 .dh{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .act.sm{min-height:36px;padding:0 10px;font-size:14px}
 .shprev{display:block;width:100%;max-width:360px;margin:12px auto 0;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+
+:root{--bg:light-dark(#f7f6f2,#131418);--card:light-dark(#ffffff,#1b1c21)}
+.top{padding:8px max(14px,calc((100% - 760px)/2)) 8px;background:var(--bg)}
+.tr{gap:8px}.hb{width:40px;height:40px;border-radius:12px}
+.trip h1{font-size:20px;letter-spacing:-.015em}
+#tripSub{margin:1px 0 0;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .ibtn{width:40px;height:40px;background:var(--card)}
+.budget{margin-top:6px}
+.bl{font-size:13px;gap:0 10px}.bl span:first-child{display:none}.bl b{font-size:16px}
+.bar{height:6px;margin-top:4px;border:0}
+#alertbar{margin-top:8px;padding:4px 4px 4px 10px;border-radius:12px;background:var(--vivt);color:var(--ink);border:1.5px solid var(--viv)}
+#alertbar>.i{color:var(--ink)}#alertbar b{font-size:14px}#alertbar small{font-size:12px}
+#alertbar button{min-height:34px;padding:0 10px;border-color:color-mix(in srgb,var(--ink) 25%,transparent);font-size:13px}
+.vars,.toolrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+.vars::-webkit-scrollbar,.toolrow::-webkit-scrollbar{display:none}
+.vars>*,.toolrow>*{flex:none}
+.vchip{min-height:36px;background:var(--card)}
+.toolrow .act{min-height:40px;background:var(--card)}
+.box{border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px -10px rgba(0,0,0,.18)}
+.act{background:var(--card)}
+body.athome .top,body.athome .tabs,body.athome #fab{display:none}
+.home{padding-top:max(14px,env(safe-area-inset-top,0px))}
+.hbar{display:flex;align-items:center;justify-content:space-between}
+.mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--viv);color:#1d1a10}
+.lang{display:flex;gap:2px;padding:3px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.lang button{min-width:40px;min-height:32px;border:0;border-radius:9px;background:none;font-size:13px;font-weight:600;color:var(--mut)}
+.lang button.on{background:var(--ink);color:var(--bg)}
+.hero{margin:26px 0 18px}
+.hero h1{margin:0;font-size:clamp(40px,11vw,60px);line-height:1.02;letter-spacing:-.035em;font-weight:700}
+.hero h1 span{background:linear-gradient(transparent 58%,var(--viv) 58%,var(--viv) 90%,transparent 90%);padding:0 4px;margin:0 -4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hero p{margin:14px 0 0;font-size:18px;line-height:1.4;color:var(--mut);max-width:30em}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feat{display:flex;flex-direction:column;gap:2px;padding:14px;border-radius:16px;background:var(--card);border:1.5px solid var(--line)}
+.feat .i{width:24px;height:24px;margin-bottom:6px}
+.feat b{font-size:16px;line-height:1.2}.feat span{font-size:13px;line-height:1.3;color:var(--mut)}
+.hnew{width:100%;justify-content:center;min-height:56px;margin:18px 0 6px;font-size:18px;border-radius:16px}
+.hh{margin:26px 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.tcard{position:relative;border-radius:18px;background:var(--card);border:1.5px solid var(--line);overflow:hidden;box-shadow:0 6px 18px -12px rgba(0,0,0,.25)}
+.tcard.cur{border-color:var(--ink)}
+.topen{display:block;width:100%;padding:0;border:0;background:none;text-align:left;color:inherit}
+.tban{position:relative;height:120px;background:var(--soft) center/cover;display:grid;place-items:stretch}
+.tban svg{width:100%;height:100%}
+.exb{position:absolute;left:10px;top:10px;padding:3px 9px;border-radius:99px;background:var(--ink);color:var(--bg);font-size:12px;font-weight:600}
+.tinfo{display:flex;flex-direction:column;padding:10px 52px 12px 14px}
+.tinfo b{font-size:18px;line-height:1.2}.tinfo span{font-size:13px;color:var(--mut)}
+.tmore{position:absolute;right:8px;bottom:10px;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.hfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffd23f"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cuaderno"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
@@ -345,7 +393,7 @@ textarea.notes{min-height:84px;resize:vertical;line-height:1.4}
 <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
 <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15 8.6a4 4 0 1 0 0 6.8M7.5 11h6M7.5 13.4h5"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z M5 17a3 3 0 0 1 3-3h11"/></symbol>
 <symbol id="i-stack" viewBox="0 0 24 24"><path d="M5 4h14v5H5zM5 15h14v5H5zM12 9v6"/></symbol>
 <symbol id="i-in" viewBox="0 0 24 24"><path d="M4 12h12M11 6l6 6-6 6M20 4v16"/></symbol>
@@ -370,13 +418,14 @@ textarea.notes{min-height:84px;resize:vertical;line-height:1.4}
 </svg>
 
 <header class="top">
-  <div class="tr"><button class="trip" id="tripBtn" aria-label="Cambiar de viaje o crear uno nuevo"><h1 id="tripName">Cuaderno de viaje</h1><p id="tripSub"></p></button>
+  <div class="tr"><button class="ibtn hb" id="homeBtn" aria-label="Página de inicio"><svg class="i"><use href="#i-home"/></svg></button><button class="trip" id="tripBtn" aria-label="Ajustes del viaje"><h1 id="tripName">Cuaderno de viaje</h1><p id="tripSub"></p></button>
   <button class="ibtn" id="pdfBtn" title="Compartir en PDF" aria-label="Compartir en PDF"><svg class="i"><use href="#i-share"/></svg></button>
   <button class="ibtn" id="undo" title="Deshacer" aria-label="Deshacer" disabled><svg class="i"><use href="#i-undo"/></svg></button></div>
   <button class="budget" id="budget" aria-label="Ver el presupuesto"></button>
   <div id="alertbar" role="alert"></div>
 </header>
 <main id="main">
+  <section class="view" id="v-inicio"><div class="page home" id="home"></div></section>
   <section class="view" id="v-viaje"><div class="page" id="viaje"></div></section>
   <section class="view" id="v-calendario"><div class="page" id="cal"></div></section>
   <section class="view" id="v-tareas"><div class="page" id="tareas"></div></section>
@@ -479,7 +528,7 @@ const D={
 'vivido':['done','przeżyte'],'hoy':['today','dziś'],'Cómo':['How','Jak'],
 'A las 8 iba casi vacío. El conductor saludaba a todo el barrio.':['At 8 it was almost empty. The driver greeted the whole neighbourhood.','O 8 był prawie pusty. Kierowca witał się z całą dzielnicą.'],'Ciudad de cuestas y azulejos. Volvería mañana.':['A city of hills and tiles. I’d go back tomorrow.','Miasto wzgórz i kafelków. Wróciłbym jutro.'],'Cola de 20 minutos que valió cada uno.':['A 20-minute queue, worth every minute.','20 minut w kolejce, warte każdej minuty.'],'Despegue con niebla, aterrizaje con sol.':['Took off in fog, landed in sunshine.','Start we mgle, lądowanie w słońcu.'],'Niebla entre las torres de colores. Parecía un decorado.':['Fog between the colourful towers. It looked like a film set.','Mgła między kolorowymi wieżami. Wyglądało jak dekoracja.'],'Seis mesas. Se apagaron las luces y cantó la dueña.':['Six tables. The lights went off and the owner sang.','Sześć stolików. Zgasły światła i zaśpiewała właścicielka.'],'Primer día. Dejamos las maletas y bajamos andando hasta el río.':['First day. We dropped the bags and walked down to the river.','Pierwszy dzień. Zostawiliśmy walizki i zeszliśmy pieszo nad rzekę.'],'Día lento. Mirador de Santa Luzia y siesta.':['Slow day. Santa Luzia viewpoint and a nap.','Spokojny dzień. Punkt widokowy Santa Luzia i sjesta.'],'El tren va junto al mar un buen rato. Oporto es más oscura y más bonita de lo que esperaba.':['The train runs along the sea for a good while. Porto is darker and prettier than I expected.','Pociąg długo jedzie wzdłuż morza. Porto jest ciemniejsze i ładniejsze, niż się spodziewałem.'],'Me duelen los pies de tanta cuesta.':['My feet hurt from all the hills.','Bolą mnie nogi od tych wzgórz.'],'Sintra merece dos días, apuntado para la próxima.':['Sintra deserves two days, noted for next time.','Sintra zasługuje na dwa dni, zapisane na następny raz.'],'En la estación de São Bento':['At São Bento station','Na stacji São Bento'],'Alfa Pendular, coche 4':['Alfa Pendular, carriage 4','Alfa Pendular, wagon 4'],'Mesa para 2':['Table for 2','Stolik dla 2 osób'],'Código en el correo':['Code in the email','Kod w mailu'],
 'El empedrado resbala con lluvia: mejor calzado con buena suela.':['The cobbles are slippery in the rain: wear shoes with good soles.','Bruk jest śliski w deszczu: lepiej buty z dobrą podeszwą.'],'El pan, las aceitunas o el queso que ponen al sentarte se cobran si los tocas.':['The bread, olives or cheese they bring when you sit down are charged if you touch them.','Chleb, oliwki czy ser podane na stół są płatne, jeśli ich dotkniesz.'],'La tarjeta Viva Viagem sirve para metro, tranvía y autobús.':['The Viva Viagem card works on metro, tram and bus.','Karta Viva Viagem działa w metrze, tramwaju i autobusie.'],'El terremoto de 1755 destruyó gran parte de la Baixa, reconstruida después en cuadrícula.':['The 1755 earthquake destroyed much of Baixa, later rebuilt on a grid.','Trzęsienie ziemi w 1755 zniszczyło dużą część Baixy, odbudowanej potem na planie siatki.'],'La cuenta, por favor':['The bill, please','Poproszę rachunek'],'Fresco y lluvioso.':['Cool and rainy.','Chłodno i deszczowo.'],'Mañanas frías.':['Cold mornings.','Zimne poranki.'],
-'Consultar el tiempo':['Check the weather','Sprawdź pogodę'],'Buscar dónde está':['Find where it is','Znajdź na mapie'],'Buscando…':['Searching…','Szukam…'],'Consultando…':['Checking…','Sprawdzam…'],'Tiempo consultado':['Weather checked','Pogoda sprawdzona'],'Situado en el mapa. Revísalo en la vista Mapa.':['Placed on the map. Check it in the Map view.','Umieszczono na mapie. Sprawdź w widoku Mapa.'],'No lo encontré. Sitúalo a mano.':['I couldn’t find it. Place it by hand.','Nie znalazłem. Wskaż ręcznie.'],'Media de años anteriores (Open-Meteo).':['Average of previous years (Open-Meteo).','Średnia z poprzednich lat (Open-Meteo).'],'Previsión (Open-Meteo).':['Forecast (Open-Meteo).','Prognoza (Open-Meteo).'],'Aeropuerto':['Airport','Lotnisko'],'España':['Spain','Hiszpania'],'Portugal':['Portugal','Portugalia'],
+'Consultar el tiempo':['Check the weather','Sprawdź pogodę'],'Buscar dónde está':['Find where it is','Znajdź na mapie'],'Buscando…':['Searching…','Szukam…'],'Consultando…':['Checking…','Sprawdzam…'],'Tiempo consultado':['Weather checked','Pogoda sprawdzona'],'Situado en el mapa. Revísalo en la vista Mapa.':['Placed on the map. Check it in the Map view.','Umieszczono na mapie. Sprawdź w widoku Mapa.'],'No lo encontré. Sitúalo a mano.':['I couldn’t find it. Place it by hand.','Nie znalazłem. Wskaż ręcznie.'],'Media de años anteriores (Open-Meteo).':['Average of previous years (Open-Meteo).','Średnia z poprzednich lat (Open-Meteo).'],'Previsión (Open-Meteo).':['Forecast (Open-Meteo).','Prognoza (Open-Meteo).'],'Página de inicio':['Home','Strona główna'],'Ajustes del viaje':['Trip settings','Ustawienia podróży'],'Nuevo viaje':['New trip','Nowa podróż'],'Crear':['Create','Utwórz'],'Ejemplo':['Example','Przykład'],'Lugares en cajas':['Places in boxes','Miejsca w kartach'],'El recorrido y lo que harás en cada sitio':['Your route and what you’ll do in each place','Trasa i plany w każdym miejscu'],'Lo previsto y lo gastado':['Planned and spent','Plan i wydatki'],'Fotos y notas de cada día':['Photos and notes for each day','Zdjęcia i notatki z każdego dnia'],'PDF e imágenes para tus amigos':['PDFs and images for your friends','PDF i obrazy dla znajomych'],'Planifica tu viaje lugar a lugar, controla lo que cuesta y guarda lo vivido.':['Plan your trip place by place, keep track of costs and save what you live.','Planuj podróż miejsce po miejscu, pilnuj kosztów i zapisuj wspomnienia.'],'Opción':['Option','Opcja'],'de viaje':['notebook','podróży'],'Cuaderno':['Travel','Notatnik'],'Aeropuerto':['Airport','Lotnisko'],'España':['Spain','Hiszpania'],'Portugal':['Portugal','Portugalia'],
 // ejemplo
 'Portugal en diciembre':['Portugal in December','Portugalia w grudniu'],'Tranvía 28 al amanecer':['Tram 28 at dawn','Tramwaj 28 o świcie'],'Fado en una tasca':['Fado in a tavern','Fado w tawernie'],'Atardecer en la playa':['Sunset on the beach','Zachód słońca na plaży'],'Cata de oporto':['Port wine tasting','Degustacja porto'],'Crucero de Régua a Pinhão':['Cruise from Régua to Pinhão','Rejs z Régua do Pinhão'],'Free tour por la Ribeira':['Free tour of Ribeira','Darmowa wycieczka po Ribeirze'],'Jardines del Palacio de Cristal':['Crystal Palace Gardens','Ogrody Pałacu Kryształowego'],'Quinta con vistas al río':['Quinta with river views','Quinta z widokiem na rzekę'],'Piso en la Ribeira':['Flat in Ribeira','Mieszkanie w Ribeirze'],'Casa en Alfama':['House in Alfama','Dom w Alfamie'],'Tasca en Alfama':['Tavern in Alfama','Tawerna w Alfamie'],'Bodega en Pinhão':['Winery in Pinhão','Winiarnia w Pinhão'],'Hotel en la Baixa':['Hotel in Baixa','Hotel w Baixie'],'Universidad y biblioteca Joanina':['University and Joanina Library','Uniwersytet i Biblioteka Joanina'],'Sardinas a la brasa':['Grilled sardines','Grillowane sardynki'],
 'Avisar al banco del viaje':['Tell the bank about the trip','Powiadom bank o podróży'],'Comprar la tarjeta Andante':['Buy the Andante card','Kup kartę Andante'],'Reservar coche de alquiler':['Book a rental car','Zarezerwuj wynajem auta'],'Reservar el crucero':['Book the cruise','Zarezerwuj rejs'],'Check-in online del vuelo de vuelta':['Online check-in for the return flight','Odprawa online na lot powrotny'],'Entradas compradas':['Tickets bought','Bilety kupione'],
@@ -754,7 +803,7 @@ function addPhotos(ref,files){const o=get(ref);if(!o||!files||!files.length)retu
 /* ---------- header ---------- */
 function renderTop(){const v=V(),r=range(v),b=budget(v);$('#tripName').textContent=T.name;
   let sub=v.name+(v.final?' (definitivo)':'');if(r){const a=pd(r.a),z=pd(r.b),days=nights(r.a,r.b)+1;sub+=` · ${a.getDate()}${a.getMonth()!==z.getMonth()?' '+MES[a.getMonth()]:''}–${z.getDate()} ${MES[z.getMonth()]} · `+(today>=r.a&&today<=r.b?`día ${nights(r.a,today)+1} de ${days}`:pl(days,'día','días'))}
-  $('#tripSub').innerHTML=esc(sub)+' · <u>tus viajes</u>';
+  $('#tripSub').textContent=sub;
   const cap=+T.cap||0,max=Math.max(b.total,cap,1);
   const nb=tasks().filter(k=>!k.done&&k.due&&k.due<=today).length;$('#tbadge').textContent=nb||'';$('#tbadge').hidden=!nb;
   $('#budget').innerHTML=`<div class="bl"><span>Presupuesto</span><b>${eur(b.total)}</b><span>${eur(b.spent)} gastado</span>${cap?(b.total>cap?`<span class="over">${eur(b.total-cap)} por encima del tope</span>`:`<span>quedan ${eur(cap-b.total)} de ${eur(cap)}</span>`):'<span>sin tope</span>'}</div><div class="bar"><i class="pv" style="width:${b.total/max*100}%"></i><i class="gs" style="width:${b.spent/max*100}%"></i>${cap?`<span class="cap" style="left:calc(${cap/max*100}% - 2px)"></span>`:''}</div>`;checkAlerts()}
@@ -789,8 +838,8 @@ function connHTML(v,a,b){const r=v.routes[rkey(a,b)];if(!r)return `<div class="c
 function varSum(v){const r=range(v),b=budget(v),n=noBedNights(v);return `${r?pl(nights(r.a,r.b)+1,'día','días'):'sin fechas'} · ${eur(b.total)}${n?` · <span class="w">${pl(n,'noche','noches')} sin alojamiento</span>`:''}`}
 function packCount(){let n=0,d=0;for(const p of T.prep||[]){n++;if(p.done)d++}for(const s of stops())for(const p of s.prep||[]){n++;if(p.done)d++}return {n,d}}
 function renderViaje(){const v=V(),st=v.stops,act=T.vars.filter(x=>!x.archived);const pc=packCount();
-  let h=`<div class="vars">${act.map(x=>`<button class="vchip ${x.id===v.id?'on':''}" data-var="${x.id}">${esc(x.name)}${x.final?' · definitivo':''}</button>`).join('')}${act.length<3?`<button class="vchip ghost" data-dupvar>${ic('copy')}Probar otra opción</button>`:''}<button class="linkbtn" data-vars>Gestionar</button></div><div class="vsum">${esc(v.name)}: ${varSum(v)}</div>
-  ${T.cover?`<div class="tcover" style="background-image:url(${T.cover})"><b>${esc(T.name)}</b></div>`:''}<div class="toolrow"><div class="seg2"><button class="${vmode==='cajas'?'on':''}" data-vmode="cajas">${ic('stack')}Cajas</button><button class="${vmode==='mapa'?'on':''}" data-vmode="mapa">${ic('map')}Mapa</button></div><button class="act" data-pack>${ic('bag')}Qué llevar${pc.n?` ${pc.d}/${pc.n}`:''}</button><button class="act" data-ia="_trip">${ic('spark')}IA del viaje</button>${gCount(T.guide)?`<button class="act" data-guide="_trip">Guía · ${gCount(T.guide)}</button>`:''}</div>`;
+  let h=`<div class="vars">${act.map(x=>`<button class="vchip ${x.id===v.id?'on':''}" data-var="${x.id}">${esc(x.name)}${x.final?' · definitivo':''}</button>`).join('')}${act.length<3?`<button class="vchip ghost" data-dupvar aria-label="Probar otra opción">${ic('plus')}Opción</button>`:''}<button class="vchip ghost" data-vars aria-label="Gestionar">${ic('stack')}</button></div><div class="vsum">${esc(v.name)}: ${varSum(v)}</div>
+  ${T.cover?`<div class="tcover" style="background-image:url(${T.cover})"><b>${esc(T.name)}</b></div>`:''}<div class="toolrow"><div class="seg2"><button class="${vmode==='cajas'?'on':''}" data-vmode="cajas">${ic('stack')}Cajas</button><button class="${vmode==='mapa'?'on':''}" data-vmode="mapa">${ic('map')}Mapa</button></div><button class="act" data-pack>${ic('bag')}Qué llevar${pc.n?` ${pc.d}/${pc.n}`:''}</button><button class="act" data-ia="_trip">${ic('spark')}IA</button>${gCount(T.guide)?`<button class="act" data-guide="_trip">Guía · ${gCount(T.guide)}</button>`:''}</div>`;
   if(vmode==='mapa'){const nol=st.filter(s=>s.lat==null);h+=`<div class="mapfig" id="mapfig"><svg id="tmap" role="img" aria-label="Mapa del itinerario"></svg></div>${nol.length?`<p class="small">Sin situar: ${nol.map(s=>`<button class="linkbtn" data-place="${s.id}">${esc(s.name)}</button>`).join(', ')}</p>`:''}`;$('#viaje').innerHTML=h;const m=$('#tmap');mro.disconnect();mro.observe(m);loadGeo();return}
   if(!st.length)h+=`<div class="welcome"><h3>¿Dónde empieza tu viaje?</h3><button class="act go" data-newstop>${ic('plus')}Añadir el punto de partida</button></div>`;
   else h+=st.map((s,i)=>boxHTML(v,s,i)+(i<st.length-1?connHTML(v,s,st[i+1]):'')).join('')+`<button class="endadd" data-newstop>${ic('plus')}Añadir otro lugar al final</button>`;
@@ -1506,9 +1555,32 @@ function fbPanel(){if(ed)commitEd();panel.dataset.mode='fb';
 const fbBody=()=>`Cuaderno de viaje · opinión\n\n${fbTxt}\n\n— ${navigator.userAgent.replace(/\s*\(.*?\)\s*/g,' ').slice(0,120)}`;
 function fbLink(){const a=$('#fbwa');if(a)a.href='https://wa.me/?text='+encodeURIComponent(fbBody())}
 
+/* ---------- inicio ---------- */
+function tripSum(t){const v=t.vars.find(x=>x.id===t.cv)||t.vars.find(x=>!x.archived)||t.vars[0];const r=range(v);const n=new Set(v.stops.map(s=>s.key)).size;return {v,r,n}}
+function routeSvg(v){const p=v.stops.filter(s=>s.lat!=null);if(!p.length)return '';const xs=p.map(s=>s.lon),ys=p.map(s=>s.lat);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const W=320,H=120,pad=24;const sx=x1-x0||1,sy=y1-y0||1,k=Math.min((W-2*pad)/sx,(H-2*pad)/sy);const ox=(W-sx*k)/2,oy=(H-sy*k)/2;const P=s=>[(ox+(s.lon-x0)*k).toFixed(1),(H-oy-(s.lat-y0)*k).toFixed(1)];
+  const pts=p.map(P);return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="var(--pos)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 7"/>${pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="${i===0||i===pts.length-1?6:4.5}" fill="${i===0?'var(--ink)':'#fff'}" stroke="var(--ink)" stroke-width="2.5"/>`).join('')}</svg>`}
+function tripCard(id){const t=DB.trips[id],{v,r,n}=tripSum(t),ex=id.startsWith('ejemplo');
+  return `<div class="tcard${id===DB.cur?' cur':''}"><button class="topen" data-open="${id}"><div class="tban"${t.cover?` style="background-image:url(${t.cover})"`:''}>${t.cover?'':routeSvg(v)}${ex?'<span class="exb">Ejemplo</span>':''}</div><div class="tinfo"><b>${esc(t.name)}</b><span>${[r?rangeTxt(r.a,r.b):'Sin fechas todavía',pl(n,'lugar','lugares')].join(' · ')}</span></div></button><button class="tmore" data-tset="${id}" aria-label="Ajustes del viaje">${ic('pen')}</button></div>`}
+function renderHome(){const ids=Object.keys(DB.trips),mine=ids.filter(i=>!i.startsWith('ejemplo')),exs=ids.filter(i=>i.startsWith('ejemplo'));
+  $('#home').innerHTML=`<div class="hbar"><span class="mark">${ic('book')}</span><div class="lang" role="group" aria-label="Idioma">${[['es','ES'],['en','EN'],['pl','PL']].map(([k,l])=>`<button data-lang="${k}" data-notr class="${LANG===k?'on':''}" aria-pressed="${LANG===k}">${l}</button>`).join('')}</div></div>
+  <section class="hero"><h1><span>Cuaderno</span> <span>de viaje</span></h1><p>Planifica tu viaje lugar a lugar, controla lo que cuesta y guarda lo vivido.</p></section>
+  <div class="feats">${[['stack','Lugares en cajas','El recorrido y lo que harás en cada sitio'],['coin','Presupuesto','Lo previsto y lo gastado'],['book','Diario','Fotos y notas de cada día'],['share','Compartir','PDF e imágenes para tus amigos']].map(([i,t,d])=>`<div class="feat">${ic(i)}<b>${t}</b><span>${d}</span></div>`).join('')}</div>
+  <button class="act go hnew" data-hnew>${ic('plus')}Nuevo viaje</button>
+  ${mine.length?`<h2 class="hh">Tus viajes</h2><div class="tgrid">${mine.map(tripCard).join('')}</div>`:''}
+  ${exs.length?`<h2 class="hh">Ejemplo</h2><div class="tgrid">${exs.map(tripCard).join('')}</div>`:''}
+  <div class="hfoot"><button class="act" data-himport>${ic('in')}Importar un viaje</button><button class="act" data-fb>${ic('pen')}Enviar opinión</button></div>`}
+function newTripPanel(){if(ed)commitEd();panel.dataset.mode='trips';panel.innerHTML=`<div class="ph"><b style="font-size:20px">Nuevo viaje</b><button class="ibtn" data-close aria-label="Cerrar">${ic('x')}</button></div><label class="fld"><span>Nombre del viaje</span><input class="inp" id="t-name"></label><button class="act go" id="tnew" style="margin-top:12px;width:100%;justify-content:center;min-height:50px">${ic('plus')}Crear</button>`;panel.classList.add('open');setTimeout(()=>{const i=$('#t-name');if(i)i.focus()},250)}
+$('#home').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lang){setLang(b.dataset.lang);return renderHome()}
+  if(b.dataset.open){if(b.dataset.open===DB.cur)return show('viaje');return switchTrip(b.dataset.open)}
+  if(b.dataset.tset){if(b.dataset.tset!==DB.cur)switchTrip(b.dataset.tset);return tripsPanel()}
+  if(b.hasAttribute('data-hnew'))return newTripPanel();
+  if(b.hasAttribute('data-himport'))return tripsPanel()});
+
 /* ---------- global events ---------- */
 document.addEventListener('click',e=>{const inMenu=e.target.closest('.menu,[data-menu]');if(menu&&!inMenu&&!e.target.closest('[data-mi]')){menu=null;renderViaje();if(!e.target.isConnected)return}
   if(e.target.closest('#panel')||!e.target.isConnected)return;
+  if(e.target.closest('#homeBtn'))return show('inicio');
   if(e.target.closest('#tripBtn'))return tripsPanel();
   if(e.target.closest('#budget'))return budgetPanel();
   if(e.target.closest('#pdfBtn'))return pdfPanel();
@@ -1568,10 +1640,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(ed)cancelEd();el
 $('#undo').onclick=undo;
 $('#fab').onclick=newStop;
 
-const VIEWS=['viaje','calendario','tareas','diario'];
-function show(v){if(!VIEWS.includes(v))v='viaje';view=v;document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.tab').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-current',b.dataset.v===v?'page':'false')});$('#fab').style.display=v==='viaje'?'':'none';
+const VIEWS=['inicio','viaje','calendario','tareas','diario'];
+function show(v){if(!VIEWS.includes(v))v='inicio';view=v;document.body.classList.toggle('athome',v==='inicio');if(v==='inicio'&&ed)commitEd();if(v==='inicio')closePanel();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.tab').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-current',b.dataset.v===v?'page':'false')});$('#fab').style.display=v==='viaje'?'':'none';if(v==='inicio')$('#fab').style.display='none';
   if(location.hash!=='#'+v)try{history.replaceState(null,'','#'+v)}catch(e){}renderView();$('#main').scrollTop=0;if(v==='calendario'){const t=$('.day.today');if(t)t.scrollIntoView({block:'start'})}}
-function renderView(){if(view==='viaje')renderViaje();if(view==='calendario')renderCal();if(view==='tareas')renderTasks();if(view==='diario'&&!(document.activeElement&&document.activeElement.dataset.j))renderDiary()}
+function renderView(){if(view==='inicio')renderHome();if(view==='viaje')renderViaje();if(view==='calendario')renderCal();if(view==='tareas')renderTasks();if(view==='diario'&&!(document.activeElement&&document.activeElement.dataset.j))renderDiary()}
 function renderAll(){renderTop();renderView()}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 function start(d){let db=d&&d.trips?d:null;if(!db){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.trips&&r.trips[r.cur])db=r}catch(e){}}
@@ -1580,7 +1652,7 @@ function start(d){let db=d&&d.trips?d:null;if(!db){try{const r=JSON.parse(localS
   if((db.v||3)<6){db.trips.ejemplo6=sample();db.trips.ejemplo6.name='Portugal en diciembre (ejemplo v6)';db.v=6}
   if(!db.trips[db.cur])db.cur=Object.keys(db.trips)[0];if(!db.cur){db.trips.ejemplo=sample();db.cur='ejemplo'}
   DB=db;T=DB.trips[DB.cur];try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}
-  window.claude?.hot?.snapshot?.(()=>DB);trStart();renderTop();show(location.hash.slice(1)||'viaje');loadGeo();if(!window.__alertTimer)window.__alertTimer=setInterval(checkAlerts,30000)}
+  window.claude?.hot?.snapshot?.(()=>DB);trStart();renderTop();show(location.hash.slice(1)||'inicio');loadGeo();if(!window.__alertTimer)window.__alertTimer=setInterval(checkAlerts,30000)}
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
