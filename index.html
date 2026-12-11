@@ -42,6 +42,8 @@ button{cursor:pointer}
 .bar .gs{background:var(--viv)}
 .bar .cap{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink)}
 main{position:relative;overflow:auto}
+.fab{transition:transform .2s,opacity .2s}.fab.hide{transform:translateY(160%);opacity:0;pointer-events:none}
+body.cmp #alertbar{display:none}body.cmp #tripSub{display:none}body.cmp .trip h1{font-size:20px}body.cmp .budget{margin-top:4px}
 .view{display:none}
 .view.on{display:block}
 .page{max-width:760px;margin:0 auto;padding:14px 16px 120px}
@@ -280,8 +282,8 @@ textarea.hand{width:100%;min-height:84px;border:0;border-bottom:1.5px solid var(
 .chip.task.done{border-color:var(--line);color:var(--mut);text-decoration:line-through}
 .bnote{margin:6px 0 2px;font-size:14px;font-style:italic;color:var(--mut);white-space:pre-line;position:relative}
 .box.done .bnote{color:inherit}
-.enote{display:block;font-size:13px;font-style:italic;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-textarea.notes{min-height:84px;resize:vertical;line-height:1.4}
+.enote{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;padding:4px 8px;border-left:3px solid var(--line);font-size:14px;line-height:1.4;color:var(--ink);opacity:.9;white-space:pre-line}
+textarea.notes{min-height:120px;resize:vertical;line-height:1.5;font-size:16px;padding:10px 12px;overflow:hidden}
 .mini-f>span{display:block;font-size:12px;color:var(--mut)}
 #alertbar{display:none;align-items:center;gap:8px;margin-top:10px;padding:6px 6px 6px 12px;border-radius:14px;background:var(--ink);color:var(--bg)}
 #alertbar.on{display:flex}
@@ -928,7 +930,7 @@ const panel=$('#panel');
 function stateSeg(o,ref){const st=ref[0]==='s';return `<div class="fld"><span>Estado</span><div class="state"><button data-st="idea" class="${!o.plan&&!o.done?'on':''}">${st?'Tentativo':'Idea'}</button><button data-st="plan" class="${o.plan&&!o.done?'on':''}">${st?'Confirmado':'Planificado'}</button><button data-st="done" class="${o.done?'on':''}">${ic('check')}Vivido</button></div></div>`}
 function prioSeg(o){return `<div class="fld"><span>Cuánto te importa</span><div class="seg">${[[3,'Imprescindible'],[2,'Me apetece'],[1,'Si da tiempo']].map(([v,l])=>`<button data-prio="${v}" class="${(o.prio||2)===v?'on':''}">${v===3?ic('heart'):''}${l}</button>`).join('')}</div></div>`}
 function diaryBlock(o,ref){return `<label class="fld"><span>Diario</span><textarea class="hand" data-k="diary">${esc(o.diary)}</textarea></label><div class="fld"><span>Fotos</span><div class="photos">${photosHTML(o,label(ref),true)}</div><label class="act" style="margin-top:10px">${ic('cam')}Añadir fotos<input type="file" accept="image/*" multiple data-ph="${ref}"></label></div>`}
-function notesBlock(o){return `<label class="fld"><span>Notas</span><textarea class="inp notes" data-k="note" rows="3">${esc(o.note)}</textarea></label>`}
+function notesBlock(o){return `<label class="fld"><span>Notas</span><textarea class="inp notes" data-k="note" rows="4">${esc(o.note)}</textarea></label>`}
 function tasksFld(ref){return `<div class="fld"><span>Tareas</span>${tasksOf(ref).map(k=>taskRow(k,{noTarget:1})).join('')}<button class="linkbtn" data-newtask="${ref}" style="min-height:36px">+ Añadir tarea</button></div>`}
 const FOOT=(isNew)=>`<div class="pfoot"><button class="act" data-cancel>Cancelar</button><button class="act go" data-save>${ic('check')}${isNew?'Añadir':'Guardar'}</button></div>`;
 let edNew=false,edMode='';
@@ -941,11 +943,11 @@ function openEd(ref,focus,snap){const o=get(ref);if(!o){if(ed)commitEd();return}
     ${o.ai?`<div class="disc">${ic('spark')}<span>Sugerido por IA, por verificar. <button class="linkbtn" data-aiok>Ya está verificado</button></span></div>`:''}
     ${KINDS[o.cat]?`<div class="fld"><span>${o.cat==='visita'?'Cómo':o.cat==='comida'?'Momento':o.cat==='traslado'?'Medio':'Qué tipo'}</span><div class="seg">${KINDS[o.cat].map(k=>`<button class="${o.kind===k?'on':''}" data-kind="${k}">${k}</button>`).join('')}</div></div>`:''}
     ${o.cat==='traslado'?(()=>{const eps=[['',s.name],...s.subs.map(b=>[b.id,b.name]),...s.exps.filter(x=>x.cat==='alojamiento').map(x=>[x.id,x.text||x.kind||'Alojamiento'])];const op=v=>eps.map(([id,l])=>`<option value="${id}" ${id===(v||'')?'selected':''}>${esc(l)}</option>`).join('');const st=stops(),nx=st[st.indexOf(s)+1];const nxo=nx?`<optgroup label="Siguiente lugar"><option value="next|">${esc(nx.name)}</option>${nx.subs.map(q=>`<option value="next|${q.id}">${esc(nx.name+' › '+q.name)}</option>`).join('')}</optgroup>`:'';return `<div class="fld"><div class="row2"><label class="mini-f"><span>Desde</span><select class="inp" data-xend="from">${op(o.from)}</select></label><label class="mini-f"><span>Hasta</span><select class="inp" data-xend="to">${op(o.to)}${nxo}</select></label></div></div>`})():`<label class="fld"><span>${TXT[o.cat]}</span><input class="inp" id="f-text" data-k="text" value="${esc(o.text)}" autocomplete="off"></label>`}
+    ${notesBlock(o)}
     ${o.cat==='alojamiento'?`<div class="fld"><div class="row2"><label class="mini-f"><span>Entrada</span><input class="inp" type="date" data-k="date" value="${o.date||''}"></label><label class="mini-f"><span>Salida</span><input class="inp" type="date" data-k="date2" value="${o.date2||''}"></label></div>${o.date&&o.date2&&o.date2>o.date?`<div class="loc">${pl(nights(o.date,o.date2),'noche','noches')}</div>`:`<div class="warn" style="margin-top:6px">${ic('warn')}<span>${!o.date||!o.date2?'Faltan las fechas de entrada y salida':'La salida es anterior a la entrada'}</span></div>`}</div>`:`<div class="fld"><div class="row2"><label class="mini-f"><span>Día</span><input class="inp" type="date" data-k="date" value="${o.date||''}"></label><label class="mini-f"><span>Hora inicio</span><input class="inp" type="time" data-k="time" value="${esc(o.time)}"></label><label class="mini-f"><span>Hora fin</span><input class="inp" type="time" data-k="time2" value="${esc(o.time2||'')}"></label></div></div>`}
     ${o.cat==='traslado'?`<div class="fld"><span>Duración</span><div class="row2" style="max-width:260px"><label class="mini-f"><span>h</span><input class="inp" type="number" min="0" inputmode="numeric" data-durh value="${o.dur!=null?Math.floor(o.dur/60):''}"></label><label class="mini-f"><span>min</span><input class="inp" type="number" min="0" max="59" inputmode="numeric" data-durm value="${o.dur!=null?o.dur%60:''}"></label></div></div>`:''}
     <div class="fld"><label class="mini-f" style="max-width:180px"><span>Coste</span><div class="money"><input class="inp" type="number" inputmode="decimal" min="0" step="1" data-k="cost" value="${o.cost??''}"></div></label></div>
     ${stateSeg(o,ref)}${o.cat==='traslado'?'':prioSeg(o)}
-    ${notesBlock(o)}
     <label class="fld"><span>Reserva</span><input class="inp" data-k="ref" value="${esc(o.ref)}" autocomplete="off"></label>
     ${expWarns(o).map(t=>`<div class="warn" style="margin-top:10px">${ic('warn')}${esc(t)}</div>`).join('')}
     ${tasksFld(ref)}
@@ -1631,9 +1633,8 @@ function tripCard(id){const t=DB.trips[id],{v,r,n}=tripSum(t),ex=id.startsWith('
 function renderHome(){const ids=Object.keys(DB.trips),mine=ids.filter(i=>!i.startsWith('ejemplo')),exs=ids.filter(i=>i.startsWith('ejemplo'));
   $('#home').innerHTML=`<div class="hbar"><span class="mark">${ic('book')}</span><div class="lang" role="group" aria-label="Idioma">${[['es','ES'],['en','EN'],['pl','PL']].map(([k,l])=>`<button data-lang="${k}" data-notr class="${LANG===k?'on':''}" aria-pressed="${LANG===k}">${l}</button>`).join('')}</div></div>
   <section class="hero"><h1><span>Cuaderno</span> <span>de viaje</span></h1><p>Planifica tu viaje lugar a lugar, controla lo que cuesta y guarda lo vivido.</p></section>
-  <div class="feats">${[['stack','Lugares en cajas','El recorrido y lo que harás en cada sitio'],['coin','Presupuesto','Lo previsto y lo gastado'],['book','Diario','Fotos y notas de cada día'],['share','Compartir','PDF e imágenes para tus amigos']].map(([i,t,d])=>`<div class="feat">${ic(i)}<b>${t}</b><span>${d}</span></div>`).join('')}</div>
-  <button class="act go hnew" data-hnew>${ic('plus')}Nuevo viaje</button>
-  ${mine.length?`<h2 class="hh">Tus viajes</h2><div class="tgrid">${mine.map(tripCard).join('')}</div>`:''}
+  ${mine.length?'':`<div class="feats">${[['stack','Lugares en cajas','El recorrido y lo que harás en cada sitio'],['coin','Presupuesto','Lo previsto y lo gastado'],['book','Diario','Fotos y notas de cada día'],['share','Compartir','PDF e imágenes para tus amigos']].map(([i,t,d])=>`<div class="feat">${ic(i)}<b>${t}</b><span>${d}</span></div>`).join('')}</div><button class="act go hnew" data-hnew>${ic('plus')}Nuevo viaje</button>`}
+  ${mine.length?`<button class="act go hnew" data-hnew>${ic('plus')}Nuevo viaje</button><h2 class="hh">Tus viajes</h2><div class="tgrid">${mine.map(tripCard).join('')}</div>`:''}
   ${exs.length?`<h2 class="hh">Ejemplo</h2><div class="tgrid">${exs.map(tripCard).join('')}</div>`:''}
   <div class="hfoot"><label class="act">${ic('in')}Abrir un archivo<input type="file" accept=".json,.txt,application/json,text/plain" id="himport" hidden></label><button class="act" data-prof="me">${ic('user')}Mi perfil</button><button class="act" data-fb>${ic('pen')}Enviar opinión</button></div>`}
 function newTripPanel(){if(ed)commitEd();panel.dataset.mode='trips';panel.innerHTML=`<div class="ph"><b style="font-size:20px">Nuevo viaje</b><button class="ibtn" data-close aria-label="Cerrar">${ic('x')}</button></div><label class="fld"><span>Nombre del viaje</span><input class="inp" id="t-name"></label><button class="act go" id="tnew" style="margin-top:12px;width:100%;justify-content:center;min-height:50px">${ic('plus')}Crear</button>`;panel.classList.add('open');setTimeout(()=>{const i=$('#t-name');if(i)i.focus()},250)}
@@ -1932,6 +1933,12 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||pan
   if(b.hasAttribute('data-chfile'))return chFile();if(b.hasAttribute('data-chread'))return chRead();if(b.hasAttribute('data-chapply'))return chApply()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-chat]');if(!b)return;e.stopPropagation();chPanel()},true);
 
+/* ---------- usabilidad: crecer textos, cabecera compacta ---------- */
+const GROW='textarea.notes,textarea.hand,textarea[data-gnote],textarea[data-pf],textarea[data-j]';
+function grow(t){if(!t||!t.isConnected||!t.matches(GROW))return;t.style.height='auto';t.style.height=Math.max(t.scrollHeight+3,t.classList.contains('hand')?84:120)+'px'}
+document.addEventListener('input',e=>grow(e.target),true);
+new MutationObserver(()=>requestAnimationFrame(()=>document.querySelectorAll('#panel '+GROW.split(',').join(',#panel ')).forEach(grow))).observe(document.getElementById('panel'),{childList:true});
+{let lastY=0;const M=document.getElementById('main');M.addEventListener('scroll',()=>{const y=M.scrollTop;document.body.classList.toggle('cmp',y>80);const f=document.getElementById('fab');if(f){if(y>lastY+6&&y>120)f.classList.add('hide');else if(y<lastY-6||y<120)f.classList.remove('hide')}lastY=y},{passive:true})}
 /* ---------- global events ---------- */
 document.addEventListener('click',e=>{const inMenu=e.target.closest('.menu,[data-menu]');if(menu&&!inMenu&&!e.target.closest('[data-mi]')){menu=null;renderViaje();if(!e.target.isConnected)return}
   if(e.target.closest('#panel')||!e.target.isConnected)return;
