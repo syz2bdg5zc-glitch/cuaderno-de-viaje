@@ -1184,10 +1184,11 @@ function renderCal(){const v=V(),r=range(v);let h=`<h2>Calendario</h2>`;
   $('#cal').innerHTML=h}
 
 /* ---------- diario ---------- */
-function entries(v){const out=[];v.stops.forEach((s,i)=>{if(s.done)out.push({ref:'s|'+s.id,ic:'pin',l:s.name,o:s,d:s.depart||s.arrive||s.doneAt});
-  for(const b of s.subs)if(b.done)out.push({ref:`b|${s.id}|${b.id}`,ic:'sub',l:b.name+' · '+s.name,o:b,d:(s.exps.find(e=>e.sub===b.id&&e.date)||{}).date||b.doneAt||s.arrive});
-  for(const e of s.exps)if(e.done)out.push({ref:'e|'+e.id,ic:e.cat,l:expLabel(e),o:e,d:e.date||e.doneAt||s.arrive,t:e.time});
-  const nx=v.stops[i+1],r=nx&&v.routes[rkey(s,nx)];if(r&&r.done)out.push({ref:'r|'+rkey(s,nx),ic:'ruta',l:`${r.mode}: ${s.name} → ${nx.name}`,o:r,d:r.date||r.doneAt,t:r.time})});return out.filter(x=>x.d)}
+const dday=(o,...c)=>{for(const x of c)if(x&&x<=today)return x;return o.doneAt&&o.doneAt<=today?o.doneAt:today};
+function entries(v){const out=[];v.stops.forEach((s,i)=>{if(s.done)out.push({ref:'s|'+s.id,ic:'pin',l:s.name,o:s,d:dday(s,s.depart,s.arrive)});
+  for(const b of s.subs)if(b.done)out.push({ref:`b|${s.id}|${b.id}`,ic:'sub',l:b.name+' · '+s.name,o:b,d:dday(b,(s.exps.find(e=>e.sub===b.id&&e.date)||{}).date,s.arrive)});
+  for(const e of s.exps)if(e.done)out.push({ref:'e|'+e.id,ic:e.cat,l:expLabel(e),o:e,d:dday(e,e.date,s.arrive),t:e.time});
+  const nx=v.stops[i+1],r=nx&&v.routes[rkey(s,nx)];if(r&&r.done)out.push({ref:'r|'+rkey(s,nx),ic:'ruta',l:`${r.mode}: ${s.name} → ${nx.name}`,o:r,d:dday(r,r.date),t:r.time})});return out.filter(x=>x.d)}
 const WXT=[['sol','Sol'],['nubes','Nubes'],['lluvia','Llovió'],['frio','Mucho frío'],['calor','Calor'],['viento','Viento']];
 function renderDiary(){const v=V(),r=range(v),en=entries(v);let h='';T.wxReal=T.wxReal||{};
   const cur=v.stops.find(s=>s.arrive&&s.depart&&today>=s.arrive&&today<=s.depart&&s.depart!==today)||v.stops.find(s=>(s.arrive===today||s.depart===today));
