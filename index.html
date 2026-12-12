@@ -631,6 +631,12 @@ body.athome .top,body.athome .tabs,body.athome #fab{display:none}
 .tidp{font:14px Outfit,system-ui,sans-serif;color:#17181c;min-width:180px}.tidp b{display:block;margin-bottom:4px}.tidp button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 0;border-top:1px solid #e3e3e6;color:#2f6fde;font:inherit}
 .tvc.tall{background:var(--viv);border-color:var(--ink);color:#1d1a10}.tvc.tall .tcm,.tvc.tall .tcf{color:#3b3520}
 /* diario como libro */
+.side{margin:14px 0 10px;padding:18px 16px 8px;border-radius:20px;background:var(--soft);border:1px solid var(--line)}
+.sdh span{font-size:12px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}.sdh h2{margin:2px 0 4px;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:30px;letter-spacing:-.01em}
+.sde{display:grid;gap:8px;padding:14px 0 6px;border-top:1px solid var(--line);margin-top:10px}.sde:first-of-type{border-top:0;margin-top:0}.sde .bkt{font-style:italic}
+.pgmin{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin-top:6px;padding:0 2px;border:0;border-top:1px solid var(--line);background:none;color:var(--mut);font-size:14px}.pgmin b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:20px;color:var(--mut)}.pgmin span{display:flex;align-items:center;gap:6px}.pgmin .i{width:15px;height:15px}
+.pgw{margin-top:8px;font-size:14px;color:var(--mut)}.chend{display:flex;margin-top:14px;color:var(--mut)}
+
 .dbar2{display:flex;align-items:center;gap:8px;margin:12px 0 6px}.dbar2 h2{flex:1;margin:0;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:30px;letter-spacing:-.01em}
 .chap{margin:16px 0 8px}
 .chc{position:relative;height:230px;border-radius:20px;overflow:hidden;background:#1d2635}.chc.np{height:130px;background:linear-gradient(165deg,#1d2635,#121721)}
@@ -2108,12 +2114,14 @@ const dWd=d=>{const x=pd(d);return capF(DIAL[x.getDay()])+' '+x.getDate()};
 const moments=()=>T.moments||(T.moments=[]);
 const mWords=t=>String(t||'').trim().split(/\s+/).filter(Boolean).length;
 function dHas(o){return !!((o.diary&&String(o.diary).trim())||(o.text&&String(o.text).trim()&&o.isM)||(o.photos||[]).length)}
-function bookDays(v){const r=range(v),set=new Set(),en=entries(v);
+function bookDays(v){const r=range(v),set=new Set(),en=entries(v);const inR=d=>!r||(d>=r.a&&d<=r.b);
   if(r)for(let d=r.a;d<=r.b&&d<=today;d=addD(d,1))set.add(d);
-  for(const x of en)if(x.d&&x.d<=today&&(!r||x.d>=r.a)&&x.ref[0]!=='s'&&x.ref[0]!=='b')set.add(x.d);
-  for(const m of moments())if(m.date)set.add(m.date);
-  for(const [d,t] of Object.entries(T.journal||{}))if(t&&String(t).trim()&&d<=today)set.add(d);
+  for(const x of en)if(x.d&&x.d<=today&&inR(x.d)&&x.ref[0]!=='s'&&x.ref[0]!=='b')set.add(x.d);
+  if(r)for(const m of moments())if(m.date&&inR(m.date))set.add(m.date);
+  for(const [d,t] of Object.entries(T.journal||{}))if(t&&String(t).trim()&&d<=today&&inR(d))set.add(d);
   return [...set].sort()}
+function sideMoments(v,w){const r=range(v);return moments().filter(m=>!r?w==='pre':w==='pre'?(!m.date||m.date<r.a):(m.date&&m.date>r.b)).sort((a,b)=>((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||'')))}
+const JOPEN=new Set();
 function dayStuff(v,d,en){const its=(en||entries(v)).filter(x=>x.d===d&&x.ref[0]!=='s'&&x.ref[0]!=='b'),ms=moments().filter(m=>m.date===d);
   const blocks=[...its.filter(x=>dHas(x.o)).map(x=>({ref:x.ref,o:x.o,l:x.l,t:x.t||'',ic:x.ic,m:false})),...ms.map(m=>({ref:'m|'+m.id,o:m,l:m.place||'Momento',t:m.time||'',m:true}))].sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));
   return {blocks,chips:its.filter(x=>!dHas(x.o)),j:(T.journal||{})[d]||''}}
@@ -2123,25 +2131,31 @@ function dBlock(b){const o=b.o,txt=b.m?o.text:o.diary,lk=b.m&&o.link&&get(o.link
   return `<article class="bk${b.m?' mo':''}"><div class="bkh"><span class="bkdot"></span><span>${b.m?'Momento':esc(b.l)}${b.t?' · '+esc(b.t):''}${b.m&&o.place?' · '+esc(o.place):''}${lk?' · '+esc(label(o.link)):''}</span></div>${dPhotos(o,b.ref)}${txt?`<p class="bkt">${esc(txt)}</p>`:''}<button class="linkbtn bke" data-dsh="${b.ref}">${ic('pen')}Editar</button></article>`}
 function dWx(d){const wr=(T.wxReal||{})[d]||[];const on=WXT.filter(([k])=>wr.includes(k)).map(x=>x[1]);
   return `<details class="pgwx"><summary>${on.length?esc(on.join(' · ')):'Añadir el tiempo'}</summary><div class="wxr">${WXT.map(([k,l])=>`<button class="${wr.includes(k)?'on':''}" data-wxr="${d}|${k}" aria-pressed="${wr.includes(k)}">${l}</button>`).join('')}</div></details>`}
-function dStay(v,d){const lv=v.stops.find(q=>q.depart===d&&q.dTime&&q.dTime>='15:00');return lv||stayAt(v,d)||v.stops[0]}
+function dStay(v,d){const st=v.stops,lv=st.find(q=>q.depart===d&&q.dTime&&q.dTime>='15:00');let s=lv||stayAt(v,d)||st[0];if(st.length>1&&s===st[0])s=st[1];if(st.length>2&&s===st.at(-1))s=st.at(-2);return s}
 function chapters(v,days){const out=[];for(const d of days){const s=dStay(v,d),L=out.at(-1);if(L&&L.s===s)L.days.push(d);else out.push({s,days:[d]})}return out}
 function chCover(v,ch,en){const s=ch.s;if((s.photos||[]).length)return {ref:'s|'+s.id,p:s.photos[0]};for(const d of ch.days){const st=dayStuff(v,d,en);for(const b of st.blocks)if((b.o.photos||[]).length)return {ref:b.ref,p:b.o.photos[0]}}return null}
 let RDY=null;
-function renderDiary(){const v=V(),r=range(v),en=entries(v);T.wxReal=T.wxReal||{};T.journal=T.journal||{};const days=bookDays(v);
+function sideHTML(v,w){const ms=sideMoments(v,w);if(!ms.length)return '';
+  return `<section class="side ${w}"><div class="sdh"><span>${w==='pre'?'Prólogo':'Epílogo'}</span><h2>${w==='pre'?'Antes de partir':'De vuelta'}</h2></div>${ms.map(m=>`<article class="sde"><div class="bkh"><span class="bkdot"></span><span>${m.date?esc(sd(m.date)):''}${m.time?' · '+esc(m.time):''}${m.place?' · '+esc(m.place):''}</span></div>${dPhotos(m,'m|'+m.id)}${m.text?`<p class="bkt">${esc(m.text)}</p>`:''}<button class="linkbtn bke" data-dsh="m|${m.id}">${ic('pen')}Editar</button></article>`).join('')}</section>`}
+function renderDiary(){const v=V(),r=range(v),en=entries(v);T.wxReal=T.wxReal||{};T.journal=T.journal||{};const days=bookDays(v),pre=sideHTML(v,'pre'),post=sideHTML(v,'post');
   const anyViv=en.some(x=>x.ref[0]==='e');
-  let h=`<div class="dbar2"><h2>Diario</h2>${days.length?`<button class="act" data-read>${ic('book')}Leer</button>`:''}${anyViv?`<button class="act" data-tour="viv" aria-label="Volver a recorrerlo en el mapa">${ic('map')}Recorrerlo</button>`:''}</div>`;
-  if(!days.length){h+=`<div class="welcome"><h3>El diario empieza el primer día del viaje</h3><p>${r?`El ${sd(r.a)} aparecerá aquí la primera página.`:'Pon fechas al viaje y aquí tendrás una página por día.'} Mientras, puedes guardar un momento con el botón «Momento».</p></div>`;$('#diary').innerHTML=h;return}
-  chapters(v,days).forEach((ch,ci)=>{const s=ch.s,cv=chCover(v,ch,en),a=ch.days[0],z=ch.days.at(-1);
+  let h=`<div class="dbar2"><h2>Diario</h2>${days.length||pre||post?`<button class="act" data-read>${ic('book')}Leer</button>`:''}${anyViv?`<button class="act" data-tour="viv" aria-label="Volver a recorrerlo en el mapa">${ic('map')}Recorrerlo</button>`:''}</div>`+pre;
+  if(!days.length&&!pre){h+=`<div class="welcome"><h3>Tu cuaderno del viaje</h3><p>Lo que escribas antes de salir irá al prólogo, «Antes de partir». ${r?`Desde el ${sd(r.a)} tendrás una página por día.`:'Cuando el viaje tenga fechas tendrás una página por día.'} Usa el botón «Momento».</p></div>`}
+  chapters(v,days).forEach((ch,ci)=>{const s=ch.s,cv=chCover(v,ch,en),a=ch.days[0],z=ch.days.at(-1),left=s.depart&&s.depart<today;
     h+=`<section class="chap"><div class="chc${cv?'':' np'}">${cv?`<button class="chimg" data-lb="${cv.ref}|0" aria-label="Ver la portada"><img src="${esc(photoSrc(cv.p))}" alt=""></button>`:''}<div class="chov"><span>Capítulo ${ci+1} · ${a===z?sd(a):sd(a)+' → '+sd(z)}</span><h2>${esc(s.name)}</h2></div><button class="chpost" data-postal="s|${s.id}" aria-label="Enviar una postal de ${esc(s.name)}">${POSTI}</button></div>
-      ${s.diary?`<p class="chin">${esc(s.diary)}</p><button class="linkbtn chl" data-dsh="s|${s.id}">${ic('pen')}Editar lo que escribiste de ${esc(s.name)}</button>`:`<button class="linkbtn chl" data-dsh="s|${s.id}">${ic('pen')}Escribe sobre tu estancia en ${esc(s.name)}</button>`}`;
-    for(const d of ch.days){const st=dayStuff(v,d,en),n=r&&d>=r.a?nights(r.a,d)+1:0,blank=!st.j.trim()&&!st.blocks.length;
-      h+=`<div class="pg${d===today?' today':''}" id="pg-${d}"><div class="pgh"><h3>${dWd(d)}</h3><span>${d===today?'Hoy':n?'Día '+n+' del viaje':sd(d)}</span><button class="ibtn sm" data-share="${d}" aria-label="Compartir el ${longD(d)}">${ic('share')}</button></div>${dWx(d)}
-        <textarea class="hand jtxt" data-j="${d}" placeholder="${blank?'Página en blanco. Escribe sobre este día…':'Escribe sobre este día…'}" aria-label="Diario del ${longD(d)}">${esc(st.j)}</textarea>
+      ${s.diary?`<p class="chin">${esc(s.diary)}</p><button class="linkbtn chl" data-dsh="s|${s.id}">${ic('pen')}Editar</button>`:''}`;
+    for(const d of ch.days){const st=dayStuff(v,d,en),n=r&&d>=r.a?nights(r.a,d)+1:0,has=!!(st.j.trim()||st.blocks.length),openJ=d===today||st.j.trim()||JOPEN.has(d);
+      if(!has&&!st.chips.length&&d!==today&&!JOPEN.has(d)){h+=`<button class="pgmin" data-jopen="${d}" id="pg-${d}"><b>${dWd(d)}</b><span>${ic('pen')}Escribir</span></button>`;continue}
+      h+=`<div class="pg${d===today?' today':''}" id="pg-${d}"><div class="pgh"><h3>${dWd(d)}</h3><span>${d===today?'Hoy':n?'Día '+n+' del viaje':sd(d)}</span>${has?`<button class="ibtn sm" data-share="${d}" aria-label="Compartir el ${longD(d)}">${ic('share')}</button>`:''}</div>${has||((T.wxReal||{})[d]||[]).length?dWx(d):''}
+        ${openJ?`<textarea class="hand jtxt" data-j="${d}" placeholder="Escribe sobre este día…" aria-label="Diario del ${longD(d)}">${esc(st.j)}</textarea>`:`<button class="linkbtn pgw" data-jopen="${d}">${ic('pen')}Escribir sobre este día</button>`}
         ${st.blocks.map(dBlock).join('')}
         ${st.chips.length?`<div class="pgdid"><span>${st.blocks.length?'También hiciste':'Lo que hiciste'}</span><div>${st.chips.map(x=>`<button class="didc" data-dsh="${x.ref}">${esc(x.l)}</button>`).join('')}</div></div>`:''}</div>`}
+    if(!s.diary&&left)h+=`<button class="linkbtn chl chend" data-dsh="s|${s.id}">${ic('pen')}Unas líneas sobre ${esc(s.name)}</button>`;
     h+=`</section>`});
+  h+=post;
   if(r&&today>r.b||T.closing&&Object.values(T.closing).some(Boolean))h+=closingHTML(v);
   $('#diary').innerHTML=h;$('#diary').querySelectorAll('textarea[data-j],textarea[data-cl]').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-jopen]');if(!b)return;e.stopPropagation();const d=b.dataset.jopen;JOPEN.add(d);renderDiary();setTimeout(()=>{const t=document.querySelector(`[data-j="${d}"]`);if(t){t.scrollIntoView({block:'center'});t.focus()}},60)},true);
 const CLQ=[['q1','¿Qué te llevas de este viaje?'],['q2','¿En qué cambió la idea que tenías del sitio?'],['q3','¿Qué le dirías a alguien que vaya por primera vez?']];
 function closingHTML(v){const c=T.closing||{},opts=[...entries(v).filter(x=>x.ref[0]!=='s'),...moments().map(m=>({ref:'m|'+m.id,l:(m.place||'Momento')+(m.date?' · '+sd(m.date):''),o:m}))];const k=c.keep&&get(c.keep);
   return `<section class="clos"><div class="clh"><span>Última página</span><h2>Antes de cerrar el cuaderno</h2><p>Escribe ahora, mientras todo está cerca. No hace falta contestar a todo.</p></div>
@@ -2149,16 +2163,16 @@ function closingHTML(v){const c=T.closing||{},opts=[...entries(v).filter(x=>x.re
     <label class="clq"><span>Un momento que no quieres perder</span>${k&&(k.photos||[]).length?`<img class="clk" src="${esc(photoSrc(k.photos[0]))}" alt="">`:''}<select class="inp" data-cl="keep"><option value="">Elige uno</option>${opts.map(x=>`<option value="${esc(x.ref)}"${c.keep===x.ref?' selected':''}>${esc(x.l)}</option>`).join('')}</select></label>
     <div class="clb"><button class="act go" data-read>${ic('book')}Leer el viaje entero</button><button class="act" data-tour="viv">${ic('map')}Volver a recorrerlo</button></div></section>`}
 /* hoja para escribir un momento o lo vivido */
-function dNew(){const v=V(),r=range(v);push();const d=r&&today>r.b?r.b:today;const m={id:uid('m'),isM:true,date:d,time:new Date().toTimeString().slice(0,5),place:'',text:'',photos:[],link:'',done:true,plan:true};moments().push(m);save();dSheet('m|'+m.id,true)}
+function dNew(){const v=V(),r=range(v);push();const d=today;const m={id:uid('m'),isM:true,date:d,time:new Date().toTimeString().slice(0,5),place:'',text:'',photos:[],link:'',done:true,plan:true};moments().push(m);save();dSheet('m|'+m.id,true)}
 function dSheet(ref,isNew){const o=get(ref);if(!o)return;if(ed)commitEd();closeStMenu&&closeStMenu();panel.dataset.mode='dsh';panel.dataset.ref=ref;panel.classList.remove('ontour');const isM=ref[0]==='m';
   let h=`<div class="ph"><b class="dshT">${isM?(isNew?'Un momento':'Momento'):esc(label(ref))}</b><button class="ibtn" data-close aria-label="Cerrar">${ic('x')}</button></div>`;
-  if(isM){const s=dStay(V(),o.date||today);const its=s?s.exps.filter(e=>e.cat!=='traslado'&&(e.done||e.plan)&&(!e.date||e.date===o.date)):[];
+  if(isM){const rr=range(V()),outR=rr&&o.date&&(o.date<rr.a||o.date>rr.b);const s=outR?null:dStay(V(),o.date||today);const its=s?s.exps.filter(e=>e.cat!=='traslado'&&(e.done||e.plan)&&(!e.date||e.date===o.date)):[];
     h+=`<div class="dshm"><label><span>Día</span><input class="inp" type="date" data-dsf="date" value="${esc(o.date||'')}"></label><label><span>Hora</span><input class="inp" type="time" data-dsf="time" value="${esc(o.time||'')}"></label></div>
       <label class="fld"><span>Dónde</span><input class="inp" data-dsf="place" value="${esc(o.place||'')}" placeholder="${s?esc(s.name)+', un mirador, una calle…':'Un mirador, una calle…'}"></label>`;
     var txt=o.text,its2=its}else{const x=entries(V()).find(e=>e.ref===ref);h+=`<p class="small">${esc([x&&x.d?longD(x.d):'',x&&x.t?x.t:''].filter(Boolean).join(' · '))}</p>`;var txt=o.diary}
   h+=`<div class="dshp">${(o.photos||[]).map((p,i)=>`<figure><img src="${esc(photoSrc(p))}" alt=""><button class="rm" data-dsrm="${i}" aria-label="Quitar foto">${ic('x')}</button></figure>`).join('')}<label class="dshadd">${ic('cam')}<span>Foto</span><input type="file" accept="image/*" multiple data-ph="${ref}"></label></div>
     <label class="fld"><span>${isM?'Qué pasó':ref[0]==='s'?'Cómo fue tu estancia':'Lo que quieras recordar'}</span><textarea class="dsht" data-dsf="${isM?'text':'diary'}" rows="5">${esc(txt||'')}</textarea></label>`;
-  if(isM)h+=`<label class="dshl"><span>Unir a algo del plan <em>(opcional)</em></span><select class="inp" data-dsf="link"><option value="">Ninguno</option>${(its2||[]).map(e=>`<option value="e|${e.id}"${o.link==='e|'+e.id?' selected':''}>${esc(expLabel(e))}</option>`).join('')}</select></label>`;
+  if(isM&&(its2||[]).length)h+=`<label class="dshl"><span>Unir a algo del plan <em>(opcional)</em></span><select class="inp" data-dsf="link"><option value="">Ninguno</option>${(its2||[]).map(e=>`<option value="e|${e.id}"${o.link==='e|'+e.id?' selected':''}>${esc(expLabel(e))}</option>`).join('')}</select></label>`;
   h+=`<div class="dshb"><button class="act go" data-close>Guardar en el diario</button>${isM&&!isNew?`<button class="act" data-dsdel>${ic('trash')}Borrar</button>`:''}</div>`;
   panel.innerHTML=h;panel.classList.add('open');panel.scrollTop=0;const ta=panel.querySelector('.dsht');if(ta&&isNew)setTimeout(()=>ta.focus(),250)}
 function dClean(){const ref=panel.dataset.ref;if(!ref||ref[0]!=='m')return;const o=get(ref);if(o&&!String(o.text||'').trim()&&!(o.photos||[]).length){T.moments=moments().filter(m=>m!==o);save()}}
@@ -2172,10 +2186,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-dsh],[data
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.cl)return;T.closing=T.closing||{};T.closing[t.dataset.cl]=t.value;save();if(t.tagName==='TEXTAREA'){t.style.height='auto';t.style.height=t.scrollHeight+2+'px'}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.cl==='keep'&&view==='diario')renderDiary()});
 /* modo lectura */
-function readPages(){const v=V(),en=entries(v),days=bookDays(v),pg=[];chapters(v,days).forEach((ch,ci)=>{let first=true;
+function readPages(){const v=V(),en=entries(v),days=bookDays(v),pg=[];if(sideMoments(v,'pre').length)pg.push({side:'pre'});chapters(v,days).forEach((ch,ci)=>{let first=true;
     for(const d of ch.days){const st=dayStuff(v,d,en);if(!st.j.trim()&&!st.blocks.length&&!(first&&ch.s.diary))continue;pg.push({d,ch,ci,st,intro:first?ch.s.diary:''});first=false}});
-  const c=T.closing||{};if(CLQ.some(([k])=>c[k]&&c[k].trim()))pg.push({close:true});return pg}
-function rdPage(p){const r=range(V());if(p.close){const c=T.closing||{};return `<div class="rdk"><span>Última página</span></div><h2>Antes de cerrar el cuaderno</h2>${CLQ.filter(([k])=>c[k]&&c[k].trim()).map(([k,q])=>`<h4>${q}</h4><p>${esc(c[k])}</p>`).join('')}`}
+  if(sideMoments(v,'post').length)pg.push({side:'post'});const c=T.closing||{};if(CLQ.some(([k])=>c[k]&&c[k].trim()))pg.push({close:true});return pg}
+function rdPage(p){const r=range(V());if(p.side){const ms=sideMoments(V(),p.side);return `<h2>${p.side==='pre'?'Antes de partir':'De vuelta'}</h2><p class="rdm">${p.side==='pre'?'Prólogo':'Epílogo'}</p>${ms.map(m=>`${m.date?`<h5>${esc(sd(m.date))}${m.place?' · '+esc(m.place):''}</h5>`:''}${(m.photos||[]).length?`<figure class="rdph" style="--r:-1deg"><img src="${esc(photoSrc(m.photos[0]))}" alt=""></figure>`:''}${m.text?`<p class="rdq">${esc(m.text)}</p>`:''}`).join('')}`}if(p.close){const c=T.closing||{};return `<div class="rdk"><span>Última página</span></div><h2>Antes de cerrar el cuaderno</h2>${CLQ.filter(([k])=>c[k]&&c[k].trim()).map(([k,q])=>`<h4>${q}</h4><p>${esc(c[k])}</p>`).join('')}`}
   const wr=((T.wxReal||{})[p.d]||[]).map(k=>(WXT.find(x=>x[0]===k)||[])[1]).filter(Boolean);
   const j=p.st.j.trim(),blk=p.st.blocks.map(b=>{const t=b.m?b.o.text:b.o.diary,ph=b.o.photos||[];return `${ph.length?`<figure class="rdph" style="--r:${(b.ref.length%5)-2}deg"><img src="${esc(photoSrc(ph[0]))}" alt=""><figcaption>${esc(b.m?(b.o.place||'Momento'):b.l)}${b.t?', '+esc(b.t):''}</figcaption></figure>`:''}${!ph.length&&!b.m?`<h5>${esc(b.l)}</h5>`:''}${t?`<p class="${b.m?'rdq':''}">${esc(t)}</p>`:''}`}).join('');
   return `${p.intro?`<p class="rdin">${esc(p.intro)}</p>`:''}<h2>${dWd(p.d)}</h2><p class="rdm">${esc([pd(p.d).getDate()+' de '+MESL[pd(p.d).getMonth()]+' de '+pd(p.d).getFullYear(),...wr].join(' · '))}</p>${j?`<p class="rdj">${esc(j)}</p>`:''}${blk}`}
@@ -2183,8 +2197,8 @@ function openRead(start){const pg=readPages();if(!pg.length)return toast('Escrib
   if(start==null){const t=pg.findIndex(p=>p.d===today);RDY.i=0}else RDY.i=start;
   const el=document.createElement('div');el.id='read';el.setAttribute('role','dialog');el.setAttribute('aria-label','Leer el diario');document.body.appendChild(el);
   let x0=null;el.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>60)rdGo(RDY.i+(dx<0?1:-1));x0=null},{passive:true});rdGo(RDY.i)}
-function rdGo(i){if(!RDY)return;const pg=RDY.pg;i=Math.max(0,Math.min(pg.length-1,i));RDY.i=i;const p=pg[i],el=$('#read');if(!el)return;const pr=pg[i-1],nx=pg[i+1],lab=q=>q?q.close?'Cierre':dWd(q.d):'';
-  el.innerHTML=`<div class="rdin2"><div class="rdtop"><button class="ibtn" data-rdclose aria-label="Salir de la lectura">${ic('x')}</button><span>${p.close?'Cierre':esc(p.ch.s.name)}</span><span>${i+1} / ${pg.length}</span></div><article class="rdpg">${rdPage(p)}</article>
+function rdGo(i){if(!RDY)return;const pg=RDY.pg;i=Math.max(0,Math.min(pg.length-1,i));RDY.i=i;const p=pg[i],el=$('#read');if(!el)return;const pr=pg[i-1],nx=pg[i+1],lab=q=>q?q.close?'Cierre':q.side?(q.side==='pre'?'Prólogo':'Epílogo'):dWd(q.d):'';
+  el.innerHTML=`<div class="rdin2"><div class="rdtop"><button class="ibtn" data-rdclose aria-label="Salir de la lectura">${ic('x')}</button><span>${p.close?'Cierre':p.side?(p.side==='pre'?'Prólogo':'Epílogo'):esc(p.ch.s.name)}</span><span>${i+1} / ${pg.length}</span></div><article class="rdpg">${rdPage(p)}</article>
     <div class="rdnav">${pr?`<button data-rdgo="${i-1}" aria-label="Página anterior">‹ ${esc(lab(pr))}</button>`:'<span></span>'}${nx?`<button data-rdgo="${i+1}" aria-label="Página siguiente">${esc(lab(nx))} ›</button>`:'<span></span>'}</div></div>`;el.scrollTop=0}
 function closeRead(){RDY=null;$('#read')?.remove()}
 
