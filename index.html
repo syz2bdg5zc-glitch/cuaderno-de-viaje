@@ -264,6 +264,9 @@ body.touring{overflow:hidden}
 .tcw{margin:4px 0 0 26px;font-size:12px;color:light-dark(#9a4a00,#ffb565)}
 .tcn{display:flex;gap:6px;align-items:flex-start;margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:13px;line-height:1.35}.tcn .i{width:16px;height:16px;margin-top:1px}.tcn.w{color:light-dark(#9a4a00,#ffb565);font-weight:600}
 .tcf{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--mut)}.tcf .linkbtn{font-size:14px;min-height:32px}
+.tseg{position:absolute;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 76px);z-index:3;display:flex;gap:2px;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--bg) 94%,transparent);border:1px solid var(--line);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.tseg button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:none;font-size:14px;font-weight:500;color:var(--ink)}.tseg button.on{background:var(--ink);color:var(--bg)}
+#tour .maplibregl-ctrl-bottom-left,#tour .maplibregl-ctrl-bottom-right{bottom:auto;top:calc(env(safe-area-inset-top,0px) + 124px)}
 .tpin{width:18px;height:18px;border-radius:50%;background:var(--res);border:3px solid #fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--res) 30%,transparent)}
 .tload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px}
 .ideasbtn{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;margin:8px 0 2px;padding:0 10px;border:1.5px dashed var(--idea);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:600;text-align:left}
@@ -992,13 +995,26 @@ function tourSteps(sc){const v=V(),st=v.stops,out=[];const pick=sc.k==='trip'?st
   return out}
 function tArc(a,b){const d=kmBetween(a,b);if(d<.05)return [[a.lon,a.lat]];const n=Math.min(48,Math.max(8,Math.round(d/5)));const mx=(a.lon+b.lon)/2,my=(a.lat+b.lat)/2,k=.18;const cx=mx-(b.lat-a.lat)*k,cy=my+(b.lon-a.lon)*k;const o=[];
   for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push([u*u*a.lon+2*u*t*cx+t*t*b.lon,u*u*a.lat+2*u*t*cy+t*t*b.lat])}return o}
-function tPad(){const car=$('#tcar'),bar=$('#tour .tbar');return {top:(bar?bar.getBoundingClientRect().bottom:70)+24,bottom:(car?car.offsetHeight:200)+24,left:40,right:40}}
+function tPad(){const car=$('#tcar'),bar=$('#tour .tseg')||$('#tour .tbar');return {top:(bar?bar.getBoundingClientRect().bottom:70)+24,bottom:(car?car.offsetHeight:200)+24,left:40,right:40}}
 function tBounds(pts){let a=180,b=90,c=-180,d=-90;for(const p of pts){a=Math.min(a,p.lon);b=Math.min(b,p.lat);c=Math.max(c,p.lon);d=Math.max(d,p.lat)}if(c-a<.01){a-=.01;c+=.01}if(d-b<.01){b-=.01;d+=.01}return [[a,b],[c,d]]}
 function tData(i){const T2=TOUR,pts=T2.pts,cur=T2.steps[i].pi;const done=[],all=[];for(let k=0;k<pts.length-1;k++){const seg=tArc(pts[k],pts[k+1]);all.push(...seg);if(cur!=null&&k<cur)done.push(...seg)}
   return {all:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:all.length>1?all:[[pts[0].lon,pts[0].lat],[pts[0].lon,pts[0].lat]]}},done:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:done.length>1?done:[[pts[0].lon,pts[0].lat],[pts[0].lon,pts[0].lat]]}},
     p:{type:'FeatureCollection',features:pts.map((q,k)=>({type:'Feature',properties:{st:cur==null?2:k<cur?0:k===cur?1:2},geometry:{type:'Point',coordinates:[q.lon,q.lat]}}))}}}
+const TMODES=[['mapa','Mapa'],['sat','Satélite'],['relieve','Relieve']];
+function tMode(){try{const m=localStorage.getItem('cv-maptype');return TMODES.some(x=>x[0]===m)?m:'mapa'}catch(e){return 'mapa'}}
+function tStyle(m){if(m==='sat')return {version:8,sources:{img:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Imágenes © Esri, Maxar, Earthstar Geographics'},lbl:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19,attribution:'Nombres © Esri'}},layers:[{id:'img',type:'raster',source:'img'},{id:'lbl',type:'raster',source:'lbl'}]};
+  if(m==='relieve')return {version:8,sources:{topo:{type:'raster',tiles:['a','b','c'].map(k=>`https://${k}.tile.opentopomap.org/{z}/{x}/{y}.png`),tileSize:256,maxzoom:17,attribution:'© OpenTopoMap (CC-BY-SA) · © OpenStreetMap'}},layers:[{id:'topo',type:'raster',source:'topo'}]};
+  return 'https://tiles.openfreemap.org/styles/positron'}
+function tAddLayers(map){if(!TOUR)return;const dt=tData(TOUR.i),sat=TOUR.mode==='sat';
+  map.addSource('t-all',{type:'geojson',data:dt.all});map.addSource('t-done',{type:'geojson',data:dt.done});map.addSource('t-pts',{type:'geojson',data:dt.p});
+  map.addLayer({id:'t-all',type:'line',source:'t-all',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':sat?'#ffffff':'#62656d','line-width':2.5,'line-dasharray':[1.5,2]}});
+  map.addLayer({id:'t-done',type:'line',source:'t-done',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':sat?'#ffd23f':'#2f6fde','line-width':4.5}});
+  map.addLayer({id:'t-pts',type:'circle',source:'t-pts',paint:{'circle-radius':['match',['get','st'],1,0,0,6,5],'circle-color':['match',['get','st'],0,sat?'#ffd23f':'#2f6fde','#ffffff'],'circle-stroke-color':['match',['get','st'],0,'#ffffff','#62656d'],'circle-stroke-width':2}})}
+function tSetMode(m){if(!TOUR)return;TOUR.mode=m;try{localStorage.setItem('cv-maptype',m)}catch(e){}document.querySelectorAll('#tour .tseg button').forEach(b=>{const on=b.dataset.tmode===m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const map=TOUR.map;if(!map||!TOUR.ready)return;map.setStyle(tStyle(m),{diff:false});map.once('style.load',()=>{if(TOUR&&TOUR.map===map)tAddLayers(map)})}
 function tourHTML(title){const st=TOUR.steps;return `<div id="tmapgl"><div class="tload">Cargando el mapa…</div></div>
   <div class="tbar"><button class="ibtn" data-tclose aria-label="Cerrar el recorrido">${ic('x')}</button><div class="tt"><b>${esc(title)}</b><span id="tcount">1 de ${st.length}</span></div><button class="ibtn" data-tprev aria-label="Anterior">${ic('up')}</button><button class="ibtn" data-tnext aria-label="Siguiente">${ic('down')}</button><button class="ibtn" data-tfit aria-label="Ver todo el recorrido">${ic('map')}</button></div>
+  <div class="tseg" role="group" aria-label="Tipo de mapa">${TMODES.map(([k,l])=>`<button data-tmode="${k}" class="${TOUR.mode===k?'on':''}" aria-pressed="${TOUR.mode===k}">${l}</button>`).join('')}</div>
   <div class="tcar" id="tcar">${st.map((x,i)=>`<article class="tcard${i?'':' on'}" data-ti="${i}"><div class="tch">${ic(x.icon==='traslado'?'ruta':x.icon)}<b>${esc(x.t)}</b></div><p class="tcm">${esc(x.meta)}</p>${!x.pos?'<p class="tcw">Sin ubicación: el mapa no se mueve</p>':x.approx?'<p class="tcw">Sin coordenadas propias: uso las del lugar</p>':''}${x.next?`<p class="tcn${x.warn?' w':''}">${ic(x.warn?'warn':'down')}<span>${esc(x.next)}</span></p>`:''}<div class="tcf"><span>${i+1} / ${st.length}</span><button class="linkbtn" data-topen="${x.ref}">Abrir</button></div></article>`).join('')}</div>`}
 async function openTour(code){const [k,id,d]=code.split('|');const sc={k,id,d};const steps=tourSteps(sc);
   if(!steps.length)return toast(k==='trip'?'Aún no hay lugares en el viaje':'No hay planes con fecha para recorrer');
@@ -1006,17 +1022,13 @@ async function openTour(code){const [k,id,d]=code.split('|');const sc={k,id,d};c
   if(!pts.length)return toast('Ningún plan tiene ubicación todavía. Añade coordenadas a los lugares.');
   closeStMenu();if(ed)commitEd();closeTour();
   const s=id&&stopById(id);const title=k==='trip'?'Recorrido · '+T.name:k==='stop'?'Recorrido · '+s.name:`${s.name} · ${DIAF[pd(d).getDay()]} ${pd(d).getDate()}`;
-  TOUR={sc,steps,pts,i:0,map:null,mk:null,ready:false};const o=document.createElement('div');o.id='tour';o.setAttribute('role','dialog');o.setAttribute('aria-label',title);o.innerHTML=tourHTML(title);document.body.appendChild(o);document.body.classList.add('touring');
+  TOUR={sc,steps,pts,i:0,map:null,mk:null,ready:false,mode:tMode()};const o=document.createElement('div');o.id='tour';o.setAttribute('role','dialog');o.setAttribute('aria-label',title);o.innerHTML=tourHTML(title);document.body.appendChild(o);document.body.classList.add('touring');
   const car=$('#tcar');let tm=null;car.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!TOUR)return;const c=car.scrollLeft+car.clientWidth/2;let best=0,bd=1e9;car.querySelectorAll('.tcard').forEach((el,j)=>{const dd=Math.abs(el.offsetLeft+el.offsetWidth/2-c);if(dd<bd){bd=dd;best=j}});if(best!==TOUR.i)tourGo(best,true)},110)},{passive:true});
   const T0=TOUR;const ok=navigator.onLine!==false&&await mlLoad();if(TOUR!==T0)return;
   if(!ok){closeTour();vmode='mapa';show('viaje');renderViaje();toast('Sin conexión al mapa detallado: te muestro el mapa simple');return}
-  let map;try{map=new maplibregl.Map({container:'tmapgl',style:'https://tiles.openfreemap.org/styles/positron',bounds:tBounds(pts),fitBoundsOptions:{padding:tPad(),maxZoom:13},attributionControl:{compact:true},pitchWithRotate:false,dragRotate:false})}catch(e){closeTour();vmode='mapa';show('viaje');renderViaje();toast('Este dispositivo no puede mostrar el mapa detallado');return}
+  let map;try{map=new maplibregl.Map({container:'tmapgl',style:tStyle(TOUR.mode),bounds:tBounds(pts),fitBoundsOptions:{padding:tPad(),maxZoom:13},attributionControl:{compact:true},pitchWithRotate:false,dragRotate:false})}catch(e){closeTour();vmode='mapa';show('viaje');renderViaje();toast('Este dispositivo no puede mostrar el mapa detallado');return}
   TOUR.map=map;map.touchZoomRotate.disableRotation();
-  map.on('load',()=>{if(!TOUR||TOUR.map!==map)return;$('#tmapgl .tload')?.remove();const dt=tData(0);
-    map.addSource('t-all',{type:'geojson',data:dt.all});map.addSource('t-done',{type:'geojson',data:dt.done});map.addSource('t-pts',{type:'geojson',data:dt.p});
-    map.addLayer({id:'t-all',type:'line',source:'t-all',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#8a8e97','line-width':2.5,'line-dasharray':[1.5,2]}});
-    map.addLayer({id:'t-done',type:'line',source:'t-done',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#2f6fde','line-width':4.5}});
-    map.addLayer({id:'t-pts',type:'circle',source:'t-pts',paint:{'circle-radius':['match',['get','st'],1,0,0,6,5],'circle-color':['match',['get','st'],0,'#2f6fde','#ffffff'],'circle-stroke-color':['match',['get','st'],0,'#ffffff','#62656d'],'circle-stroke-width':2}});
+  map.on('load',()=>{if(!TOUR||TOUR.map!==map)return;$('#tmapgl .tload')?.remove();tAddLayers(map);
     const el=document.createElement('div');el.className='tpin';TOUR.mk=new maplibregl.Marker({element:el});TOUR.ready=true;setTimeout(()=>{if(TOUR&&TOUR.map===map)tourGo(TOUR.i,true,true)},600)});
   map.on('error',()=>{})}
 function tourGo(i,fromScroll,force){if(!TOUR)return;const st=TOUR.steps;i=Math.max(0,Math.min(st.length-1,i));if(i===TOUR.i&&!force&&fromScroll)return;TOUR.i=i;const x=st[i];
@@ -1027,10 +1039,10 @@ function tourGo(i,fromScroll,force){if(!TOUR)return;const st=TOUR.steps;i=Math.m
     map.flyTo({center:[x.pos.lon,x.pos.lat],zoom:z,padding:tPad(),speed:.9,curve:1.6,essential:true})}}
 function tourFit(){if(!TOUR||!TOUR.map)return;TOUR.map.fitBounds(tBounds(TOUR.pts),{padding:tPad(),maxZoom:13,duration:1200})}
 function closeTour(){if(!TOUR&&!$('#tour'))return;try{TOUR&&TOUR.map&&TOUR.map.remove()}catch(e){}TOUR=null;$('#tour')?.remove();document.body.classList.remove('touring')}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-tour],[data-tclose],[data-tfit],[data-tprev],[data-tnext],[data-topen],[data-ti]');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tour],[data-tmode],[data-tclose],[data-tfit],[data-tprev],[data-tnext],[data-topen],[data-ti]');if(!b)return;
   if(b.dataset.tour!=null){e.preventDefault();e.stopPropagation();return openTour(b.dataset.tour)}
   if(!TOUR&&!b.closest('#tour'))return;e.stopPropagation();
-  if(b.hasAttribute('data-tclose'))return closeTour();if(b.hasAttribute('data-tfit'))return tourFit();
+  if(b.dataset.tmode)return tSetMode(b.dataset.tmode);if(b.hasAttribute('data-tclose'))return closeTour();if(b.hasAttribute('data-tfit'))return tourFit();
   if(b.hasAttribute('data-tprev'))return tourGo(TOUR.i-1);if(b.hasAttribute('data-tnext'))return tourGo(TOUR.i+1);
   if(b.dataset.topen){const r=b.dataset.topen;closeTour();return openEd(r)}
   if(b.dataset.ti!=null)return tourGo(+b.dataset.ti)},true);
