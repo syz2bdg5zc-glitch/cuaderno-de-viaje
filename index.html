@@ -1353,11 +1353,11 @@ function iaItems(o,s){const S=(v,n)=>typeof v==='string'?v.replace(/\s+/g,' ').t
   for(const r of A(o.ver)){const x=ob(r),n=S(x.nombre,120);if(!n||have.has(norm(n))||!ok('e',n))continue;const d=S(x.descripcion);it.push({sec:'ver',l:n,d,exp:{cat:'visita',kind:x.guiada===true?'Guiada':'Libre',text:n,note:[d,U(x.enlace)].filter(Boolean).join('\n'),cost:N(x.coste),prio:x.imprescindible===true?3:2}})}
   for(const r of A(o.comer)){const x=ob(r),n=S(x.nombre,120);if(!n||have.has(norm(n))||!ok('e',n))continue;const mo=KINDS.comida.find(k=>norm(k)===norm(x.momento))||'Comida';const p=S(x.pedir,200);it.push({sec:'comer',l:`${mo}: ${n}`,d:p?'Pedir: '+p:'',exp:{cat:'comida',kind:mo,text:n,note:[p?'Pedir: '+p:'',U(x.enlace)].filter(Boolean).join('\n'),cost:N(x.coste),prio:2}})}
   for(const r of A(o.planes)){const x=ob(r),n=S(x.nombre,120);if(!n||have.has(norm(n))||!ok('e',n))continue;const d=S(x.descripcion);it.push({sec:'planes',l:n,d,exp:{cat:/espect/i.test(S(x.tipo))?'espectaculo':'otro',kind:'',text:n,note:[d,U(x.enlace)].filter(Boolean).join('\n'),cost:N(x.coste),prio:2}})}
-  for(const r of A(o.platos)){const x=ob(r),n=S(x.nombre,120),d=S(x.descripcion,300);if(n&&ok('pl',n))it.push({sec:'platos',l:n,d,g:'platos',v:d?n+': '+d:n})}
+  for(const r of A(o.platos)){const x=ob(r),n=S(x.nombre,120),d=S(x.descripcion,900);if(n&&ok('pl',n))it.push({sec:'platos',l:n,d,g:'platos',v:d?n+': '+d:n})}
   for(const k of ['consejos','costumbres','historia'])for(const r of A(o[k])){const t=S(typeof r==='string'?r:ob(r).texto||ob(r).nombre);if(ok(k,t))it.push({sec:k,l:t,g:k,v:t})}
   for(const r of A(o.vocabulario)){const x=ob(r),es=S(x.es,80),lo=S(x.local,80),pr=S(x.pronunciacion||x.pron,80);if(es&&lo&&ok('v',es))it.push({sec:'vocabulario',l:`${es} — ${lo}${pr?' ('+pr+')':''}`,g:'vocab',v:{es,local:lo,pron:pr}})}
   for(const r of A(o.enlaces)){const x=ob(r),u=U(x.url),t=S(x.titulo,120)||u;if(u&&ok('l',u))it.push({sec:'enlaces',l:t,d:u,g:'enlaces',v:{t,url:u}})}
-  for(const r of A(o.llevar)){const t=S(typeof r==='string'?r:ob(r).nombre,120);if(t&&ok('p',t)&&!(s.prep||[]).some(p=>norm(p.t)===norm(t)))it.push({sec:'llevar',l:t,prep:t})}
+  for(const r of A(o.llevar)){const t=S(typeof r==='string'?r:ob(r).nombre,400);if(t&&ok('p',t)&&!(s.prep||[]).some(p=>norm(p.t)===norm(t)))it.push({sec:'llevar',l:t,prep:t})}
   return it}
 function iaPrevHTML(){if(!iaList)return '';if(!iaList.length)return `<div class="warn" style="margin-top:14px">${ic('warn')}<span>No hay sugerencias nuevas en esa respuesta.</span></div>`;
   let h='<h3 style="margin:22px 0 0">Elige qué añadir</h3>';for(const[k,l]of IASEC){const its=iaList.map((x,i)=>({x,i})).filter(o=>o.x.sec===k);if(!its.length)continue;
@@ -1929,7 +1929,7 @@ function chApply(){if(!chList)return;const pick=chList.filter((x,i)=>chSel.has(i
     else if(it.sec==='b'){const s=chStop(x.lugar,news);if(!s){skip++;continue}s.subs.push({id:uid('b'),name:chS(x.nombre,120),note:chS(x.notas),done:false,doneAt:null,diary:'',photos:[]});n++}
     else if(it.sec==='t'){let ref='';const sid=x.sobre;if(sid){const f=findExp(chId(sid,'e'));if(f)ref='e|'+f.e.id;else if(V().routes[chId(sid,'r')])ref='r|'+chId(sid,'r');else{const s=chStop(sid,news);if(s)ref='s|'+s.id}}
       tasks().push({id:uid('t'),t:chS(x.texto,200),due:chD(x.fecha),time:'',alert:null,done:false,doneAt:null,resv:x.reserva===true,ref,note:'',alerted:false});n++}
-    else if(it.sec==='p'){const s=x.lugar?chStop(x.lugar,news):null;const o=s||TRIPO;o.prep=o.prep||[];o.prep.push({id:uid('p'),t:chS(x.texto,200),done:false,ai:true});n++}
+    else if(it.sec==='p'){const s=x.lugar?chStop(x.lugar,news):null;const o=s||TRIPO;o.prep=o.prep||[];o.prep.push({id:uid('p'),t:chS(x.texto,400),done:false,ai:true});n++}
     else if(it.sec==='g'){const s=x.lugar?chStop(x.lugar,news):null;const o=s||TRIPO;if(!o.guide)o.guide=fixGuide({});o.guide.at=today;o.guide.consejos.push(chS(x.texto,400));n++}
     else if(it.sec==='x'){if(!TRIPO.guide)TRIPO.guide=fixGuide({});TRIPO.guide.notas=[TRIPO.guide.notas,'• '+it.v].filter(Boolean).join('\n');n++}}catch(err){skip++}}
   chList=null;chResp='';chSel=new Set();save();renderAll();chPanel();toast(pl(n,'cambio aplicado','cambios aplicados')+(skip?' · '+pl(skip,'no se pudo aplicar','no se pudieron aplicar'):''))}
