@@ -271,10 +271,10 @@ body.touring{overflow:hidden}
 .tcard.tday{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tcard.tday .tcm,.tcard.tday .tcf{color:color-mix(in srgb,var(--bg) 75%,transparent)}.tcard.tday b{font-size:18px}
 .tpin{width:18px;height:18px;border-radius:50%;background:var(--res);border:3px solid #fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--res) 30%,transparent)}
 .tload{position:absolute;inset:0;display:grid;place-items:center;color:var(--mut);font-size:15px}
-.box .exp.must{border-width:1.5px;border-color:var(--pos)}.box .exp.must.done{border-color:var(--viv)}.box .exp.must.idea{border-color:var(--idea)}.exp .more circle{fill:currentColor}
+.box .exp.must{border-width:1.5px;border-color:var(--pos)}.box .exp.must.done{border-color:var(--viv)}.box .exp.must.idea{border-color:var(--idea)}.exp .xmore circle{fill:currentColor}
 .exp .et small{display:flex;flex-wrap:wrap;align-items:center;gap:2px 4px}.exp .et small .cost{font-size:13px;margin-left:auto;padding-left:6px}
 .exp .enote{-webkit-line-clamp:1;margin-top:3px;padding:0 0 0 8px;font-size:13px}
-.exp .more{width:34px;height:34px}
+.exp .xmore{width:34px;height:34px}
 h2.bname{margin:0;display:flex;align-items:center;line-height:1.2;cursor:default}h2.bname:hover{background:none}
 .sub{position:relative;margin:10px 0 4px;padding:4px 6px 6px;border:1.5px solid var(--line);border-left-width:1.5px;border-radius:14px;background:var(--soft)}
 .sub.done{border-color:var(--viv)}.sub.open{background:var(--card)}
@@ -302,7 +302,7 @@ h2.bname{margin:0;display:flex;align-items:center;line-height:1.2;cursor:default
 .dbody{padding:10px 14px 12px;display:grid;gap:8px}
 .dtitle{display:flex;align-items:center;gap:8px}.dtitle b{flex:1;font-size:17px;line-height:1.25}
 .dnote{margin:0}
-.dgal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dgal button{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1/1;background:var(--soft)}.dgal img{width:100%;height:100%;object-fit:cover;display:block}.dgal .more{background:var(--ink);color:var(--bg);font-weight:700;font-size:16px}
+.dgal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.dgal button{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1/1;background:var(--soft)}.dgal img{width:100%;height:100%;object-fit:cover;display:block}.dgal .dmore{background:var(--ink);color:var(--bg);font-weight:700;font-size:16px}
 .dact{display:flex;justify-content:space-between;gap:8px}.dact .linkbtn{display:inline-flex;align-items:center;gap:6px;min-height:36px}
 .feel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:13px;color:var(--mut)}.dstar{color:#e5a400;font-weight:700}
 .fpill{min-height:32px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:13px;font-weight:600;color:var(--ink)}.fpill.f4,.fpill.f3{background:var(--viv);border-color:var(--viv);color:#1d1a10}.fpill.again.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -978,7 +978,7 @@ function parseCoord(t){t=String(t||'').trim().replace(/[′’]/g,"'").replace(/
 function coordFld(o){return `<label class="fld"><span>Coordenadas</span><input class="inp" data-coord value="${o.lat!=null&&o.lon!=null?o.lat+', '+o.lon:''}" autocomplete="off" spellcheck="false" data-notr></label>`}
 function expRow(e,s,q,ag){const tr=e.cat==='traslado';const meta=[e.cat==='visita'&&e.kind?'Visita '+e.kind.toLowerCase():e.cat==='alojamiento'?'Alojamiento':e.cat==='comida'?'':CAT[e.cat],e.cat==='alojamiento'?(e.date&&e.date2?(ag?'':`${sd(e.date)} → ${sd(e.date2)} · `)+pl(nights(e.date,e.date2),'noche','noches'):'sin fechas'):(!ag&&e.date?sd(e.date)+(e.time?' · '+tR(e):''):''),tr&&e.dur!=null?fmtDur(e.dur):'',!q&&!e.plan&&!e.done?'idea':'',e.also&&e.also.length?'también en '+e.also.map(id=>stopById(id)?.name).filter(Boolean).join(', '):''].filter(Boolean).join(' · ');
   const more=!!(e.web&&wUrl(e.web))||hasMap('e|'+e.id);
-  return `<div class="exp ${e.done?'done':e.plan?'':'idea'}${e.pin?' must':''}" data-ed="e|${e.id}">${ic(tr?modeIc(e.kind):e.cat)}<span class="et"><b>${esc(expLabel(e))}${e.ai?'<span class="aitag">IA</span>':''}${e.unplanned?'<span class="uptag">Imprevisto</span>':''}${prioB(e)}${e.ref&&!e.done?'<span class="stamp">Reservado</span>':''}</b><small>${tr?'':pinB('e|'+e.id,e)+starsB('e|'+e.id,e)}${esc(meta)}${e.cost?`<span class="cost">${eur(e.cost)}</span>`:''}</small>${e.note?`<span class="enote">${esc(e.note)}</span>`:''}</span>${tBadge('e|'+e.id)}${more?`<button class="mini more" data-more="e|${e.id}" aria-label="Enlace y mapa"><svg class="i"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>`:''}${q?`<button class="qp" data-qplan="e|${e.id}" aria-label="Planificar">${ic('cal')}</button>`:''}<button class="chk sm ${e.done?'on':''}" data-done="e|${e.id}" aria-label="Marcar como vivido">${ic('check')}</button></div>`}
+  return `<div class="exp ${e.done?'done':e.plan?'':'idea'}${e.pin?' must':''}" data-ed="e|${e.id}">${ic(tr?modeIc(e.kind):e.cat)}<span class="et"><b>${esc(expLabel(e))}${e.ai?'<span class="aitag">IA</span>':''}${e.unplanned?'<span class="uptag">Imprevisto</span>':''}${prioB(e)}${e.ref&&!e.done?'<span class="stamp">Reservado</span>':''}</b><small>${tr?'':pinB('e|'+e.id,e)+starsB('e|'+e.id,e)}${esc(meta)}${e.cost?`<span class="cost">${eur(e.cost)}</span>`:''}</small>${e.note?`<span class="enote">${esc(e.note)}</span>`:''}</span>${tBadge('e|'+e.id)}${more?`<button class="mini xmore" data-xmore="e|${e.id}" aria-label="Enlace y mapa"><svg class="i"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></button>`:''}${q?`<button class="qp" data-qplan="e|${e.id}" aria-label="Planificar">${ic('cal')}</button>`:''}<button class="chk sm ${e.done?'on':''}" data-done="e|${e.id}" aria-label="Marcar como vivido">${ic('check')}</button></div>`}
 /* ---------- agenda por días dentro de la caja ---------- */
 const ADO=new Set();const DIAF=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
 const hmM=t=>{const m=/^(\d{1,2})[:.h](\d{2})/.exec(String(t||'').trim());return m?(+m[1])*60+(+m[2]):null};
@@ -1112,12 +1112,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tour],[dat
   if(b.hasAttribute('data-tprev'))return tourGo(TOUR.i-1);if(b.hasAttribute('data-tnext'))return tourGo(TOUR.i+1);
   if(b.dataset.topen){const r=b.dataset.topen;closeTour();return openEd(r)}
   if(b.dataset.ti!=null)return tourGo(+b.dataset.ti)},true);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-xfold],[data-subfold],[data-more],[data-dmode],[data-feel],[data-feelclr],[data-again],[data-lb],[data-lbclose],[data-postal],[data-mi][data-sub]');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-xfold],[data-subfold],[data-xmore],[data-dmode],[data-feel],[data-feelclr],[data-again],[data-lb],[data-lbclose],[data-postal],[data-mi][data-sub]');if(!b)return;
   if(b.dataset.mi&&b.dataset.sub){SUBO.add(b.dataset.stop+'|'+b.dataset.sub);return}
   e.stopPropagation();e.preventDefault();
   if(b.dataset.xfold){const k=b.dataset.xfold,open=b.getAttribute('aria-expanded')==='true';if(open){FOLDO.delete(k);FOLDC.add(k)}else{FOLDO.add(k);FOLDC.delete(k)}return renderViaje()}
   if(b.dataset.subfold){const k=b.dataset.subfold;SUBO.has(k)?SUBO.delete(k):SUBO.add(k);if(menu===k)menu=null;return renderViaje()}
-  if(b.dataset.more)return moreMenu(b);
+  if(b.dataset.xmore)return moreMenu(b);
   if(b.dataset.dmode){dmode=b.dataset.dmode;return renderDiary()}
   if(b.dataset.feel){const i=b.dataset.feel.lastIndexOf('|'),o=get(b.dataset.feel.slice(0,i));if(!o)return;push();o.feel=+b.dataset.feel.slice(i+1);save();return renderDiary()}
   if(b.dataset.feelclr){const o=get(b.dataset.feelclr);if(!o)return;push();o.feel=0;save();return renderDiary()}
@@ -1131,7 +1131,7 @@ document.addEventListener('keydown',e=>{if(!TOUR)return;if(e.key==='Escape')clos
 const FOLDO=new Set(),FOLDC=new Set(),SUBO=new Set();
 function prepFold(s){const ps=s.prep||[];if(!ps.length)return '';const k='p|'+s.id,open=FOLDO.has(k),d=ps.filter(p=>p.done).length;return `<button class="foldbtn" data-xfold="${k}" aria-expanded="${open}">${ic('bag')}<span>Preparativos</span><span class="n">${d}/${ps.length}${d===ps.length?' · listo':''}</span>${ic('down')}</button>${open?`<div class="foldin">${prepHTML(s)}</div>`:''}`}
 function tasksFold(s){const ks=tasksOf('s|'+s.id).filter(k=>!k.done);if(!ks.length)return '';const k='t|'+s.id,urg=ks.filter(x=>x.due&&x.due<=today).length,open=FOLDO.has(k)||(urg>0&&!FOLDC.has(k));return `<button class="foldbtn${urg?' urg':''}" data-xfold="${k}" aria-expanded="${open}">${ic('task')}<span>Tareas</span><span class="n">${pl(ks.length,'pendiente','pendientes')}${urg?' · '+urg+' para hoy':''}</span>${ic('down')}</button>${open?tasksBox(s):''}`}
-function moreMenu(btn){const ref=btn.dataset.more,o=get(ref);if(!o)return;const m0=$('#stmenu');if(m0&&m0.dataset.ref===ref)return closeStMenu();closeStMenu();const web=o.web&&wUrl(o.web);
+function moreMenu(btn){const ref=btn.dataset.xmore,o=get(ref);if(!o)return;const m0=$('#stmenu');if(m0&&m0.dataset.ref===ref)return closeStMenu();closeStMenu();const web=o.web&&wUrl(o.web);
   if(hasMap(ref)){btn.dataset.maps=ref;mapMenu(btn);delete btn.dataset.maps}
   let m=$('#stmenu');if(!m){if(!web)return;m=document.createElement('div');m.id='stmenu';m.setAttribute('role','menu');m.dataset.ref=ref;m.dataset.t=Date.now();placeMenu(m,btn)}
   if(web){m.insertAdjacentHTML('afterbegin',`<a class="wlink" role="menuitem" href="${esc(web)}" target="_blank" rel="noopener noreferrer">${ic('link')}Abrir el enlace</a>`);placeMenu(m,btn)}}
@@ -1142,7 +1142,7 @@ function feelHTML(ref,o){const f=o.feel||0,pr=o.prio||0;const exp=pr?`<span>Espe
   if(f)return `<div class="feel">${exp}${exp?'<span aria-hidden="true">→</span>':''}<button class="fpill f${f}" data-feelclr="${ref}" aria-label="Valoración: ${FEEL[f-1][1]}. Tocar para cambiarla">${FEEL[f-1][1]}</button><button class="fpill again${o.again?' on':''}" data-again="${ref}" aria-pressed="${!!o.again}">${o.again?'Repetiría':'¿Repetirías?'}</button></div>`;
   return `<div class="feelq"><span>${exp?exp+' · ':''}¿Qué tal fue?</span><div class="fopts">${FEEL.map(([n,l])=>`<button data-feel="${ref}|${n}">${l}</button>`).join('')}</div></div>`}
 function dExp(x){const o=x.o,ph=o.photos||[],isR=x.ref[0]==='r'||o.cat==='traslado';
-  return `<article class="dexp">${ph.length?`<button class="dcover" data-lb="${x.ref}|0" aria-label="Ver las fotos de ${esc(x.l)}"><img src="${esc(photoSrc(ph[0]))}" alt=""></button>`:''}<div class="dbody"><div class="dtitle">${ic(x.ic==='traslado'?'ruta':x.ic)}<b>${esc(x.l)}</b><span class="small">${esc([dmode==='lugares'&&x.d?sd(x.d):'',x.t||''].filter(Boolean).join(' · '))}</span></div>${isR?'':feelHTML(x.ref,o)}${o.diary?`<p class="hand dnote">${esc(o.diary)}</p>`:''}${ph.length>1?`<div class="dgal">${ph.slice(1,4).map((p,i)=>`<button data-lb="${x.ref}|${i+1}"><img src="${esc(photoSrc(p))}" alt="Foto ${i+2} de ${esc(x.l)}"></button>`).join('')}${ph.length>4?`<button class="more" data-lb="${x.ref}|4">+${ph.length-4}</button>`:''}</div>`:''}<div class="dact"><button class="linkbtn" data-ed="${x.ref}" data-focus="diario">${ic('cam')}Fotos y notas</button>${isR?'':`<button class="linkbtn" data-postal="${x.ref}">${POSTI}Postal</button>`}</div></div></article>`}
+  return `<article class="dexp">${ph.length?`<button class="dcover" data-lb="${x.ref}|0" aria-label="Ver las fotos de ${esc(x.l)}"><img src="${esc(photoSrc(ph[0]))}" alt=""></button>`:''}<div class="dbody"><div class="dtitle">${ic(x.ic==='traslado'?'ruta':x.ic)}<b>${esc(x.l)}</b><span class="small">${esc([dmode==='lugares'&&x.d?sd(x.d):'',x.t||''].filter(Boolean).join(' · '))}</span></div>${isR?'':feelHTML(x.ref,o)}${o.diary?`<p class="hand dnote">${esc(o.diary)}</p>`:''}${ph.length>1?`<div class="dgal">${ph.slice(1,4).map((p,i)=>`<button data-lb="${x.ref}|${i+1}"><img src="${esc(photoSrc(p))}" alt="Foto ${i+2} de ${esc(x.l)}"></button>`).join('')}${ph.length>4?`<button class="dmore" data-lb="${x.ref}|4">+${ph.length-4}</button>`:''}</div>`:''}<div class="dact"><button class="linkbtn" data-ed="${x.ref}" data-focus="diario">${ic('cam')}Fotos y notas</button>${isR?'':`<button class="linkbtn" data-postal="${x.ref}">${POSTI}Postal</button>`}</div></div></article>`}
 function dPlaces(v,en){let h='';const fut=[];
   for(const s of v.stops){const its=en.filter(x=>x.ref!=='s|'+s.id&&findStopOf(x)===s).sort((a,b)=>((a.d||'')+(a.t||'99')).localeCompare((b.d||'')+(b.t||'99')));
     if(!its.length&&!s.done){fut.push(s);continue}
@@ -2062,7 +2062,7 @@ function setState(ref,k){const o=get(ref);if(!o)return;push();if(k==='done'){if(
 document.addEventListener('click',e=>{const m=$('#stmenu');if(!m)return;const p=e.target.closest('#stmenu [data-prset]');if(p){const ref=m.dataset.ref,o=get(ref);closeStMenu();e.stopPropagation();if(o){push();o.prio=+p.dataset.prset;save();renderAll();if(ed===ref)openEd(ref)}return}
   if(e.target.closest('#stmenu [data-qpok]')){e.stopPropagation();return qpDo(m)}
   const b=e.target.closest('#stmenu [data-stset]');if(b){const ref=m.dataset.ref,o=get(ref);e.stopPropagation();if(b.dataset.stset==='plan'&&o&&(ref[0]==='e'||ref[0]==='r')&&!o.plan&&!o.done&&!(ed===ref)){const a=document.querySelector(`[data-done="${CSS.escape(ref)}"]`);closeStMenu();if(a)return qpMenu(ref,a)}setState(ref,b.dataset.stset);closeStMenu();return}
-  if(e.target.closest('#stmenu'))return;if(!e.target.closest('[data-done],[data-stars],[data-qplan],[data-maps],[data-pin],[data-more]'))closeStMenu()},true);
+  if(e.target.closest('#stmenu'))return;if(!e.target.closest('[data-done],[data-stars],[data-qplan],[data-maps],[data-pin],[data-xmore]'))closeStMenu()},true);
 addEventListener('scroll',()=>{const m=$('#stmenu');if(m&&!m.dataset.qp&&Date.now()-(+m.dataset.t||0)>400)closeStMenu()},true);addEventListener('resize',closeStMenu);
 let upDay=null;
 function upPanel(d){if(ed)commitEd();upDay=d;panel.dataset.mode='up';const st=stops();const own=st.find(s=>s.arrive&&s.depart&&s.arrive<=d&&d<s.depart)||st.find(s=>s.arrive===d||s.depart===d)||st.filter(s=>(s.arrive||s.depart)&&(s.arrive||s.depart)<=d).at(-1)||st[0];
