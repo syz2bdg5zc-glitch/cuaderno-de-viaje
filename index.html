@@ -227,6 +227,25 @@ textarea.hand{width:100%;min-height:84px;border:0;border-bottom:1.5px solid var(
 .stars .i.f{fill:#e5a400;stroke:#e5a400;color:#e5a400}
 .stars.big{gap:6px;padding:4px 0;margin:0}.stars.big button{border:0;background:none;padding:4px;min-width:44px;min-height:44px;display:grid;place-items:center}.stars.big .i{width:30px;height:30px}
 .tags .stars,.inner>.stars{margin-left:6px}
+.ag{margin:8px 0 4px}
+.agchips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px}
+.agchip{flex:1 0 44px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;padding:4px 0;border-radius:12px;border:1.5px solid var(--line);background:var(--soft);font-size:12px;line-height:1.1;color:var(--mut)}
+.agchip b{font-size:17px;color:var(--ink)}.agchip.free{background:var(--bg);border-style:dashed}.agchip.w{border-color:#e38b2c}
+.agday{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:10px 0 4px;padding:4px 2px;border:0;border-bottom:1.5px solid var(--line);background:none;text-align:left;scroll-margin-top:12px}
+.agday .i{transition:transform .15s;color:var(--mut)}.agday[aria-expanded="false"] .i{transform:rotate(-90deg)}
+.agday b{font-size:16px;font-weight:700;flex:none}.agday span{flex:1;text-align:right;font-size:13px;color:var(--mut)}.agday span em{font-style:normal;color:light-dark(#9a4a00,#ffb565);font-weight:600}
+.agi{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center}
+.agt{font-size:13px;line-height:1.2;color:var(--mut);text-align:right}.agt b{display:block;color:var(--ink);font-weight:600}
+.agi>.exp{margin:4px 0}
+.aggap{margin:2px 0 2px 52px;padding:6px 10px;border:1.5px dashed var(--line);border-radius:10px;font-size:13px;line-height:1.35;color:var(--mut)}
+.aggap b{color:var(--ink);font-weight:600}.aggap .linkbtn{font-size:13px;min-height:32px;padding:0}
+.aggap.w{border-style:solid;border-color:#e38b2c;background:color-mix(in srgb,#e38b2c 10%,var(--bg));color:light-dark(#7a3f00,#ffc27a)}.aggap.w b{color:inherit}
+.aglbl{margin:6px 0 0 52px;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.aganc{display:flex;align-items:center;gap:8px;margin:4px 0;padding:6px 10px;min-height:40px;border-radius:10px;border:1.5px solid var(--res);font-size:14px;cursor:pointer}
+.agbar{position:relative;height:10px;margin:2px 0 8px;border-radius:99px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.agbar i{position:absolute;top:0;bottom:0;border-radius:99px;background:var(--pos)}.agbar i.r{background:var(--res)}.agbar i.w{background:#e38b2c}.agbar i.m{width:3px;background:var(--res)}
+.agsum{margin:-2px 0 6px;font-size:13px;color:var(--mut)}
+.agsub{font-weight:600}.agrest{margin:14px 0 2px;font-size:14px;font-weight:700}
 .ideasbtn{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;margin:8px 0 2px;padding:0 10px;border:1.5px dashed var(--idea);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:600;text-align:left}
 .ideasbtn .i{transition:transform .15s}.ideasbtn[aria-expanded="true"] .i{transform:rotate(180deg)}
 .ideasbtn .n{color:var(--mut);font-weight:500}
@@ -886,6 +905,51 @@ function parseCoord(t){t=String(t||'').trim().replace(/[′’]/g,"'").replace(/
   const v=m.slice(0,2).map(q=>{let x=parseFloat(q[1].replace(',','.'));const hh=(q[2]||'').toUpperCase();if(/[SWO]/.test(hh))x=-Math.abs(x);return {x,hh}});return /[EWO]/.test(v[0].hh)&&/[NS]/.test(v[1].hh)?ok(v[1].x,v[0].x):ok(v[0].x,v[1].x)}
 function coordFld(o){return `<label class="fld"><span>Coordenadas</span><input class="inp" data-coord value="${o.lat!=null&&o.lon!=null?o.lat+', '+o.lon:''}" autocomplete="off" spellcheck="false" data-notr></label>`}
 function expRow(e,s,q){return `<div class="exp ${e.done?'done':e.plan?'':'idea'}${e.pin?' must':''}" data-ed="e|${e.id}">${ic(e.cat==='traslado'?modeIc(e.kind):e.cat)}<span class="et"><b>${esc(expLabel(e))}${e.ai?'<span class="aitag">IA</span>':''}${e.unplanned?'<span class="uptag">Imprevisto</span>':''}${prioB(e)}${e.ref&&!e.done?'<span class="stamp">Reservado</span>':''}</b><small>${e.cat==='traslado'?'':pinB('e|'+e.id,e)+starsB('e|'+e.id,e)}${esc([e.cat==='visita'&&e.kind?'Visita '+e.kind.toLowerCase():e.cat==='alojamiento'?'Alojamiento':e.cat==='comida'?'':CAT[e.cat],e.cat==='alojamiento'?(e.date&&e.date2?`${sd(e.date)} → ${sd(e.date2)} · ${pl(nights(e.date,e.date2),'noche','noches')}`:'sin fechas'):e.date?sd(e.date)+(e.time?' · '+tR(e):''):'',e.cat==='traslado'&&e.dur!=null?fmtDur(e.dur):'',!q&&!e.plan&&!e.done?'idea':'',e.also&&e.also.length?'también en '+e.also.map(id=>stopById(id)?.name).filter(Boolean).join(', '):''].filter(Boolean).join(' · '))}</small>${e.note?`<span class="enote">${esc(e.note)}</span>`:''}</span>${e.web?wLink(e.web):''}${hasMap('e|'+e.id)?mapB('e|'+e.id):''}${tBadge('e|'+e.id)}${e.cost?`<span class="cost">${eur(e.cost)}</span>`:''}${q?`<button class="qp" data-qplan="e|${e.id}" aria-label="Planificar">${ic('cal')}</button>`:''}<button class="chk sm ${e.done?'on':''}" data-done="e|${e.id}" aria-label="Marcar como vivido">${ic('check')}</button></div>`}
+/* ---------- agenda por días dentro de la caja ---------- */
+const ADO=new Set();const DIAF=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const hmM=t=>{const m=/^(\d{1,2})[:.h](\d{2})/.exec(String(t||'').trim());return m?(+m[1])*60+(+m[2]):null};
+const mHM=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
+function agPos(e,s){if(!e)return null;if(e.lat!=null&&e.lon!=null)return e;const b=e.sub&&s.subs.find(x=>x.id===e.sub);return b&&b.lat!=null&&b.lon!=null?b:null}
+function agTravel(a,b,s){const p=agPos(a,s),q=agPos(b,s);if(!p||!q)return null;const d=kmBetween(p,q);if(d<.3)return {m:0};const walk=d<2;return {m:Math.max(5,Math.round(d*1.3/(walk?4.5:40)*60/5)*5),walk}}
+function agendaHTML(s){const live=e=>e.plan||e.done;
+  const ev=s.exps.filter(e=>live(e)&&e.date&&e.cat!=='alojamiento');const beds=s.exps.filter(e=>live(e)&&e.cat==='alojamiento'&&e.date);
+  if(!ev.length&&!beds.length)return null;
+  const ds=[...ev.map(e=>e.date),...beds.flatMap(e=>[e.date,e.date2].filter(Boolean))].sort();
+  let a=s.arrive||ds[0],b=s.depart&&s.depart>=a?s.depart:ds[ds.length-1];if(b<a)b=a;
+  const days=[];for(let d=a;d<=b&&days.length<62;d=addD(d,1))days.push(d);for(const d of ds)if(!days.includes(d))days.push(d);days.sort();
+  const ids=new Set([...ev,...beds].map(e=>e.id));
+  const subN=e=>{const x=e.sub&&s.subs.find(q=>q.id===e.sub);return x&&x.name?x.name:''};
+  const row=e=>{let h=expRow(e,s);const sn=subN(e);if(sn)h=h.replace('<small>','<small><span class="agsub">'+esc(sn)+'</span> · ');return h};
+  const pct=m=>Math.max(0,Math.min(100,(m-360)/960*100)).toFixed(1);
+  let chips='',body='';
+  for(const d of days){
+    const its=ev.filter(e=>e.date===d);const seq=[];
+    for(const e of beds.filter(e=>e.date2===d)){const t=hmM(e.time2);seq.push({k:'out',e,st:t,en:t,o:-1})}
+    for(const e of its){const st=hmM(e.time);let en=hmM(e.time2);if(st!=null&&en==null&&e.cat==='traslado'&&e.dur!=null)en=st+e.dur;if(en!=null&&st!=null&&en<st)en=null;seq.push({k:'e',e,st,en,o:0})}
+    for(const e of beds.filter(e=>e.date===d)){const t=hmM(e.time);seq.push({k:'in',e,st:t,en:t,o:1})}
+    const untimed=seq.filter(x=>x.st==null&&x.k==='e');
+    const timed=seq.filter(x=>x.st!=null||x.k!=='e').sort((x,y)=>(x.st??(x.o<0?-1:2000))-(y.st??(y.o<0?-1:2000))||x.o-y.o);
+    let html='',free=0,warn=0,bar='';
+    if(untimed.length)html+=`<div class="aglbl">Cuando quieras</div>`+untimed.map(x=>`<div class="agi"><div class="agt">—</div>${row(x.e)}</div>`).join('');
+    let prev=null;
+    for(const x of timed){
+      if(prev){const pe=prev.k==='e'?prev.en:prev.st;if(pe!=null&&x.st!=null){const g=x.st-pe,t=agTravel(prev.e,x.e,s);
+        if(g<0){warn++;html+=`<div class="aggap w"><b>Se solapan ${fmtDur(-g)}</b> · ${mHM(x.st)} empieza antes de acabar lo anterior</div>`;bar+=`<i class="w" style="left:${pct(x.st)}%;width:${(pct(pe)-pct(x.st)).toFixed(1)}%"></i>`}
+        else if(t&&t.m>g){warn++;html+=`<div class="aggap w"><b>Muy justo</b> · ${mHM(pe)} → ${mHM(x.st)}<br>${g?fmtDur(g)+' libres':'Sin margen'}, pero ≈ ${fmtDur(t.m)} ${t.walk?'a pie':'en coche'}. Llegarías ${fmtDur(t.m-g)} tarde.</div>`;bar+=`<i class="w" style="left:${pct(pe)}%;width:${Math.max(.8,pct(x.st)-pct(pe)).toFixed(1)}%"></i>`}
+        else if(g>=15){free+=g-(t?t.m:0);html+=`<div class="aggap"><b>${fmtDur(g)} libres</b> · ${mHM(pe)} → ${mHM(x.st)}${t&&t.m?`<br>≈ ${fmtDur(t.m)} ${t.walk?'a pie':'en coche'} · <b>${fmtDur(g-t.m)} netas</b>`:''}</div>`}
+        else if(t&&t.m)html+=`<div class="aggap">≈ ${fmtDur(t.m)} ${t.walk?'a pie':'en coche'} hasta lo siguiente</div>`}}
+      if(x.k==='out'){html+=`<div class="agi"><div class="agt">${x.st!=null?`<b>${mHM(x.st)}</b>`:''}Salida</div><div class="aganc" data-ed="e|${x.e.id}">${ic('out')}<span>Check-out · ${esc(x.e.text||'Alojamiento')}</span></div></div>`;if(x.st!=null)bar+=`<i class="m" style="left:${pct(x.st)}%"></i>`}
+      else if(x.k==='in'){html+=`<div class="agi"><div class="agt">${x.st!=null?`<b>${mHM(x.st)}</b>`:''}Entrada</div>${row(x.e)}</div>`;if(x.st!=null)bar+=`<i class="m" style="left:${pct(x.st)}%"></i>`}
+      else{html+=`<div class="agi"><div class="agt"><b>${mHM(x.st)}</b>${x.en!=null?mHM(x.en):''}</div>${row(x.e)}</div>`;const en=x.en??x.st+60;bar+=`<i class="${x.e.ref||x.e.pin?'r':''}" style="left:${pct(x.st)}%;width:${Math.max(1.5,pct(en)-pct(x.st)).toFixed(1)}%"></i>`}
+      prev=x}
+    const last=timed.length?timed[timed.length-1]:null,le=last?(last.en??(last.k==='e'?null:last.st)):null;
+    if(last&&last.k!=='out'&&le!=null&&le<21*60)html+=`<div class="aggap">Libre desde las <b>${mHM(le)}</b></div>`;
+    const n=its.length;if(!n&&!timed.length&&!untimed.length)html+=`<div class="aggap" style="margin-left:0;text-align:center"><b>Todo el día libre</b><br><button class="linkbtn" data-menu="${s.id}">+ Añadir algo</button></div>`;
+    const sum=[n?pl(n,'plan','planes'):timed.some(x=>x.k==='in')?'Llegada':timed.some(x=>x.k==='out')?'Salida':'Día libre',free>=15?fmtDur(free)+' libres':'',warn?`<em>⚠ ${pl(warn,'aviso','avisos')}</em>`:''].filter(Boolean).join(' · ');
+    const key=s.id+'|'+d,fold=ADO.has(key),x=pd(d);
+    chips+=`<button class="agchip${n||timed.length?'':' free'}${warn?' w':''}" data-dayjump="${key}"><span>${DIA[x.getDay()]}</span><b>${x.getDate()}</b></button>`;
+    body+=`<button class="agday" id="ag-${s.id}-${d}" data-dayfold="${key}" aria-expanded="${!fold}">${ic('down')}<b>${DIAF[x.getDay()]} ${x.getDate()}</b><span>${sum}</span></button>`+(fold?`<div class="agbar" aria-hidden="true">${bar}</div>`:html)}
+  return {ids,h:`<div class="ag">${days.length>1?`<div class="agchips">${chips}</div>`:''}${body}</div>`}}
 function menuHTML(s,subId){const it=(k,icn,t,cls)=>`<button data-mi="${k}" data-stop="${s.id}"${subId?` data-sub="${subId}"`:''}${cls?` class="${cls}"`:''}>${ic(icn)}${t}</button>`;
   if(subId)return `<div class="menu" role="menu">${it('comida','comida','Comida')}${it('visita','visita','Visita guiada o libre')}${it('espectaculo','espectaculo','Espectáculo')}${it('otro','otro','Otra experiencia')}<hr>${it('ruta','ruta','Ruta desde aquí')}${it('editsub','pen','Editar este lugar interno')}</div>`;
   return `<div class="menu" role="menu">${it('before','up','Lugar antes de '+esc(s.name))}${it('sub','sub','Lugar dentro de '+esc(s.name))}${it('after','down','Lugar después de '+esc(s.name))}<hr>${it('arrive','in','Fecha de llegada')}${it('depart','out','Fecha de partida')}${it('wx','sun','Tiempo previsto')}<hr>${it('comida','comida','Comida')}${it('visita','visita','Visita guiada o libre')}${it('espectaculo','espectaculo','Espectáculo')}${it('alojamiento','alojamiento','Alojamiento')}${it('otro','otro','Otra experiencia')}<hr>${it('prep','bag','Preparativo')}${it('task','task','Tarea')}${it('ia','spark','Ideas con tu IA')}${it('clone','copy','Volver aquí más tarde')}${it('send','share','Enviar este lugar')}<hr>${it('edit','pen','Estado, valoración y más')}${s.pin?'':it('del','trash','Eliminar este lugar','dz')}</div>`}
@@ -899,12 +963,13 @@ function boxHTML(v,s,i){const st=v.stops,w=warnings(v,s,i);const own=s.exps.filt
   let d='';if(s.arrive)d+=`<button class="dch" data-ed="s|${s.id}" data-focus="arrive">${ic('in')}<span>Llegas <b>${sd(s.arrive)}</b>${s.aTime?' · '+esc(s.aTime):''}</span></button>`;if(s.depart)d+=`<button class="dch" data-ed="s|${s.id}" data-focus="depart">${ic('out')}<span>Sales <b>${sd(s.depart)}</b>${s.dTime?' · '+esc(s.dTime):''}</span></button>`;
   if(s.arrive&&s.depart&&s.depart>=s.arrive){const n=nights(s.arrive,s.depart);d+=`<span class="dch n">${n?pl(n,'noche','noches')+' · '+pl(n+1,'día','días'):'De paso'}</span>`}
   if(!s.arrive&&!s.depart)d+=`<span class="dch n">Sin fechas todavía</span>`;d+=wxChip(s);
+  const AG=s.done&&!openB.has(s.id)?null:agendaHTML(s),AGI=AG?AG.ids:new Set();
   const head=`<article class="box ${s.done?'done':''} ${s.plan?'conf':'tent'}${s.pin?' must':''}" data-stop="${s.id}">${bgMap(s)}<div class="bh">${s.pin?'':`<button class="hdl" data-drag="stop" aria-label="Arrastrar para cambiar el orden">${ic('grip')}</button>`}<button class="bpin ${s.pin?'on':''}" data-pin="s|${s.id}" aria-label="${s.pin?'Fijado':'Fijar'}" aria-pressed="${!!s.pin}">${ic('tack')}</button><input class="bname" data-sname="${s.id}" value="${esc(s.name)}" aria-label="Nombre del lugar"><div class="bicons"><span class="bic">${cats.map(c=>`<span title="${CAT[c]}">${ic(c)}</span>`).join('')}</span>${s.web?wLink(s.web):''}${mapB('s|'+s.id)}<button class="ebtn" data-ed="s|${s.id}" aria-label="Editar ${esc(s.name)}">${ic('pen')}</button></div><button class="chk ${s.done?'on':''}" data-done="s|${s.id}" aria-label="Marcar el lugar como vivido">${ic('check')}</button></div>
   <div class="inner">${i===0?'<span class="tag">Inicio</span>':i===st.length-1&&st.length>1?'<span class="tag">Final</span>':''}${twins.length>1?`<span class="tag">${nth+1}.ª vez en ${esc(s.name)}</span>`:''}${s.unplanned?'<span class="tag uptag">Imprevisto</span>':''}${s.done?'':s.plan?'<span class="tag">Confirmado</span>':'<span class="tag tent">Tentativo</span>'}${starsB('s|'+s.id,s)}${prioB(s)}<div class="dates">${d}</div>${s.note?`<p class="bnote">${esc(s.note)}</p>`:''}`;
   if(s.done&&!openB.has(s.id))return head+`<div class="fold"><span>Vivido${s.exps.length?' · '+pl(s.exps.length,'experiencia','experiencias'):''}${s.subs.length?' · '+pl(s.subs.length,'lugar dentro','lugares dentro'):''}${stopSub(s)?' · '+eur(stopSub(s)):''}</span><button data-unfold="${s.id}">Ver detalle</button></div></div></article>`;
   return head+`${w.map(x=>`<div class="warn">${ic('warn')}<span>${esc(x.t)}</span>${x.sort?'<button data-sortdates>Ordenar por fechas</button>':''}${x.bed?`<button data-mi="alojamiento" data-stop="${s.id}">Añadir alojamiento</button>`:''}</div>`).join('')}
-  ${expBlock(own,s,s.id)}
-  <div class="subs" data-subs="${s.id}">${s.subs.map(b=>`<div class="sub ${b.done?'done':''}" data-subid="${b.id}"><div class="sh"><button class="hdl" data-drag="sub" aria-label="Arrastrar sublugar">${ic('grip')}</button><input class="sname" data-subname="${s.id}|${b.id}" value="${esc(b.name)}" aria-label="Nombre del sublugar">${b.name||b.lat!=null?mapB('b|'+s.id+'|'+b.id):''}<span style="position:relative"><button class="mini" data-menu="${s.id}|${b.id}" aria-label="Añadir a ${esc(b.name)}">${ic('plus')}</button>${menu===s.id+'|'+b.id?menuHTML(s,b.id):''}</span><button class="chk sm ${b.done?'on':''}" data-done="b|${s.id}|${b.id}" aria-label="Marcar sublugar como vivido">${ic('check')}</button></div>${expBlock(s.exps.filter(e=>e.sub===b.id),s,s.id+'|'+b.id)}</div>`).join('')}</div>
+  ${AG?AG.h+(own.some(e=>!AGI.has(e.id)&&(e.plan||e.done))?'<div class="agrest">Sin programar</div>':''):''}${expBlock(own.filter(e=>!AGI.has(e.id)),s,s.id)}
+  <div class="subs" data-subs="${s.id}">${s.subs.map(b=>`<div class="sub ${b.done?'done':''}" data-subid="${b.id}"><div class="sh"><button class="hdl" data-drag="sub" aria-label="Arrastrar sublugar">${ic('grip')}</button><input class="sname" data-subname="${s.id}|${b.id}" value="${esc(b.name)}" aria-label="Nombre del sublugar">${b.name||b.lat!=null?mapB('b|'+s.id+'|'+b.id):''}<span style="position:relative"><button class="mini" data-menu="${s.id}|${b.id}" aria-label="Añadir a ${esc(b.name)}">${ic('plus')}</button>${menu===s.id+'|'+b.id?menuHTML(s,b.id):''}</span><button class="chk sm ${b.done?'on':''}" data-done="b|${s.id}|${b.id}" aria-label="Marcar sublugar como vivido">${ic('check')}</button></div>${expBlock(s.exps.filter(e=>e.sub===b.id&&!AGI.has(e.id)),s,s.id+'|'+b.id)}</div>`).join('')}</div>
   ${refs.map(({e,o})=>`<div class="ref" data-ed="e|${e.id}">${ic('link')}${esc(expLabel(e))} · está en la caja de ${esc(o.name)}, no suma aquí</div>`).join('')}
   ${prepHTML(s)}${tasksBox(s)}${gCount(s.guide)||(s.guide&&s.guide.notas)?`<button class="gbtn" data-guide="${s.id}">${ic('spark')}Guía${gCount(s.guide)?' · '+gCount(s.guide):''}</button>`:''}
   <div class="bfoot"><span style="position:relative"><button class="addbtn" data-menu="${s.id}" aria-expanded="${menu===s.id}">${ic('plus')}Añadir</button>${menu===s.id?menuHTML(s):''}</span><span class="subt">${s.done?`<button class="linkbtn" data-fold="${s.id}">Plegar</button> · `:''}${stopSub(s)?`Subtotal <b>${eur(stopSub(s))}</b>`:''}</span></div></div></article>`}
@@ -1738,7 +1803,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-pin],[data
   if(b.dataset.maps){const m=$('#stmenu');if(m&&m.dataset.ref===b.dataset.maps&&m.querySelector('a'))return closeStMenu();return mapMenu(b)}
   const ref=b.dataset.pin,o=get(ref);if(!o)return;push();o.pin=!o.pin;if(ref[0]==='s')for(const x of stops())if(x.key===o.key&&x!==o)x.pin=o.pin;save();closeStMenu();renderAll();if(ed===ref)openEd(ref);toast(tr(o.pin?'Fijado':'Ya no está fijado'))},true);
 document.addEventListener('click',e=>{if(e.target.closest('#stmenu a'))setTimeout(closeStMenu,300)},true);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-stars],[data-qplan],[data-ideas]');if(!b||b.closest('#stmenu'))return;e.stopPropagation();e.preventDefault();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stars],[data-qplan],[data-ideas],[data-dayfold],[data-dayjump]');if(!b||b.closest('#stmenu'))return;e.stopPropagation();e.preventDefault();
+  if(b.dataset.dayfold!=null){const k=b.dataset.dayfold;ADO.has(k)?ADO.delete(k):ADO.add(k);renderAll();return}
+  if(b.dataset.dayjump!=null){const k=b.dataset.dayjump;if(ADO.delete(k))renderAll();const el=document.getElementById('ag-'+k.replace('|','-'));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(b.dataset.ideas!=null){const k=b.dataset.ideas;IDO.has(k)?IDO.delete(k):IDO.add(k);closeStMenu();renderAll();return}
   const ref=b.dataset.stars||b.dataset.qplan,m=$('#stmenu');if(m&&m.dataset.ref===ref&&!!m.dataset.qp===!!b.dataset.qplan)return closeStMenu();
   if(b.dataset.stars)prMenu(b);else qpMenu(ref,b)},true);
