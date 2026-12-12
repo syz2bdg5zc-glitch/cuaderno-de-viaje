@@ -345,6 +345,13 @@ h2.bname{margin:0;display:flex;align-items:center;line-height:1.2;cursor:default
 .afld{display:grid;gap:6px;margin:14px 0}.afld>span{font-size:13px;color:var(--mut)}.achips{display:flex;flex-wrap:wrap;gap:6px}.achip{min-height:40px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-size:14px;color:var(--ink)}.achip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .ph [data-addback] .i{transform:rotate(-90deg)}
 .aacts{display:flex;gap:8px;margin:18px 0 8px}.aacts .act{flex:1;justify-content:center;min-height:50px}
+#srch{position:fixed;inset:0;z-index:75;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 10px) max(12px,calc((100% - 760px)/2)) 0}
+.sbar{display:flex;align-items:center;gap:8px;padding:0 0 0 12px;border:1.5px solid var(--ink);border-radius:14px}.sbar input{flex:1;min-width:0;min-height:48px;border:0;background:none;font-size:17px;outline:none;color:var(--ink)}.sbar .ibtn{border:0}
+.sfilt{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.sfilt .achip{flex:none}
+#srchres{flex:1;overflow:auto;padding-bottom:40px}
+.sres{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 6px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--ink)}.sres span{flex:1;min-width:0}.sres b{display:block;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sres small{display:block;font-size:13px;color:var(--mut)}
+.sfav{color:var(--res);fill:var(--res)}
+.flash{outline:3px solid var(--viv);outline-offset:3px;border-radius:14px;transition:outline-color .3s}
 .ideasbtn{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;margin:8px 0 2px;padding:0 10px;border:1.5px dashed var(--idea);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:600;text-align:left}
 .ideasbtn .i{transition:transform .15s}.ideasbtn[aria-expanded="true"] .i{transform:rotate(180deg)}
 .ideasbtn .n{color:var(--mut);font-weight:500}
@@ -576,11 +583,12 @@ body.athome .top,body.athome .tabs,body.athome #fab{display:none}
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
 <symbol id="i-task" viewBox="0 0 24 24"><path d="M4 4h5v5H4zM4 14h5v5H4zM12 6.5h8M12 16.5h8"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21.5h4"/></symbol>
-<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></symbol>
 </svg>
 
 <header class="top">
   <div class="tr"><button class="ibtn hb" id="homeBtn" aria-label="Página de inicio"><svg class="i"><use href="#i-home"/></svg></button><button class="trip" id="tripBtn" aria-label="Ajustes del viaje"><h1 id="tripName">Cuaderno de viaje</h1><p id="tripSub"></p></button>
+  <button class="ibtn" id="srchBtn" aria-label="Buscar"><svg class="i"><use href="#i-search"/></svg></button>
   <button class="ibtn" id="pdfBtn" title="Compartir en PDF" aria-label="Compartir en PDF"><svg class="i"><use href="#i-share"/></svg></button>
   <button class="ibtn" id="undo" title="Deshacer" aria-label="Deshacer" disabled><svg class="i"><use href="#i-undo"/></svg></button></div>
   <button class="budget" id="budget" aria-label="Ver el presupuesto"></button>
@@ -1358,6 +1366,41 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rnew],[dat
   if(b.dataset.aday!=null){const d=b.dataset.aday;if(!d)ADD.days.clear();else if(ADD.k==='ruta')ADD.days=new Set([d]);else ADD.days.has(d)?ADD.days.delete(d):ADD.days.add(d)}
   addRender()},true);
 document.addEventListener('change',e=>{const t=e.target;if(ADD&&t.dataset&&t.dataset.aend)ADD[t.dataset.aend]=t.value});
+/* ---------- buscador ---------- */
+let SQ='',SF=new Set();
+const SFL=[['fav','Favoritos'],['idea','Ideas'],['nodate','Sin fecha'],['resv','Reservado'],['pend','Pendiente'],['hoy','Hoy'],['man','Mañana']];
+function srchItems(){const v=V(),out=[],tm=addD(today,1);
+  for(const s of v.stops){const dates=[s.arrive,s.depart].filter(Boolean);
+    out.push({g:'Lugares',ref:'s|'+s.id,icon:'pin',t:s.name,sub:[s.arrive?sd(s.arrive):'',s.depart?sd(s.depart):''].filter(Boolean).join(' → '),txt:[s.name,s.note,s.diary,s.country].join(' '),fav:s.fav,idea:!s.plan&&!s.done,nodate:!s.arrive&&!s.depart,resv:false,days:s.arrive?stopDays(s):[]});
+    for(const b of s.subs)out.push({g:'Zonas',ref:`b|${s.id}|${b.id}`,icon:'sub',t:b.name||'Zona',sub:s.name,txt:[b.name,b.note,b.diary].join(' '),fav:b.fav,nodate:true,days:[]});
+    for(const e of s.exps){const tr=e.cat==='traslado';const g=tr?'Rutas':e.cat==='alojamiento'?'Alojamientos':'Experiencias';
+      const days=e.cat==='alojamiento'&&e.date&&e.date2?stopDays({arrive:e.date,depart:e.date2}):e.date?[e.date]:[];
+      out.push({g,ref:'e|'+e.id,icon:tr?modeIc(e.kind):e.cat,t:expLabel(e),sub:[s.name,e.date?sd(e.date):'sin fecha',e.time||''].filter(Boolean).join(' · '),txt:[expLabel(e),e.text,e.note,e.ref,e.diary,e.kind,tr?endName(s,e.from)+' '+endName(s,e.to):''].join(' '),fav:e.fav,idea:!e.plan&&!e.done,nodate:!e.date,resv:!!e.ref,days,pend:false})}
+    for(const p of s.prep||[])out.push({g:'Preparativos',ref:'s|'+s.id,icon:'bag',t:p.t||'Preparativo',sub:s.name,txt:p.t,pend:!p.done,nodate:true,days:[]})}
+  for(const k of tasks())out.push({g:'Tareas',ref:'t|'+k.id,icon:'task',t:k.t||'Tarea',sub:k.due?sd(k.due)+(k.time?' · '+k.time:''):'sin fecha',txt:[k.t,k.note].join(' '),pend:!k.done,nodate:!k.due,days:k.due?[k.due]:[]});
+  for(const [d,j] of Object.entries(T.journal||{}))if(String(j||'').trim())out.push({g:'Diario',ref:'j|'+d,icon:'book',t:String(j).slice(0,60),sub:longD(d),txt:j,days:[d]});
+  return out.map(x=>({...x,hoy:x.days.includes(today),man:x.days.includes(tm)}))}
+function srchRender(){const box=$('#srchres');if(!box)return;const q=norm(SQ),words=q.split(/\s+/).filter(Boolean);
+  let it=srchItems().filter(x=>words.every(w=>norm(x.txt).includes(w))&&[...SF].every(f=>x[f]));
+  if(!words.length&&!SF.size){box.innerHTML=`<p class="small" style="padding:20px 4px">Escribe para buscar en lugares, experiencias, rutas, notas, reservas, tareas y diario. O usa un filtro.</p>`;return}
+  if(!it.length){box.innerHTML=`<p class="small" style="padding:20px 4px">Nada encontrado.</p>`;return}
+  const gs=['Lugares','Experiencias','Alojamientos','Rutas','Zonas','Tareas','Preparativos','Diario'];
+  box.innerHTML=gs.map(g=>{const l=it.filter(x=>x.g===g);if(!l.length)return '';return `<h4 class="vh">${g} · ${l.length}</h4>`+l.slice(0,60).map(x=>`<button class="sres" data-sgo="${esc(x.ref)}">${ic(x.icon)}<span><b>${esc(x.t)}</b><small>${esc(x.sub||'')}</small></span>${x.fav?'<svg class="i sfav"><use href="#i-heart"/></svg>':''}</button>`).join('')}).join('')}
+function openSearch(){closeStMenu();if(ed)commitEd();closeSearch();const o=document.createElement('div');o.id='srch';o.setAttribute('role','dialog');o.setAttribute('aria-label','Buscar');
+  o.innerHTML=`<div class="sbar"><svg class="i"><use href="#i-search"/></svg><input id="sq" type="search" placeholder="Buscar en el viaje" value="${esc(SQ)}" autocomplete="off" enterkeyhint="search"><button class="ibtn" data-sclose aria-label="Cerrar">${ic('x')}</button></div>
+  <div class="sfilt">${SFL.map(([k,l])=>`<button class="achip${SF.has(k)?' on':''}" data-sf="${k}" aria-pressed="${SF.has(k)}">${l}</button>`).join('')}</div><div id="srchres"></div>`;
+  document.body.appendChild(o);document.body.classList.add('touring');srchRender();setTimeout(()=>$('#sq')?.focus(),50)}
+function closeSearch(){$('#srch')?.remove();if(!TOUR)document.body.classList.remove('touring')}
+function srchGo(ref){closeSearch();if(ref[0]==='j'){show('diario');setTimeout(()=>{const t=document.querySelector(`[data-j="${ref.slice(2)}"]`);if(t)t.scrollIntoView({block:'center'})},150);return}
+  if(ref[0]==='t'){show('tareas');return openEd(ref)}
+  if(view!=='viaje')show('viaje');const t=ref[0];let sid=t==='s'?ref.slice(2):t==='b'?ref.split('|')[1]:findExp(ref.slice(2))?.s?.id;
+  if(t==='e'){const e=get(ref);const s=stopById(sid);if(e&&s){if(e.sub)SUBO.add(sid+'|'+e.sub);if(!e.plan&&!e.done)IDO.add(e.sub?sid+'|'+e.sub:sid);if(s.done)openB.add(sid)}}
+  if(vmode!=='cajas'){vmode='cajas'}renderAll();setTimeout(()=>{const el=document.querySelector(`[data-ed="${CSS.escape(ref)}"]`)||document.querySelector(`[data-stop="${sid}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}openView(ref)},80)}
+document.addEventListener('click',e=>{if(e.target.closest('#srchBtn')){e.stopPropagation();return openSearch()}const b=e.target.closest('[data-sf],[data-sgo],[data-sclose]');if(!b||!b.closest('#srch'))return;e.stopPropagation();e.preventDefault();
+  if(b.hasAttribute('data-sclose'))return closeSearch();if(b.dataset.sgo)return srchGo(b.dataset.sgo);
+  const k=b.dataset.sf;SF.has(k)?SF.delete(k):SF.add(k);b.classList.toggle('on');b.setAttribute('aria-pressed',SF.has(k));srchRender()},true);
+document.addEventListener('input',e=>{if(e.target.id==='sq'){SQ=e.target.value;srchRender()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#srch'))closeSearch()});
 function menuHTML(s,subId){const it=(k,icn,t,cls)=>`<button data-mi="${k}" data-stop="${s.id}"${subId?` data-sub="${subId}"`:''}${cls?` class="${cls}"`:''}>${ic(icn)}${t}</button>`;
   if(subId)return `<div class="menu" role="menu">${it('comida','comida','Comida')}${it('visita','visita','Visita guiada o libre')}${it('espectaculo','espectaculo','Espectáculo')}${it('otro','otro','Otra experiencia')}<hr>${it('ruta','ruta','Ruta desde aquí')}${it('editsub','pen','Editar esta zona')}</div>`;
   return `<div class="menu" role="menu">${it('before','up','Lugar antes de '+esc(s.name))}${it('sub','sub','Zona dentro de '+esc(s.name))+it('ruta','ruta','Ruta o traslado')}${it('after','down','Lugar después de '+esc(s.name))}<hr>${it('arrive','in','Fecha de llegada')}${it('depart','out','Fecha de partida')}${it('wx','sun','Tiempo previsto')}<hr>${it('comida','comida','Comida')}${it('visita','visita','Visita guiada o libre')}${it('espectaculo','espectaculo','Espectáculo')}${it('alojamiento','alojamiento','Alojamiento')}${it('otro','otro','Otra experiencia')}<hr>${it('prep','bag','Preparativo')}${it('task','task','Tarea')}${it('ia','spark','Ideas con tu IA')}${it('clone','copy','Volver aquí más tarde')}${it('send','share','Enviar este lugar')}<hr>${it('edit','pen','Estado, valoración y más')}${s.pin?'':it('del','trash','Eliminar este lugar','dz')}</div>`}
