@@ -1,4 +1,4 @@
-const V='cuaderno-e3231867da';const CORE=['./','index.html','manifest.json','geo/paises.json','geo/lugares.json','icons/icon-192.png','icons/icon-512.png','icons/apple-180.png','icons/favicon.png'];
+const V='cuaderno-bf4f16ed46';const CORE=['./','index.html','manifest.json','geo/paises.json','geo/lugares.json','icons/icon-192.png','icons/icon-512.png','icons/apple-180.png','icons/favicon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method==='POST'&&u.searchParams.has('share-target')){e.respondWith((async()=>{try{const fd=await e.request.formData();const f=fd.get('file');if(f){const c=await caches.open('incoming');await c.put('incoming',new Response(await f.text()))}}catch(x){}return Response.redirect('./?incoming=1',303)})());return}if(e.request.method!=='GET')return;
