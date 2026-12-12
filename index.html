@@ -318,6 +318,8 @@ h2.bname{margin:0;display:flex;align-items:center;line-height:1.2;cursor:default
 .tph{display:block;width:calc(100% + 28px);margin:-12px -14px 10px;height:130px;object-fit:cover;border-radius:14px 14px 0 0}
 .tfeel{display:inline-block;margin:6px 0 0 26px;padding:2px 10px;border-radius:999px;background:var(--viv);color:#1d1a10;font-size:12px;font-weight:600}
 .tnote{margin:4px 0 0 26px;font-family:Caveat,cursive;font-size:20px;line-height:1.15}
+.heart{display:inline-grid;place-items:center;width:34px;height:30px;padding:0;border:0;background:none;color:var(--mut);flex:none}.heart .i{width:18px;height:18px}.heart.on{color:var(--res)}.heart.on .i,.favset.on .i,.dfav .i{fill:var(--res);stroke:var(--res)}.favset.on{border-color:var(--res);color:var(--res)}
+.dfav{display:inline-flex;align-items:center;gap:4px;color:var(--res);font-weight:600}.dfav .i{width:15px;height:15px}
 .ideasbtn{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;margin:8px 0 2px;padding:0 10px;border:1.5px dashed var(--idea);border-radius:10px;background:var(--bg);color:var(--ink);font-size:15px;font-weight:600;text-align:left}
 .ideasbtn .i{transition:transform .15s}.ideasbtn[aria-expanded="true"] .i{transform:rotate(180deg)}
 .ideasbtn .n{color:var(--mut);font-weight:500}
@@ -958,7 +960,7 @@ function renderTop(){const v=V(),r=range(v),b=budget(v);$('#tripName').textConte
 /* ---------- viaje ---------- */
 function prioB(o){return ''}
 function starsH(n){if(!n)return '<svg class="i z"><use href="#i-star"/></svg>';return [1,2,3].map(k=>`<svg class="i${k<=n?' f':''}"><use href="#i-star"/></svg>`).join('')}
-function starsB(ref,o){return `<button class="stars" data-stars="${ref}" aria-label="${o.prio||0}/3">${starsH(o.prio)}</button>`}
+function starsB(ref,o){return `<button class="heart${o.fav?' on':''}" data-heart="${ref}" aria-pressed="${!!o.fav}" aria-label="${o.fav?'Favorito':'Marcar como favorito'}"><svg class="i"><use href="#i-heart"/></svg></button>`}
 function pinB(ref,o){return `<button class="pinb ${o.pin?'on':''}" data-pin="${ref}" aria-label="${o.pin?'Fijado':'Fijar'}" aria-pressed="${!!o.pin}">${ic('tack')}</button>`}
 function mapB(ref){return `<button class="wico" data-maps="${ref}" aria-label="Mapa">${ic('map')}</button>`}
 function mapQ(ref){const o=get(ref);if(!o)return null;const t=ref[0];let q,s;if(t==='s'){s=o;q=o.name}else if(t==='b'){s=stopById(ref.split('|')[1]);q=o.name+(s?', '+s.name:'')}else{s=findExp(o.id)?.s;q=(o.text||'')+(s?', '+s.name:'')}if(s&&s.country)q+=', '+s.country;let la=o.lat,lo=o.lon;if(la==null&&t==='s'){la=null}return {q:q.replace(/^,\s*/,''),la,lo,n:t==='s'?o.name:t==='b'?o.name:o.text||''}}
@@ -967,7 +969,7 @@ const IDO=new Set();const tkey=e=>(e.date||'9999-99-99')+' '+(e.time||'99:99');
 function expBlock(list,s,key){const pp=list.map((e,i)=>[e,i]).filter(([e])=>e.plan||e.done).sort((a,b)=>tkey(a[0]).localeCompare(tkey(b[0]))||a[1]-b[1]).map(x=>x[0]);
   const id=list.filter(e=>!e.plan&&!e.done);let h=pp.map(e=>expRow(e,s)).join('');if(!id.length)return h;const open=IDO.has(key);
   h+=`<button class="ideasbtn" data-ideas="${key}" aria-expanded="${open}">${ic('down')}<span>Ideas</span><span class="n" data-notr>${id.length}</span></button>`;
-  if(open){const cats=Object.keys(CAT).filter(c=>id.some(e=>e.cat===c));h+='<div class="ideas">'+cats.map(c=>{const g=id.map((e,i)=>[e,i]).filter(([e])=>e.cat===c).sort((a,b)=>(b[0].prio||0)-(a[0].prio||0)||a[1]-b[1]).map(x=>x[0]);return (cats.length>1?`<div class="igrp">${ic(c==='traslado'?'ruta':c)}<span>${CAT[c]}</span><span data-notr>· ${g.length}</span></div>`:'')+g.map(e=>expRow(e,s,1)).join('')}).join('')+'</div>'}
+  if(open){const cats=Object.keys(CAT).filter(c=>id.some(e=>e.cat===c));h+='<div class="ideas">'+cats.map(c=>{const g=id.map((e,i)=>[e,i]).filter(([e])=>e.cat===c).sort((a,b)=>(+!!b[0].fav)-(+!!a[0].fav)||a[1]-b[1]).map(x=>x[0]);return (cats.length>1?`<div class="igrp">${ic(c==='traslado'?'ruta':c)}<span>${CAT[c]}</span><span data-notr>· ${g.length}</span></div>`:'')+g.map(e=>expRow(e,s,1)).join('')}).join('')+'</div>'}
   return h}
 function parseCoord(t){t=String(t||'').trim().replace(/[′’]/g,"'").replace(/[″”]/g,'"');if(!t)return null;const ok=(a,b)=>isFinite(a)&&isFinite(b)&&Math.abs(a)<=90&&Math.abs(b)<=180?[+a.toFixed(6),+b.toFixed(6)]:null;
   if(/°/.test(t)){const m=[...t.matchAll(/(-?\d+(?:[.,]\d+)?)\s*°\s*(?:(\d+(?:[.,]\d+)?)\s*'\s*)?(?:(\d+(?:[.,]\d+)?)\s*(?:"|'')\s*)?([NSEWOnsewo])?/g)];if(m.length<2)return null;
@@ -1112,9 +1114,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tour],[dat
   if(b.hasAttribute('data-tprev'))return tourGo(TOUR.i-1);if(b.hasAttribute('data-tnext'))return tourGo(TOUR.i+1);
   if(b.dataset.topen){const r=b.dataset.topen;closeTour();return openEd(r)}
   if(b.dataset.ti!=null)return tourGo(+b.dataset.ti)},true);
-document.addEventListener('click',e=>{const b=e.target.closest('[data-xfold],[data-subfold],[data-xmore],[data-dmode],[data-feel],[data-feelclr],[data-again],[data-lb],[data-lbclose],[data-postal],[data-mi][data-sub]');if(!b)return;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-heart],[data-xfold],[data-subfold],[data-xmore],[data-dmode],[data-feel],[data-feelclr],[data-again],[data-lb],[data-lbclose],[data-postal],[data-mi][data-sub]');if(!b)return;
   if(b.dataset.mi&&b.dataset.sub){SUBO.add(b.dataset.stop+'|'+b.dataset.sub);return}
   e.stopPropagation();e.preventDefault();
+  if(b.dataset.heart){const ref=b.dataset.heart,o=get(ref);if(!o)return;push();o.fav=!o.fav;save();renderAll();if(ed===ref)openEd(ref);return}
   if(b.dataset.xfold){const k=b.dataset.xfold,open=b.getAttribute('aria-expanded')==='true';if(open){FOLDO.delete(k);FOLDC.add(k)}else{FOLDO.add(k);FOLDC.delete(k)}return renderViaje()}
   if(b.dataset.subfold){const k=b.dataset.subfold;SUBO.has(k)?SUBO.delete(k):SUBO.add(k);if(menu===k)menu=null;return renderViaje()}
   if(b.dataset.xmore)return moreMenu(b);
@@ -1138,7 +1141,7 @@ function moreMenu(btn){const ref=btn.dataset.xmore,o=get(ref);if(!o)return;const
 /* ---------- diario: por lugares, valoración, fotos ---------- */
 let dmode='lugares';const FEEL=[[1,'Flojo'],[2,'Bien'],[3,'Muy bien'],[4,'Increíble']];
 const POSTI='<svg class="i"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M13 9h5M13 13h5M6 9h4v4H6z"/></svg>';
-function feelHTML(ref,o){const f=o.feel||0,pr=o.prio||0;const exp=pr?`<span>Esperaba <b class="dstar">${'★'.repeat(pr)}${'☆'.repeat(3-pr)}</b></span>`:'';
+function feelHTML(ref,o){const f=o.feel||0;const exp=o.fav?`<span class="dfav"><svg class="i"><use href="#i-heart"/></svg>Favorito</span>`:'';
   if(f)return `<div class="feel">${exp}${exp?'<span aria-hidden="true">→</span>':''}<button class="fpill f${f}" data-feelclr="${ref}" aria-label="Valoración: ${FEEL[f-1][1]}. Tocar para cambiarla">${FEEL[f-1][1]}</button><button class="fpill again${o.again?' on':''}" data-again="${ref}" aria-pressed="${!!o.again}">${o.again?'Repetiría':'¿Repetirías?'}</button></div>`;
   return `<div class="feelq"><span>${exp?exp+' · ':''}¿Qué tal fue?</span><div class="fopts">${FEEL.map(([n,l])=>`<button data-feel="${ref}|${n}">${l}</button>`).join('')}</div></div>`}
 function dExp(x){const o=x.o,ph=o.photos||[],isR=x.ref[0]==='r'||o.cat==='traslado';
@@ -1250,7 +1253,7 @@ function varsPanel(){if(ed)commitEd();panel.dataset.mode='vars';const vs=T.vars;
 /* ---------- editor panel ---------- */
 const panel=$('#panel');
 function stateSeg(o,ref){const st=ref[0]==='s';return `<div class="fld"><span>Estado</span><div class="state"><button data-st="idea" class="${!o.plan&&!o.done?'on':''}">${st?'Tentativo':'Idea'}</button><button data-st="plan" class="${o.plan&&!o.done?'on':''}">${st?'Confirmado':'Planificado'}</button><button data-st="done" class="${o.done?'on':''}">${ic('check')}Vivido</button></div></div>`}
-function prioSeg(o){const n=o.prio||0;return `<div class="fld"><span>Valoración</span><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><div class="stars big">${[1,2,3].map(v=>`<button data-prio="${v}" aria-label="${v}/3" aria-pressed="${v<=n}"><svg class="i${v<=n?' f':''}"><use href="#i-star"/></svg></button>`).join('')}</div><button class="act pinset ${o.pin?'on':''}" data-pin="${ed}" aria-pressed="${!!o.pin}">${ic('tack')}${o.pin?'Fijado':'Fijar'}</button></div></div>`}
+function prioSeg(o){return `<div class="fld"><span>Favorito</span><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><button class="act favset${o.fav?' on':''}" data-heart="${ed}" aria-pressed="${!!o.fav}"><svg class="i"><use href="#i-heart"/></svg>${o.fav?'Favorito':'Marcar como favorito'}</button><button class="act pinset ${o.pin?'on':''}" data-pin="${ed}" aria-pressed="${!!o.pin}">${ic('tack')}${o.pin?'Fijado':'Fijar'}</button></div></div>`}
 function diaryBlock(o,ref){return `<label class="fld"><span>Diario</span><textarea class="hand" data-k="diary">${esc(o.diary)}</textarea></label><div class="fld"><span>Fotos</span><div class="photos">${photosHTML(o,label(ref),true)}</div><label class="act" style="margin-top:10px">${ic('cam')}Añadir fotos<input type="file" accept="image/*" multiple data-ph="${ref}"></label></div>`}
 function notesBlock(o){return `<label class="fld"><span>Notas</span><textarea class="inp notes" data-k="note" rows="4">${esc(o.note)}</textarea></label><div class="fld"><span>Web</span><div class="wrow"><input class="inp" type="url" inputmode="url" data-k="web" value="${esc(o.web||'')}" autocomplete="off" aria-label="Web">${o.web&&wUrl(o.web)?`<a class="act wgo wlink" href="${esc(wUrl(o.web))}" target="_blank" rel="noopener noreferrer" aria-label="Abrir la web">${ic('link')}</a>`:''}</div></div>`}
 const wUrl=v=>{v=String(v||'').trim();if(!v)return '';if(!/^[a-z]+:/i.test(v))v='https://'+v;return /^https?:\/\/[^\s<>"]+$/i.test(v)?v:''};
