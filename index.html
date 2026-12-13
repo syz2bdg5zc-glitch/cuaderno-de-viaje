@@ -14,7 +14,7 @@
    COLOUR white paper, ink #17181c, blue for planned, tomato for warnings and bookings, highlighter yellow for lived
    TYPE Outfit for the interface, Caveat for handwriting (diary)
    LAYOUT header with trip and budget bar; one column up to 760px; three tabs at the bottom; editor as side panel or sheet */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131418);--ink:light-dark(#17181c,#eceae4);--mut:light-dark(#62656d,#a2a5ad);--line:light-dark(#e3e3e6,#2b2d33);--card:light-dark(#ffffff,#1b1c21);--soft:light-dark(#f4f4f6,#1d1f24);--idea:light-dark(#8a8e97,#9aa0a8);--pos:light-dark(#2f6fde,#6ea2ff);--res:light-dark(#e2442f,#ff6a52);--viv:light-dark(#ffd23f,#f5c83a);--vivt:light-dark(#fff4c4,#3a3216)}
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#121418);--ink:light-dark(#1b1d22,#ece8df);--mut:light-dark(#655e51,#a19b8e);--line:light-dark(#e1dbcd,#2a2d35);--card:light-dark(#fbf9f4,#1b1e24);--soft:light-dark(#ece7dc,#22252c);--idea:light-dark(#8d8676,#8f8a7e);--pos:light-dark(#3e6fa8,#82a9d9);--res:light-dark(#b8452f,#e8826a);--viv:light-dark(#e9b949,#e9b949);--vivt:light-dark(#fbf0d2,#3a3216);--serif:Newsreader,Georgia,serif;--nav:light-dark(#1b1d22,#24282f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -707,6 +707,21 @@ body.athome .top,body.athome .tabs,body.athome #fab{display:none}
 .rdph{clear:both;margin:20px -4px 18px;padding:10px 10px 12px;background:#fff;box-shadow:0 6px 18px rgba(60,45,30,.14);transform:rotate(var(--r,0deg))}.rdph img{display:block;width:100%;max-height:320px;object-fit:cover}.rdph figcaption{margin-top:8px;font-family:Caveat,cursive;font-size:21px;color:#3b3530}
 .rdpg h5{margin:18px 0 4px;font:600 12px Outfit,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a8073}.rdpg h4{margin:20px 0 6px;font-weight:500;font-size:22px}
 .rdnav{display:flex;justify-content:space-between;gap:10px;font-family:Outfit,sans-serif}.rdnav button{min-height:44px;padding:0 4px;border:0;background:none;font-size:15px;color:#8a8073}
+
+.act.go,.toolrow .act.go,.act.go[data-tour]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.vtitle,#panel .ph b{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}.vtitle{font-size:30px;line-height:1.1}
+/* fase 1 · cuaderno de ruta */
+.tabs{width:min(calc(100% - 24px),520px);justify-self:center;margin:4px 0 calc(env(safe-area-inset-bottom,0px) + 8px);padding:6px;border:0;border-radius:24px;background:var(--nav);box-shadow:0 12px 30px rgba(20,20,20,.22),0 0 0 1px light-dark(transparent,#33363e)}
+.tab{min-height:56px;border-top:0;border-radius:18px;color:light-dark(#b9b4a8,#a19b8e);padding:7px 2px 5px}
+.tab.on{background:light-dark(#f4f1ea,#ece8df);color:#1b1d22;font-weight:600}
+.tab .tbadge,.tab b{box-shadow:0 0 0 2px var(--nav)}
+.fab{bottom:calc(92px + env(safe-area-inset-bottom,0px));min-height:56px;min-width:56px;padding:0 15px;border-radius:18px;background:var(--viv);color:#2a2210;box-shadow:0 10px 24px rgba(120,90,20,.32)}
+.fab .i{width:24px;height:24px;stroke-width:2.4}
+.trip h1{font-family:var(--serif);font-weight:500;letter-spacing:-.015em;font-size:clamp(25px,3.4vw,31px)}
+h2.bname{font-family:var(--serif);font-weight:500;font-size:25px;letter-spacing:-.01em;line-height:1.1}
+.thead h2,.page>h2,#tareas h2,#cal h2{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.01em}
+.top{border-bottom-color:transparent}
+.box{background:var(--card)}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffd23f"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cuaderno"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
