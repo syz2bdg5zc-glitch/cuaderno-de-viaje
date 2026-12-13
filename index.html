@@ -630,6 +630,19 @@ body.athome .top,body.athome .tabs,body.athome #fab{display:none}
 .tidm{display:flex;align-items:center;gap:4px;padding:3px 8px 3px 5px;border-radius:999px;background:#fff;color:#17181c;border:2px dashed #8a8e97;font:600 13px Outfit,system-ui,sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}.tidm .i{width:15px;height:15px}
 .tidp{font:14px Outfit,system-ui,sans-serif;color:#17181c;min-width:180px}.tidp b{display:block;margin-bottom:4px}.tidp button{display:block;width:100%;text-align:left;border:0;background:none;padding:6px 0;border-top:1px solid #e3e3e6;color:#2f6fde;font:inherit}
 .tvc.tall{background:var(--viv);border-color:var(--ink);color:#1d1a10}.tvc.tall .tcm,.tvc.tall .tcf{color:#3b3520}
+.tkview{margin:12px 0 4px}.tkview button{flex:1;justify-content:center}.tkview em{font-style:normal;font-size:12px;opacity:.7;margin-left:2px}
+.tkseg{margin:0 0 10px}.tkseg button{flex:1;justify-content:center}
+.aprow{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 10px;margin:6px 0;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer}
+.api{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--soft);flex:none}.api .i{width:18px;height:18px}
+.aprow .tt{flex:1;min-width:0;display:flex;flex-direction:column}.aprow .tt b{font-weight:600}.aprow .tt small{color:var(--mut);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.apth{width:52px;height:52px;padding:0;border:0;border-radius:10px;overflow:hidden;flex:none;background:var(--soft)}.apth img{width:100%;height:100%;object-fit:cover;display:block}
+.apimgs{display:flex;flex-wrap:wrap;gap:8px}.apimgs figure{position:relative;margin:0;width:96px;height:96px;border-radius:12px;overflow:hidden}.apimgs figure>button:first-child{padding:0;border:0;width:100%;height:100%}.apimgs img{width:100%;height:100%;object-fit:cover;display:block}
+.apimgs .rm{position:absolute;top:4px;right:4px;display:grid;place-items:center;width:28px;height:28px;border-radius:8px;border:0;background:rgba(0,0,0,.55);color:#fff}.apimgs .rm .i{width:14px;height:14px}
+.aphint{display:block;margin-top:6px;color:var(--mut);font-size:13px}
+.tkb.apb{background:var(--soft);color:var(--ink)}
+.aph .linkbtn{font:inherit;color:inherit;text-decoration:none;padding:0;min-height:0}
+.vaddap{margin-top:10px;font-size:14px}
+.apresv{position:relative;display:flex;justify-content:center;margin:14px 0 4px;overflow:hidden}.apresv input{position:absolute;inset:0;opacity:0}
 /* diario como libro */
 .nta{margin:16px 0 0;padding:2px 0 2px 14px;border-left:3px solid var(--viv);display:grid;gap:4px}.nta p{margin:0;font-family:Newsreader,Georgia,serif;font-style:italic;font-size:19px;line-height:1.45;white-space:pre-line}.side .nta{margin-top:4px}
 .dshk{margin:2px 0 6px}.dshk button{flex:1;justify-content:center}.dshkh{margin:0 0 12px}.dsht.nt{font-style:italic;min-height:190px}
@@ -728,7 +741,7 @@ body.athome .top,body.athome .tabs,body.athome #fab{display:none}
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
 <symbol id="i-task" viewBox="0 0 24 24"><path d="M4 4h5v5H4zM4 14h5v5H4zM12 6.5h8M12 16.5h8"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21.5h4"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></symbol>
 </svg>
 
 <header class="top">
@@ -750,7 +763,7 @@ body.athome .top,body.athome .tabs,body.athome #fab{display:none}
 <nav class="tabs">
   <button class="tab" data-v="viaje"><svg class="i"><use href="#i-stack"/></svg>Viaje</button>
   <button class="tab" data-v="datos"><svg class="i"><use href="#i-chart"/></svg>Datos</button>
-  <button class="tab" data-v="tareas"><span class="tbi"><svg class="i"><use href="#i-task"/></svg><b id="tbadge" hidden></b></span>Tareas</button>
+  <button class="tab" data-v="tareas"><span class="tbi"><svg class="i"><use href="#i-task"/></svg><b id="tbadge" hidden></b></span>Apuntes</button>
   <button class="tab" data-v="diario"><svg class="i"><use href="#i-book"/></svg>Diario</button>
 </nav>
 <button class="fab" id="fab" aria-label="Añadir"><svg class="i"><use href="#i-plus"/></svg><span>Añadir</span></button>
@@ -1448,8 +1461,8 @@ function viewHTML(ref,o,s,t){const st=o.done?'Vivido':o.plan===false?'Idea':(t==
   ${ph}<h2 class="vtitle">${esc(title)}</h2>
   <div class="vchips"><span class="vst${o.done?' viv':''}">${st}</span>${t!=='r'?starsB(ref,o):''}${t!=='r'&&t!=='t'?`<button class="act sm" data-done="${ref}">${ic('check')}${o.done?'Vivido':'Marcar vivido'}</button>`:''}</div>
   ${rows?`<div class="vrows">${rows}</div>`:''}${acts?`<div class="vacts">${acts}</div>`:''}
-  ${o.note?`<h4 class="vh">Notas</h4><p class="vnote">${esc(o.note)}</p>`:''}
-  ${extra}${t!=='r'?routesBlock(ref):''}${tk.length?`<h4 class="vh">Tareas</h4><div class="tbox">${tk.map(k=>taskRow(k,{noTarget:1})).join('')}</div>`:''}
+  ${o.note?`<h4 class="vh">Descripción</h4><p class="vnote">${esc(o.note)}</p>`:''}
+  ${extra}${t!=='r'?routesBlock(ref):''}${tk.length?`<h4 class="vh">Tareas</h4><div class="tbox">${tk.map(k=>taskRow(k,{noTarget:1})).join('')}</div>`:''}${apsOf(ref).length?`<h4 class="vh">Apuntes</h4><div class="tbox">${apsOf(ref).map(k=>apRow(k,1)).join('')}</div>`:''}<button class="linkbtn vaddap" data-newap="${ref}">${ic('clip')}Añadir apunte</button>
   ${o.done&&(o.feel||o.diary||(o.photos||[]).length>1)?`<h4 class="vh">Lo vivido</h4>${o.feel?`<span class="fpill f${o.feel}" style="display:inline-flex;align-items:center">${FEEL[o.feel-1][1]}${o.again?' · repetiría':''}</span>`:''}${o.diary?`<p class="hand" style="margin:8px 0">${esc(o.diary)}</p>`:''}${(o.photos||[]).length>1?`<div class="dgal">${o.photos.slice(1,5).map((q,i)=>`<button data-lb="${ref}|${i+1}"><img src="${esc(photoSrc(q))}" alt="Foto ${i+2}"></button>`).join('')}</div>`:''}`:''}`}
 function openView(ref,keep){const o=get(ref);if(!o)return;if(!keep){if(ed)commitEd();closeStMenu()}const t=ref[0];let s=null;if(t==='e')s=findExp(o.id)?.s;else if(t==='s')s=o;else if(t==='b')s=stopById(ref.split('|')[1]);
   panel.dataset.mode='view';panel.dataset.vref=ref;panel.classList.toggle('ontour',!!TOUR);panel.innerHTML=viewHTML(ref,o,s,t);panel.classList.add('open');if(!keep)panel.scrollTop=0}
@@ -1480,12 +1493,12 @@ function addCtxStop(){const st=stops();if(!st.length)return null;const r=range(V
 function stopDays(s){const out=[];if(!s||!s.arrive)return out;for(let d=s.arrive,n=0;d<=(s.depart||s.arrive)&&n<60;d=addD(d,1),n++)out.push(d);return out}
 function addPanel(){if(ed)commitEd();closeStMenu();const r=range(V()),during=r&&today>=r.a&&today<=r.b;ADD=null;panel.dataset.mode='add';panel.classList.remove('ontour');
   const it=(k,icn,t,sub)=>`<button class="addopt" data-add="${k}">${ic(icn)}<span><b>${t}</b>${sub?`<small>${sub}</small>`:''}</span></button>`;
-  let list=[it('exp|visita','visita','Experiencia','Visita, comida, espectáculo…'),it('exp|alojamiento','alojamiento','Alojamiento','Hotel, apartamento…'),it('ruta','ruta','Ruta o traslado','Taxi, tren, a pie…'),it('lugar','pin','Lugar','Un nuevo destino del viaje'),it('tarea','task','Tarea','Algo que hacer antes o durante'),it('prep','bag','Preparativo','Algo que llevar')];
+  let list=[it('exp|visita','visita','Experiencia','Visita, comida, espectáculo…'),it('exp|alojamiento','alojamiento','Alojamiento','Hotel, apartamento…'),it('ruta','ruta','Ruta o traslado','Taxi, tren, a pie…'),it('lugar','pin','Lugar','Un nuevo destino del viaje'),it('tarea','task','Tarea','Algo que hacer antes o durante'),it('apunte','clip','Apunte','Un billete, un QR, una confirmación'),it('prep','bag','Preparativo','Algo que llevar')];
   if(during)list=[it('nota','book','Momento','Una escena, una foto, unas líneas para el diario'),it('imprevisto','plus','Imprevisto','Algo que no estaba planeado')].concat(list);
   if(view==='tareas')list.sort((a,b)=>(b.includes('data-add="tarea"'))-(a.includes('data-add="tarea"')));
   if(view==='diario'&&!during)list=[it('nota','book','Momento','Para el diario')].concat(list);
   panel.innerHTML=`<div class="ph"><b style="font-size:20px">¿Qué quieres añadir?</b><button class="ibtn" data-close aria-label="Cerrar">${ic('x')}</button></div><div class="addgrid">${list.join('')}</div>`;panel.classList.add('open');panel.scrollTop=0}
-function addStart(k){const st=stops();if(k==='lugar'){closePanel();show('viaje');return newStop()}if(k==='tarea'){closePanel();return newTask('')}if(k==='prep'){return packPanel()}
+function addStart(k){const st=stops();if(k==='lugar'){closePanel();show('viaje');return newStop()}if(k==='tarea'){closePanel();return newTask('')}if(k==='apunte'){closePanel();show('tareas');TKV='apuntes';return newTask('','apunte')}if(k==='prep'){return packPanel()}
   if(k==='imprevisto')return upPanel(today);if(k==='nota'){closePanel();show('diario');return dNew();setTimeout(()=>{const t=document.querySelector(`[data-j="${today}"]`);if(t){t.scrollIntoView({block:'center'});t.focus()}},200);return}
   if(!st.length){toast('Primero añade un lugar');closePanel();show('viaje');return newStop()}
   const s=addCtxStop(),[a,cat]=k.split('|'),r=range(V()),during=r&&today>=r.a&&today<=r.b;
@@ -1536,6 +1549,7 @@ function srchItems(){const v=V(),out=[],tm=addD(today,1);
       out.push({g,ref:'e|'+e.id,icon:tr?modeIc(e.kind):e.cat,t:expLabel(e),sub:[s.name,e.date?sd(e.date):'sin fecha',e.time||''].filter(Boolean).join(' · '),txt:[expLabel(e),e.text,e.note,e.ref,e.diary,e.kind,tr?endName(s,e.from)+' '+endName(s,e.to):''].join(' '),fav:e.fav,idea:!e.plan&&!e.done,nodate:!e.date,resv:!!e.ref,days,pend:false})}
     for(const p of s.prep||[])out.push({g:'Preparativos',ref:'s|'+s.id,icon:'bag',t:p.t||'Preparativo',sub:s.name,txt:p.t,pend:!p.done,nodate:true,days:[]})}
   for(const k of tasks())out.push({g:'Tareas',ref:'t|'+k.id,icon:'task',t:k.t||'Tarea',sub:k.due?sd(k.due)+(k.time?' · '+k.time:''):'sin fecha',txt:[k.t,k.note].join(' '),pend:!k.done,nodate:!k.due,days:k.due?[k.due]:[]});
+  for(const k of aps())out.push({g:'Apuntes',ref:'t|'+k.id,icon:'clip',t:k.t||'Apunte',sub:k.ref&&get(k.ref)?label(k.ref):'General del viaje',txt:[k.t,k.note].join(' '),pend:false,nodate:true,days:[]});
   for(const [d,j] of Object.entries(T.journal||{}))if(String(j||'').trim())out.push({g:'Diario',ref:'j|'+d,icon:'book',t:String(j).slice(0,60),sub:longD(d),txt:j,days:[d]});
   return out.map(x=>({...x,hoy:x.days.includes(today),man:x.days.includes(tm)}))}
 function srchRender(){const box=$('#srchres');if(!box)return;const q=norm(SQ),words=q.split(/\s+/).filter(Boolean);
@@ -1781,11 +1795,11 @@ const panel=$('#panel');
 function stateSeg(o,ref){const st=ref[0]==='s';return `<div class="fld"><span>Estado</span><div class="state"><button data-st="idea" class="${!o.plan&&!o.done?'on':''}">${st?'Tentativo':'Idea'}</button><button data-st="plan" class="${o.plan&&!o.done?'on':''}">${st?'Confirmado':'Planificado'}</button><button data-st="done" class="${o.done?'on':''}">${ic('check')}Vivido</button></div></div>`}
 function prioSeg(o){return `<div class="fld"><span>Favorito</span><div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><button class="act favset${o.fav?' on':''}" data-heart="${ed}" aria-pressed="${!!o.fav}"><svg class="i"><use href="#i-heart"/></svg>${o.fav?'Favorito':'Marcar como favorito'}</button><button class="act pinset ${o.pin?'on':''}" data-pin="${ed}" aria-pressed="${!!o.pin}">${ic('tack')}${o.pin?'Fijado':'Fijar'}</button></div></div>`}
 function diaryBlock(o,ref){return `<label class="fld"><span>Diario</span><textarea class="hand" data-k="diary">${esc(o.diary)}</textarea></label><div class="fld"><span>Fotos</span><div class="photos">${photosHTML(o,label(ref),true)}</div><label class="act" style="margin-top:10px">${ic('cam')}Añadir fotos<input type="file" accept="image/*" multiple data-ph="${ref}"></label></div>`}
-function notesBlock(o){return `<label class="fld"><span>Notas</span><textarea class="inp notes" data-k="note" rows="4">${esc(o.note)}</textarea></label><div class="fld"><span>Web</span><div class="wrow"><input class="inp" type="url" inputmode="url" data-k="web" value="${esc(o.web||'')}" autocomplete="off" aria-label="Web">${o.web&&wUrl(o.web)?`<a class="act wgo wlink" href="${esc(wUrl(o.web))}" target="_blank" rel="noopener noreferrer" aria-label="Abrir la web">${ic('link')}</a>`:''}</div></div>`}
+function notesBlock(o,lab){return `<label class="fld"><span>${lab||'Descripción'}</span><textarea class="inp notes" data-k="note" rows="4">${esc(o.note)}</textarea></label><div class="fld"><span>Web</span><div class="wrow"><input class="inp" type="url" inputmode="url" data-k="web" value="${esc(o.web||'')}" autocomplete="off" aria-label="Web">${o.web&&wUrl(o.web)?`<a class="act wgo wlink" href="${esc(wUrl(o.web))}" target="_blank" rel="noopener noreferrer" aria-label="Abrir la web">${ic('link')}</a>`:''}</div></div>`}
 const wUrl=v=>{v=String(v||'').trim();if(!v)return '';if(!/^[a-z]+:/i.test(v))v='https://'+v;return /^https?:\/\/[^\s<>"]+$/i.test(v)?v:''};
 const wLink=v=>{const u=wUrl(v);return u?`<a class="wlink wico" href="${esc(u)}" target="_blank" rel="noopener noreferrer" aria-label="Web">${ic('link')}</a>`:''};
 function mapsFld(q,lat,lon){q=String(q||'').trim();if(!q&&lat==null)return '';const has=lat!=null&&lon!=null,eq=encodeURIComponent(q);const L=[['Google Maps',has?`https://www.google.com/maps/search/?api=1&query=${lat},${lon}`:`https://www.google.com/maps/search/?api=1&query=${eq}`],['Apple Maps',has?`https://maps.apple.com/?q=${eq}&ll=${lat},${lon}`:`https://maps.apple.com/?q=${eq}`],['OpenStreetMap',has?`https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=15/${lat}/${lon}`:`https://www.openstreetmap.org/search?query=${eq}`]];return `<div class="fld"><span>Abrir en</span><div class="seg mapl">${L.map(([n,u])=>`<a class="act wlink" data-notr href="${esc(u)}" target="_blank" rel="noopener noreferrer">${ic('map')}${n}</a>`).join('')}</div></div>`}
-function tasksFld(ref){return `<div class="fld"><span>Tareas</span>${tasksOf(ref).map(k=>taskRow(k,{noTarget:1})).join('')}<button class="linkbtn" data-newtask="${ref}" style="min-height:36px">+ Añadir tarea</button></div>`}
+function tasksFld(ref){return `<div class="fld"><span>Tareas</span>${tasksOf(ref).map(k=>taskRow(k,{noTarget:1})).join('')}<button class="linkbtn" data-newtask="${ref}" style="min-height:36px">+ Añadir tarea</button></div><div class="fld"><span>Apuntes</span>${apsOf(ref).map(k=>apRow(k,1)).join('')}<button class="linkbtn" data-newap="${ref}" style="min-height:36px">+ Añadir apunte</button></div>`}
 const FOOT=(isNew)=>`<div class="pfoot"><button class="act" data-cancel>Cancelar</button><button class="act go" data-save>${ic('check')}${isNew?'Añadir':'Guardar'}</button></div>`;
 let edNew=false,edMode='';
 function openEd(ref,focus,snap){const o=get(ref);if(!o){if(ed)commitEd();return}const same=ed===ref;if(ed&&!same)commitEd();if(!same){edSnap=snap||JSON.stringify(T);edNew=!!snap}if(focus==='diario')edMode='diario';else if(!same)edMode='';ed=ref;panel.dataset.mode='ed';const t=ref[0];let h='';
@@ -1835,13 +1849,16 @@ function openEd(ref,focus,snap){const o=get(ref);if(!o){if(ed)commitEd();return}
   else if(t==='b'){const ps=stopById(ref.split('|')[1]);h=top('sub',(edNew?'Nuevo lugar dentro de ':'Dentro de ')+esc(ps?ps.name:''))+`<input class="inp big" id="f-name" data-k="name" value="${esc(o.name)}" aria-label="Nombre" autocomplete="off">${coordFld(o)}${o.name||o.lat!=null?mapsFld(o.name+(ps?', '+ps.name+(ps.country?', '+ps.country:''):''),o.lat,o.lon):''}${stateSeg(o,ref).replace(/<button data-st="idea"[^]*?<\/button><button data-st="plan"[^]*?<\/button>/,'').replace('class="state"','class="state" style="grid-template-columns:1fr"')}${notesBlock(o)}<div class="fld"><span>Rutas desde aquí</span>${ps?ps.exps.filter(e=>e.cat==='traslado'&&e.from===o.id).map(e=>expRow(e,ps)).join(''):''}<button class="linkbtn" data-newinner="${ps?ps.id:''}|${o.id}" style="min-height:36px">+ Ruta desde aquí</button></div><button class="act" data-send="${o.id}" style="margin-top:14px">${ic('share')}Enviar este lugar</button><button class="danger" data-delref>${ic('trash')} Eliminar este lugar interno</button>`}
   else if(t==='t'){const opts=[['','Todo el viaje']];const st=stops();st.forEach((s,i)=>{const tw=st.filter(y=>y.key===s.key);opts.push(['s|'+s.id,s.name+(tw.length>1?' ('+(tw.indexOf(s)+1)+'.ª vez)':'')]);for(const e of s.exps)opts.push(['e|'+e.id,'   '+expLabel(e)]);const nx=st[i+1],r=nx&&V().routes[rkey(s,nx)];if(r)opts.push(['r|'+rkey(s,nx),'   '+r.mode+' a '+nx.name])});
     if(o.ref&&!opts.some(x=>x[0]===o.ref))opts.push([o.ref,'No está en '+V().name]);
-    h=top('task',edNew?'Nueva tarea':'Tarea')+`<input class="inp big" id="f-name" data-k="t" value="${esc(o.t)}" aria-label="Tarea" autocomplete="off">
-    <label class="cbx" style="margin-top:6px"><input type="checkbox" data-resv ${o.resv?'checked':''}>Es una reserva</label>
+    const isA=o.kind==='apunte';
+    h=top(isA?'clip':'task',isA?(edNew?'Nuevo apunte':'Apunte'):(edNew?'Nueva tarea':'Tarea'))+`<div class="seg2 tkseg" role="group" aria-label="Tipo"><button class="${isA?'':'on'}" data-tkind="tarea" aria-pressed="${!isA}">${ic('task')}Tarea</button><button class="${isA?'on':''}" data-tkind="apunte" aria-pressed="${isA}">${ic('clip')}Apunte</button></div>
+    <input class="inp big" id="f-name" data-k="t" value="${esc(o.t)}" aria-label="${isA?'Título del apunte':'Tarea'}" placeholder="${isA?'Billete de tren, QR del museo…':''}" autocomplete="off">
+    ${isA?'':`<label class="cbx" style="margin-top:6px"><input type="checkbox" data-resv ${o.resv?'checked':''}>Es una reserva</label>`}
     <label class="fld"><span>De</span><select class="inp" data-tref>${opts.map(([v,l])=>`<option value="${esc(v)}" ${v===(o.ref||'')?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
-    <div class="fld"><span>Fecha límite</span><div class="row2"><label class="mini-f"><span>Día</span><input class="inp" type="date" data-k="due" value="${o.due||''}"></label><label class="mini-f"><span>Hora</span><input class="inp" type="time" data-k="time" value="${esc(o.time)}"></label></div></div>
+    ${isA?'':`<div class="fld"><span>Fecha límite</span><div class="row2"><label class="mini-f"><span>Día</span><input class="inp" type="date" data-k="due" value="${o.due||''}"></label><label class="mini-f"><span>Hora</span><input class="inp" type="time" data-k="time" value="${esc(o.time)}"></label></div></div>
     <div class="fld"><span>Alerta</span><div class="seg">${ALERTS.map(([v,l])=>`<button data-alert="${v==null?'':v}" class="${(o.alert??null)===v?'on':''}">${v!=null?ic('bell'):''}${l}</button>`).join('')}</div></div>
-    <label class="cbx" style="margin-top:14px"><input type="checkbox" data-tdonecb ${o.done?'checked':''}>Hecha</label>
-    ${notesBlock(o)}<button class="danger" data-delref>${ic('trash')} Eliminar tarea</button>`}
+    <label class="cbx" style="margin-top:14px"><input type="checkbox" data-tdonecb ${o.done?'checked':''}>Hecha</label>`}
+    <div class="fld"><span>Imágenes</span><div class="apimgs">${(o.photos||[]).map((p,i)=>`<figure><button data-lb="${ref}|${i}" aria-label="Ver imagen ${i+1}"><img src="${esc(photoSrc(p))}" alt=""></button><button class="rm" data-aprm="${i}" aria-label="Quitar imagen">${ic('x')}</button></figure>`).join('')}<label class="dshadd">${ic('cam')}<span>Añadir</span><input type="file" accept="image/*" multiple data-apimg="${ref}"></label></div><small class="aphint">Billetes, QR, confirmaciones… Si te llega en PDF, haz una captura de pantalla.</small></div>
+    ${notesBlock(o,isA?'Texto':'Notas')}<button class="danger" data-delref>${ic('trash')} ${isA?'Eliminar apunte':'Eliminar tarea'}</button>`}
   const sc=panel.scrollTop;panel.innerHTML=h+FOOT(edNew);panel.classList.add('open');panel.scrollTop=sc;
   if(focus===true){const f=$('#f-text');if(f)setTimeout(()=>f.focus(),60)}else if(focus==='wx'){$('#f-wx')?.scrollIntoView({block:'center'})}else if(typeof focus==='string'&&focus!=='diario'){const f=$('#f-'+focus);if(f)setTimeout(()=>{f.focus();if(f.type==='date')try{f.showPicker&&f.showPicker()}catch(x){}},80)}}
 function locLine(o){return o.lat!=null?`${ic('pin')}<span>En el mapa${o.country?': '+esc(o.country):''}</span><button class="linkbtn" data-placeman>Mover en el mapa</button>`:`<span>Sin situar en el mapa.</span><button class="linkbtn" data-placeman>Situar a mano</button>${SM?`<button class="linkbtn" data-askloc>${SM.pwa?'Buscar dónde está':'Preguntar a Claude dónde está'}</button>`:''}`}
@@ -1951,7 +1968,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){con
   if(b.dataset.kind){push();o.kind=b.dataset.kind;save();renderAll();openEd(ed);return}
   if(b.dataset.mode){push();o.mode=b.dataset.mode;save();renderAll();openEd(ed);return}
   if(b.dataset.rmph){push();o.photos.splice(+b.dataset.rmph,1);save();renderAll();openEd(ed);return}
-  if(b.hasAttribute('data-delref')){push();const[t,a,c]=ed.split('|');if(t==='e'){const f=findExp(a);f.s.exps=f.s.exps.filter(x=>x.id!==a)}if(t==='r')delete V().routes[a];if(t==='b'){const s=stopById(a);s.subs=s.subs.filter(x=>x.id!==c);for(const x of s.exps)if(x.sub===c)x.sub=null}if(t==='t')T.tasks=tasks().filter(x=>x.id!==a);save();commitEd();toast('Quitado. Puedes deshacerlo.')}});
+  if(b.hasAttribute('data-delref')){push();const[t,a,c]=ed.split('|');if(t==='e'){const f=findExp(a);f.s.exps=f.s.exps.filter(x=>x.id!==a)}if(t==='r')delete V().routes[a];if(t==='b'){const s=stopById(a);s.subs=s.subs.filter(x=>x.id!==c);for(const x of s.exps)if(x.sub===c)x.sub=null}if(t==='t')T.tasks=allTk().filter(x=>x.id!==a);save();commitEd();toast('Quitado. Puedes deshacerlo.')}});
 
 /* ---------- budget panel ---------- */
 function budgetPanel(keep){if(ed)commitEd();panel.dataset.mode='budget';const v=V(),b=budget(v),cap=+T.cap||0;const cats=[...Object.keys(CAT),'transporte'];const max=Math.max(...cats.map(c=>b.cat[c]?.t||0),1);const smax=Math.max(...b.stop.map(x=>x.sub+x.route),1);
@@ -2211,7 +2228,7 @@ function closeRead(){RDY=null;$('#read')?.remove()}
 
 /* ---------- tareas ---------- */
 const ALERTS=[[null,'Sin alerta'],[0,'A la hora'],[60,'1 hora antes'],[1440,'1 día antes'],[10080,'1 semana antes']];
-const tasks=()=>T.tasks||(T.tasks=[]);
+const allTk=()=>T.tasks||(T.tasks=[]);const tasks=()=>allTk().filter(k=>k.kind!=='apunte');const aps=()=>allTk().filter(k=>k.kind==='apunte');const apsOf=ref=>aps().filter(k=>k.ref===ref);
 const tasksOf=ref=>tasks().filter(k=>k.ref===ref);
 const slug=s=>String(s||'viaje').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase().replace(/^-|-$/g,'')||'viaje';
 function tWhen(k){if(!k.due)return null;const d=pd(k.due);const m=/^(\d\d):(\d\d)/.exec(k.time||'');d.setHours(m?+m[1]:9,m?+m[2]:0,0,0);return d}
@@ -2224,24 +2241,48 @@ function taskRow(k,opt){const tg=tTarget(k),st=tState(k);const bits=[];
   if(k.alert!=null&&!k.done)bits.push(`<span>${ic('bell')}${esc(alertTxt(k.alert))}</span>`);
   if(!(opt&&opt.noTarget))bits.push(`<span>${ic(tg.icn)}${esc(tg.l)}</span>`);
   return `<div class="task ${st}" data-ed="t|${k.id}"><button class="tchk ${k.done?'on':''}" data-tdone="${k.id}" aria-label="${k.done?'Marcar como pendiente':'Marcar como hecha'}">${ic('check')}</button><span class="tt"><b>${esc(k.t||'Tarea')}</b>${k.resv?'<span class="rtag">Reserva</span>':''}${bits.length?`<small>${bits.join('')}</small>`:''}</span></div>`}
-function tBadge(ref){const n=tasksOf(ref).filter(k=>!k.done);if(!n.length)return '';return `<span class="tkb ${n.some(k=>k.due&&k.due<=today)?'late':''}" title="${pl(n.length,'tarea pendiente','tareas pendientes')}">${ic('task')}${n.length}</span>`}
+function tBadge(ref){const n=tasksOf(ref).filter(k=>!k.done),a=apsOf(ref).length;return (n.length?`<span class="tkb ${n.some(k=>k.due&&k.due<=today)?'late':''}" title="${pl(n.length,'tarea pendiente','tareas pendientes')}">${ic('task')}${n.length}</span>`:'')+(a?`<span class="tkb apb" title="${pl(a,'apunte','apuntes')}">${ic('clip')}${a}</span>`:'')}
 function tasksBox(s){const ks=tasksOf('s|'+s.id).filter(k=>!k.done);return ks.length?`<div class="tbox">${ks.map(k=>taskRow(k,{noTarget:1})).join('')}</div>`:''}
 let tdOpen=false;
+
+let TKV='tareas';
+function apRow(k,noT){const tg=k.ref&&get(k.ref)?label(k.ref):'',ph=k.photos||[];
+  return `<div class="aprow" data-ed="t|${k.id}"><span class="api">${ic('clip')}</span><span class="tt"><b>${esc(k.t||'Apunte')}</b><small>${[noT?'':tg,ph.length?pl(ph.length,'imagen','imágenes'):'',k.note?esc(String(k.note).slice(0,60)):''].filter(Boolean).join(' · ')}</small></span>${ph.length?`<button class="apth" data-lb="t|${k.id}|0" aria-label="Ver ${esc(k.t||'apunte')}"><img src="${esc(photoSrc(ph[0]))}" alt=""></button>`:''}</div>`}
+function apListHTML(){const all=aps();let h=`<div class="thead"><h2>Apuntes</h2><button class="act go" data-newap="">${ic('plus')}Apunte</button></div>`;
+  if(!all.length)return h+`<div class="welcome"><h3>Sin apuntes</h3><p>Guarda aquí lo que no es una tarea: la foto de un billete, el QR de una entrada, la confirmación de una reserva. Los tendrás sin conexión.</p></div>`;
+  const groups=[['','General del viaje']];const st=stops();st.forEach((s,i)=>{groups.push(['s|'+s.id,s.name]);for(const e of s.exps)groups.push(['e|'+e.id,expLabel(e)]);for(const b of s.subs)groups.push(['b|'+s.id+'|'+b.id,b.name]);const nx=st[i+1];if(nx)groups.push(['r|'+rkey(s,nx),s.name+' → '+nx.name])});
+  const known=new Set(groups.map(g=>g[0]));const orphan=all.filter(k=>k.ref&&!known.has(k.ref));
+  for(const [ref,l] of groups){const ks=all.filter(k=>(k.ref||'')===ref&&!(ref===''&&false));if(!ks.length)continue;h+=`<h3 class="tsec aph">${ref?`<button class="linkbtn" data-ed="${ref}">${esc(l)}</button>`:esc(l)}<span>${ks.length}</span></h3>${ks.map(k=>apRow(k,1)).join('')}`}
+  if(orphan.length)h+=`<h3 class="tsec">De otro plan <span>${orphan.length}</span></h3>${orphan.map(k=>apRow(k)).join('')}`;
+  return h}
+function apAddImg(ref,files,after){const o=get(ref);if(!o||!files||!files.length)return;push();Promise.all([...files].map(f=>shrink(f,1600))).then(u=>{u=u.filter(Boolean);o.photos=(o.photos||[]).concat(u);save();renderAll();if(ed===ref)openEd(ref);if(after)after();
+  let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=(localStorage.getItem(k)||'').length}}catch(x){}
+  toast(n>4.2e6?'Imagen guardada. Queda poco espacio en el móvil: quita fotos o imágenes que ya no necesites':u.length>1?u.length+' imágenes añadidas':'Imagen añadida')})}
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.apimg){apAddImg(t.dataset.apimg,t.files);t.value=''}
+  if(t.dataset&&t.dataset.apresv!=null){const ref=t.dataset.apresv,files=t.files;const k={id:uid('t'),kind:'apunte',t:'Confirmación · '+label(ref),due:null,time:'',alert:null,done:false,doneAt:null,resv:false,ref,note:'',alerted:false,photos:[]};allTk().push(k);save();apAddImg('t|'+k.id,files);t.value='';const lb=t.closest('label');if(lb)lb.innerHTML=ic('check')+'Guardado en Apuntes'}},true);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tkind],[data-tkv],[data-newap],[data-aprm]');if(!b)return;e.stopPropagation();
+  if(b.dataset.tkv){TKV=b.dataset.tkv;return renderTasks()}
+  if(b.dataset.newap!=null){const r=b.dataset.newap;if(view!=='tareas'&&r==='')show('tareas');return newTask(r,'apunte')}
+  if(b.dataset.tkind&&ed&&ed[0]==='t'){const o=get(ed);if(!o)return;const ta=document.querySelector('#f-name');if(ta)o.t=ta.value;if(b.dataset.tkind==='apunte')o.kind='apunte';else delete o.kind;save();return openEd(ed)}
+  if(b.dataset.aprm!=null&&ed){const o=get(ed);if(!o)return;push();o.photos.splice(+b.dataset.aprm,1);save();renderAll();return openEd(ed)}},true);
 function renderTasks(){const ks=tasks();const g={vencida:[],hoy:[],proxima:[],sinfecha:[],hecha:[]};for(const k of ks)g[tState(k)].push(k);
   const by=(a,b)=>((a.due||'9')+(a.time||'99')).localeCompare((b.due||'9')+(b.time||'99'));
-  let h=`<div class="thead"><h2>Tareas</h2>${ks.some(k=>k.due&&!k.done)?`<button class="act" data-ics>${ic('cal')}Al calendario</button>`:''}<button class="act go" data-newtask="">${ic('plus')}Tarea</button></div>`;
+  const seg=`<div class="seg2 tkview" role="group" aria-label="Ver"><button class="${TKV==='tareas'?'on':''}" data-tkv="tareas" aria-pressed="${TKV==='tareas'}">${ic('task')}Tareas${ks.filter(k=>!k.done).length?` <em>${ks.filter(k=>!k.done).length}</em>`:''}</button><button class="${TKV==='apuntes'?'on':''}" data-tkv="apuntes" aria-pressed="${TKV==='apuntes'}">${ic('clip')}Apuntes${aps().length?` <em>${aps().length}</em>`:''}</button></div>`;
+  if(TKV==='apuntes'){$('#tareas').innerHTML=seg+apListHTML();return}
+  let h=seg+`<div class="thead"><h2>Tareas</h2>${ks.some(k=>k.due&&!k.done)?`<button class="act" data-ics>${ic('cal')}Al calendario</button>`:''}<button class="act go" data-newtask="">${ic('plus')}Tarea</button></div>`;
   const sec=(t,arr,cls)=>arr.length?`<h3 class="tsec ${cls||''}">${t} <span>${arr.length}</span></h3>${arr.sort(by).map(k=>taskRow(k)).join('')}`:'';
   h+=sec('Vencidas',g.vencida,'late')+sec('Hoy',g.hoy)+sec('Próximas',g.proxima)+sec('Sin fecha',g.sinfecha);
   if(g.hecha.length)h+=`<details class="tdone" ${tdOpen?'open':''}><summary>Hechas <span>${g.hecha.length}</span></summary>${g.hecha.sort(by).map(k=>taskRow(k)).join('')}</details>`;
   if(!ks.length)h+=`<div class="welcome"><h3>Sin tareas</h3></div>`;
   $('#tareas').innerHTML=h}
-function newTask(ref){if(ed)commitEd();const snap=JSON.stringify(T);const k={id:uid('t'),t:'',due:null,time:'',alert:null,done:false,doneAt:null,resv:false,ref:ref||'',note:'',alerted:false};tasks().push(k);menu=null;save();renderAll();openEd('t|'+k.id,'name',snap)}
+function newTask(ref,kind){if(ed)commitEd();const snap=JSON.stringify(T);const k={id:uid('t'),t:'',due:null,time:'',alert:null,done:false,doneAt:null,resv:false,ref:ref||'',note:'',alerted:false,photos:[]};if(kind==='apunte')k.kind='apunte';allTk().push(k);menu=null;save();renderAll();openEd('t|'+k.id,'name',snap)}
 function toggleTask(id){const k=tasks().find(x=>x.id===id);if(!k)return;push();k.done=!k.done;k.doneAt=k.done?today:null;save();renderAll();if(ed)openEd(ed);
   if(k.done&&k.resv&&/^[er]\|/.test(k.ref)&&get(k.ref))return resvPanel(k);toast(k.done?'Tarea hecha':'Tarea pendiente')}
 function resvPanel(k){if(ed)commitEd();const o=get(k.ref);if(!o)return;panel.dataset.mode='resv';
   panel.innerHTML=`<div class="ph"><b style="font-size:20px">Reserva hecha</b><button class="ibtn" data-close aria-label="Cerrar">${ic('x')}</button></div><div class="rbig">${ic(k.ref[0]==='r'?'ruta':o.cat)}<b>${esc(k.ref[0]==='e'?expLabel(o):label(k.ref))}</b></div>
   <label class="fld"><span>Localizador</span><input class="inp" id="rv-ref" value="${esc(o.ref)}" autocomplete="off"></label>
   <label class="fld"><span>Coste</span><div class="money"><input class="inp" type="number" min="0" inputmode="decimal" id="rv-cost" value="${o.cost??''}"></div></label>
+  <label class="act apresv">${ic('clip')}Añadir el billete o la confirmación<input type="file" accept="image/*" multiple data-apresv="${esc(k.ref)}"></label>
   <div class="pfoot"><button class="act" data-close>Ahora no</button><button class="act go" data-resvok="${k.id}">${ic('check')}Marcar reservado</button></div>`;
   panel.classList.add('open');panel.scrollTop=0;setTimeout(()=>$('#rv-ref')?.focus(),80)}
 function resvOk(id){const k=tasks().find(x=>x.id===id);const o=k&&get(k.ref);if(!o)return closePanel();push();o.ref=($('#rv-ref').value||'').trim()||'Reservado';const c=$('#rv-cost').value;if(c!=='')o.cost=Math.max(0,+c);if(!o.done)o.plan=true;save();closePanel();renderAll();toast('Reservado')}
@@ -2794,7 +2835,7 @@ function xiaPanel(ref){if(ed)commitEd();const c=xiaCtx(ref);if(!c)return;if(xiaR
   <button class="act" data-xread style="margin-top:8px">Leer respuesta</button><div id="xiaprev">${prev}</div>`;panel.classList.add('open');panel.scrollTop=sc}
 function xiaRead(){if(isChat(xiaResp)){chResp=xiaResp;xiaResp='';return chGo()}const o=iaExtract(xiaResp);if(!o||typeof o!=='object'){xiaList=null;xiaPanel(xiaRef);return toast('No encuentro el bloque <<<CUADERNO en la respuesta')}xiaList=xiaItems(o,xiaRef);xiaSel=new Set(xiaList.map((x,i)=>x.sec==='stop'?-1:i).filter(i=>i>=0));xiaPanel(xiaRef);$('#xiaprev')?.scrollIntoView({block:'start'})}
 function xiaAdd(){let ref=xiaRef;const xiaRef0=ref,c=xiaCtx(ref);if(!c||!xiaList)return;const pick=xiaList.filter((x,i)=>xiaSel.has(i));if(!pick.length)return toast('Nada seleccionado');push();const o=c.o;if(!o.guide)o.guide=fixGuide({});const g=o.guide;g.at=today;let n=0;
-  for(const x of pick){if(x.g){(g[x.g]=g[x.g]||[]).push(x.v);n++}else if(x.sec==='task'){tasks().push({id:uid('t'),t:x.t,due:null,time:'',alert:null,done:false,doneAt:null,resv:true,ref,note:'',alerted:false});n++}
+  for(const x of pick){if(x.g){(g[x.g]=g[x.g]||[]).push(x.v);n++}else if(x.sec==='task'){allTk().push({id:uid('t'),t:x.t,due:null,time:'',alert:null,done:false,doneAt:null,resv:true,ref,note:'',alerted:false});n++}
     else if(x.sec==='stop'&&c.kind==='r'){const st=stops(),i=st.indexOf(c.a);if(i<0)continue;const s={id:uid('s'),name:x.n,key:uid('k'),plan:false,prio:0,prep:[],wx:null,lat:null,lon:null,country:'',arrive:o.date||null,aTime:'',depart:o.date||null,dTime:'',exps:[],subs:[],note:x.d||'',done:false,doneAt:null,diary:'',photos:[],ai:true};
       const k0=rkey(c.a,c.b),rt=V().routes[k0];st.splice(i+1,0,s);if(rt){V().routes[rkey(c.a,s)]=rt;delete V().routes[k0];xiaRef=ref='r|'+rkey(c.a,s)}c.b=s;n++}}
   if(ref!==xiaRef0)for(const k of tasks())if(k.ref===xiaRef0)k.ref=ref;
@@ -2890,7 +2931,7 @@ function chDoc(){const G=CHG[LANG]||CHG.es,v=V(),st=v.stops,L=[],priv=chPriv;con
   const W=[];st.forEach((s,i)=>{for(const w of warnings(v,s,i))W.push(s.name+': '+tr(w.t))});if(W.length)L.push('- '+L3('Avisos de la app: ','App warnings: ','Ostrzeżenia aplikacji: '),...W.map(x=>'  - '+x));L.push('');
   L.push(G.it);st.forEach((s,i)=>{L.push('',`### ${i+1}. ${s.name} [s:${s.id}]${s.country?' · '+s.country:''}`);
     L.push([s.arrive?L3('Llegada ','Arrival ','Przyjazd ')+s.arrive+(s.aTime?' '+s.aTime:''):'',s.depart?L3('Partida ','Departure ','Wyjazd ')+s.depart+(s.dTime?' '+s.dTime:''):'',L3('estado: ','status: ','status: ')+stL(s),prL(s.prio)].filter(Boolean).join(' · '));
-    if(s.note)L.push(L3('Notas: ','Notes: ','Notatki: ')+one(s.note));if(s.web)L.push('Web: '+s.web);if(s.subs.length)L.push(L3('Lugares dentro: ','Places inside: ','Miejsca w środku: ')+s.subs.map(x=>x.name+` [b:${x.id}]`+(x.note?' ('+one(x.note)+')':'')).join('; '));
+    if(s.note)L.push(L3('Descripción: ','Notes: ','Notatki: ')+one(s.note));if(s.web)L.push('Web: '+s.web);if(s.subs.length)L.push(L3('Lugares dentro: ','Places inside: ','Miejsca w środku: ')+s.subs.map(x=>x.name+` [b:${x.id}]`+(x.note?' ('+one(x.note)+')':'')).join('; '));
     const ex=s.exps;if(ex.length){L.push(L3('Experiencias:','Experiences:','Atrakcje:'));for(const e of ex){const t=[`- [e:${e.id}] ${e.cat}${e.kind?'/'+e.kind:''}: ${e.cat==='traslado'?expLabel(e):e.text||''}`,e.date?(e.date+(e.time?' '+e.time:'')+(e.time2?'–'+e.time2:'')+(e.date2&&e.cat==='alojamiento'?' → '+e.date2:'')):'',e.cost?e.cost+' €':'',exL(e),prL(e.prio),e.ref?L3('reservado','booked','zarezerwowane')+(e.ref!=='Reservado'?' ('+e.ref+')':''):'',e.note?L3('notas: ','notes: ','notatki: ')+one(e.note):'',e.web?'web: '+e.web:'',priv&&e.diary?L3('diario: ','diary: ','dziennik: ')+one(e.diary):''].filter(Boolean).join(' · ');L.push(t)}}
     if((s.prep||[]).length)L.push(L3('Preparativos: ','Preparations: ','Przygotowania: ')+s.prep.map(p=>p.t+(p.done?' ✓':'')).filter(x=>x.trim()).join('; '));
     if(s.guide&&gCount(s.guide))L.push(L3('Guía: ','Guide: ','Przewodnik: ')+gCount(s.guide)+L3(' apuntes',' notes',' notatek'));if(priv&&s.guide&&s.guide.notas)L.push(L3('Mis notas: ','My notes: ','Moje notatki: ')+one(s.guide.notas));if(priv&&s.diary)L.push(L3('Diario: ','Diary: ','Dziennik: ')+one(s.diary));
