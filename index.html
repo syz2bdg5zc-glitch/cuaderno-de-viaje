@@ -2543,10 +2543,10 @@ function guidePanel(sid){if(ed)commitEd();const s=owner(sid);if(!s)return;panel.
 
 /* ---------- PDF ---------- */
 const PW=1240,PH=1754,PM=96;
-const PC={ink:'#17181c',mut:'#62656d',line:'#e3e3e6',yel:'#ffd23f',yelT:'#fff4c4',blue:'#2f6fde',blueT:'#e8effc',red:'#e2442f',sea:'#e8f0f8',land:'#efebe1',soft:'#f4f4f6'};
-const FF=(w,s,h)=>`${w} ${s}px ${h?'Caveat, cursive':'Outfit, system-ui, sans-serif'}`;
+const PC={ink:'#1b1d22',mut:'#655e51',line:'#e1dbcd',yel:'#e9b949',yelT:'#fbf0d2',blue:'#3e6fa8',blueT:'#e6edf6',red:'#b8452f',sea:'#e4ecf2',land:'#ece6d8',soft:'#f1ede4'};
+const FF=(w,s,h)=>`${w} ${s}px ${h?'Caveat, cursive':'Outfit, system-ui, sans-serif'}`;const FS=(w,s)=>`${w} ${s}px Newsreader, Georgia, serif`;try{document.fonts&&document.fonts.load('500 40px Newsreader')}catch(e){}
 const tick=()=>new Promise(r=>setTimeout(r,0));
-function newPage(){const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,PW,PH);return {c,x}}
+function newPage(){const c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d');x.fillStyle='#fdfbf7';x.fillRect(0,0,PW,PH);return {c,x}}
 function wrapT(x,text,maxW){text=tr(text);const out=[];for(const para of String(text||'').split('\n')){let line='';for(const w of para.split(/\s+/)){if(!w)continue;const t=line?line+' '+w:w;if(x.measureText(t).width>maxW&&line){out.push(line);line=w}else line=t}if(line)out.push(line)}return out}
 function fitT(x,text,maxW){text=String(tr(text)||'');if(x.measureText(text).width<=maxW)return text;let t=text;while(t.length>1&&x.measureText(t+'…').width>maxW)t=t.slice(0,-1);return t+'…'}
 function rr(x,X,Y,W,H,r){x.beginPath();if(x.roundRect)x.roundRect(X,Y,W,H,r);else x.rect(X,Y,W,H)}
@@ -2587,45 +2587,45 @@ function drawMapC(x,X,Y,W,H,st,focus){x.save();x.translate(X,Y);x.beginPath();x.
     const left=px+w/2+12+lw>W-16||(pts.some(([qx,qy])=>qx>px+4&&qx<px+lw+70&&Math.abs(qy-py)<40)&&!pts.some(([qx,qy])=>qx<px-4&&qx>px-lw-70&&Math.abs(qy-py)<40));
     const tx=left?px-w/2-12-lw:px+w/2+12;x.lineWidth=9;x.strokeStyle=PC.sea;x.lineJoin='round';x.strokeText(s.name,tx,py+11);x.fillStyle=PC.ink;x.fillText(s.name,tx,py+11);x.globalAlpha=1}
   x.restore()}
-function pgHead(x,title,sub){x.font=FF(700,64);x.fillStyle=PC.ink;x.fillText(title,PM,PM+50);x.fillStyle=PC.yel;x.fillRect(PM,PM+72,140,10);if(sub){x.font=FF(500,30);x.fillStyle=PC.mut;x.fillText(fitT(x,sub,PW-2*PM),PM,PM+134)}}
+function pgHead(x,title,sub){x.font=FS(500,64);x.fillStyle=PC.ink;x.fillText(title,PM,PM+50);x.fillStyle=PC.yel;x.fillRect(PM,PM+74,120,6);if(sub){x.font=FF(500,30);x.fillStyle=PC.mut;x.fillText(fitT(x,sub,PW-2*PM),PM,PM+134)}}
 function pgCover(mode,cov){const {c,x}=newPage();const v=V(),r=range(v),b=budget(v);
   if(cov)coverImg(x,cov,0,0,PW,1010);else drawMapC(x,0,0,PW,1010,v.stops,null);
   const g=x.createLinearGradient(0,790,0,1010);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'#fff');x.fillStyle=g;x.fillRect(0,790,PW,222);
   x.font=FF(700,28);const tag=mode==='plan'?'PLAN DE VIAJE':'CUADERNO DE RECUERDOS';const tw=x.measureText(tag).width;rr(x,PM,PM,tw+52,60,30);x.fillStyle=PC.ink;x.fill();x.fillStyle='#fff';x.fillText(tag,PM+26,PM+40);
-  let y=1100;x.font=FF(700,116);for(const l of wrapT(x,T.name,PW-2*PM).slice(0,3)){const w=x.measureText(l).width;x.fillStyle=PC.yel;x.fillRect(PM-14,y-58,w+28,70);x.fillStyle=PC.ink;x.fillText(l,PM,y);y+=128}
+  let y=1100;x.font=FS(500,116);for(const l of wrapT(x,T.name,PW-2*PM).slice(0,3)){x.fillStyle=PC.ink;x.fillText(l,PM,y);y+=128}x.fillStyle=PC.yel;x.fillRect(PM,y-100,170,7);
   x.font=FF(500,40);x.fillStyle=PC.mut;x.fillText(fitT(x,[r?rangeTxt(r.a,r.b):'',v.name].filter(Boolean).join(' · '),PW-2*PM),PM,y+4);
   const nE=v.stops.reduce((a,s)=>a+s.exps.filter(e=>e.cat!=='traslado').length,0),nD=v.stops.reduce((a,s)=>a+s.exps.filter(e=>e.done&&e.cat!=='traslado').length,0);
   const stats=[[r?String(nights(r.a,r.b)+1):'—','días'],[String(new Set(v.stops.map(s=>s.key)).size),'lugares'],[String(mode==='plan'?nE:nD),mode==='plan'?'experiencias':'vividas'],[eur(mode==='plan'?b.total:b.spent),mode==='plan'?'presupuesto':'gastado']];
   const sy=PH-PM-150,cw=(PW-2*PM)/4;x.fillStyle=PC.ink;x.fillRect(PM,sy-30,PW-2*PM,3);
-  stats.forEach(([n,l],i)=>{x.fillStyle=PC.ink;x.font=FF(700,76);if(x.measureText(n).width>cw-20)x.font=FF(700,54);x.fillText(n,PM+i*cw,sy+66);x.font=FF(500,28);x.fillStyle=PC.mut;x.fillText(l,PM+i*cw,sy+110)});
+  stats.forEach(([n,l],i)=>{x.fillStyle=PC.ink;x.font=FS(500,76);if(x.measureText(n).width>cw-20)x.font=FS(500,54);x.fillText(n,PM+i*cw,sy+66);x.font=FF(500,28);x.fillStyle=PC.mut;x.fillText(l,PM+i*cw,sy+110)});
   return c}
 function pgRoute(mode){const {c,x}=newPage();const v=V(),st=v.stops,b=budget(v),r=range(v);pgHead(x,'El recorrido',v.name+(r?' · '+rangeTxt(r.a,r.b):''));
   const bh=420,top=PM+200;let avail=PH-PM-60-top-bh,showB=true;let rowH=Math.min(150,avail/Math.max(st.length,1));if(rowH<80){showB=false;avail+=bh;rowH=Math.min(150,avail/Math.max(st.length,1))}
   const k=Math.max(.5,Math.min(1,rowH/130)),cx=PM+38;
   st.forEach((s,i)=>{const cy=top+i*rowH+30*k;
-    if(i<st.length-1){const nx=st[i+1],ro=v.routes[rkey(s,nx)];const solid=ro&&(ro.plan||ro.done);x.strokeStyle=ro?(ro.done?'#d9a900':ro.plan?PC.blue:PC.mut):PC.line;x.lineWidth=solid?6:4;x.setLineDash(solid?[]:[10,10]);x.beginPath();x.moveTo(cx,cy+30*k);x.lineTo(cx,cy+rowH-30*k);x.stroke();x.setLineDash([]);
+    if(i<st.length-1){const nx=st[i+1],ro=v.routes[rkey(s,nx)];const solid=ro&&(ro.plan||ro.done);x.strokeStyle=ro?(ro.done?PC.yel:ro.plan?PC.ink:PC.mut):PC.line;x.lineWidth=solid?6:4;x.setLineDash(solid?[]:[10,10]);x.beginPath();x.moveTo(cx,cy+30*k);x.lineTo(cx,cy+rowH-30*k);x.stroke();x.setLineDash([]);
       if(ro&&rowH>=90){const t=[ro.mode,ro.cost?eur(ro.cost):'',ro.ref&&!ro.done&&mode==='plan'?'reservado':''].filter(Boolean).join(' · ');x.font=FF(500,24);x.fillStyle=PC.mut;drawIc(x,'ruta',cx+30,cy+rowH*.62-20,24,PC.mut);x.fillText(t,cx+62,cy+rowH*.62)}}
-    x.beginPath();x.arc(cx,cy,30*k,0,7);x.fillStyle=stopFill(s);x.fill();x.lineWidth=3;x.strokeStyle=PC.ink;if(!s.plan&&!s.done)x.setLineDash([6,5]);x.stroke();x.setLineDash([]);
-    x.font=FF(700,28*k);x.fillStyle=s.done||!s.plan?PC.ink:'#fff';x.textAlign='center';x.fillText(String(i+1),cx,cy+10*k);x.textAlign='left';
-    x.font=FF(700,42*k);x.fillStyle=PC.ink;const nm=fitT(x,s.name,PW-2*PM-400);x.fillText(nm,cx+60,cy+14*k);let nx2=cx+60+x.measureText(nm).width+16;
+    x.beginPath();x.arc(cx,cy,30*k,0,7);x.fillStyle=!s.plan&&!s.done?'#fdfbf7':STAGEC[i%STAGEC.length];x.fill();x.lineWidth=3;x.strokeStyle=!s.plan&&!s.done?PC.mut:'#fdfbf7';if(!s.plan&&!s.done)x.setLineDash([6,5]);x.stroke();x.setLineDash([]);
+    x.font=FF(700,28*k);x.fillStyle=!s.plan&&!s.done?PC.ink:'#fff';x.textAlign='center';x.fillText(String(i+1),cx,cy+10*k);x.textAlign='left';
+    x.font=(!s.plan&&!s.done?'italic ':'')+FS(500,46*k);x.fillStyle=PC.ink;const nm=fitT(x,s.name,PW-2*PM-400);x.fillText(nm,cx+60,cy+14*k);let nx2=cx+60+x.measureText(nm).width+16;
     if(s.pin){drawIc(x,'tack',nx2,cy-14*k,30*k,PC.red,true);nx2+=42*k}
     [...new Set(s.exps.map(e=>e.cat))].filter(c2=>c2!=='otro'&&c2!=='traslado').forEach((c2,j)=>drawIc(x,c2,nx2+j*38*k,cy-12*k,28*k,PC.mut));
     const n=s.arrive&&s.depart?nights(s.arrive,s.depart):0;const dt=s.arrive&&s.depart?`${sd(s.arrive)} → ${sd(s.depart)}${n>0?' · '+pl(n,'noche','noches'):''}`:s.arrive?'Llegada '+sd(s.arrive):s.depart?'Salida '+sd(s.depart):'';
     if(dt&&rowH>=64){x.font=FF(500,Math.round(26*k+2));x.fillStyle=PC.mut;x.fillText(dt,cx+60,cy+50*k)}
     const sub=stopSub(s);if(sub){x.font=FF(600,Math.round(32*k));x.fillStyle=PC.ink;x.textAlign='right';x.fillText(eur(sub),PW-PM,cy+14*k);x.textAlign='left'}});
   if(showB){const y0=PH-PM-60-bh+50;x.fillStyle=PC.soft;rr(x,PM-28,y0-30,PW-2*PM+56,bh-20,28);x.fill();
-    x.font=FF(700,34);x.fillStyle=PC.ink;x.fillText('Presupuesto',PM,y0+30);x.font=FF(700,60);x.textAlign='right';x.fillText(eur(mode==='plan'?b.total:b.spent),PW-PM,y0+40);
+    x.font=FF(700,34);x.fillStyle=PC.ink;x.fillText('Presupuesto',PM,y0+30);x.font=FS(500,60);x.textAlign='right';x.fillText(eur(mode==='plan'?b.total:b.spent),PW-PM,y0+40);
     x.font=FF(500,24);x.fillStyle=PC.mut;x.fillText(mode==='plan'?(b.spent?`${eur(b.spent)} ya gastado`:'previsto'):`de ${eur(b.total)} previsto`,PW-PM,y0+76);x.textAlign='left';
     const cats=[...Object.keys(CAT),'transporte'].filter(c2=>b.cat[c2]);const mx=Math.max(...cats.map(c2=>b.cat[c2].t),1),bw=PW-2*PM-400;
     cats.slice(0,7).forEach((c2,j)=>{const y=y0+108+j*36,bc=b.cat[c2];x.font=FF(500,26);x.fillStyle=PC.ink;x.fillText(c2==='transporte'?'Transporte':CAT[c2],PM,y+20);
-      x.fillStyle='#fff';rr(x,PM+230,y,bw,24,12);x.fill();x.fillStyle=mode==='plan'?'rgba(47,111,222,.45)':'rgba(47,111,222,.16)';rr(x,PM+230,y,Math.max(24,bw*bc.t/mx),24,12);x.fill();
+      x.fillStyle='#fff';rr(x,PM+230,y,bw,24,12);x.fill();x.fillStyle=mode==='plan'?'rgba(27,29,34,.3)':'rgba(27,29,34,.12)';rr(x,PM+230,y,Math.max(24,bw*bc.t/mx),24,12);x.fill();
       if(bc.s){x.fillStyle=PC.yel;rr(x,PM+230,y,Math.max(24,bw*bc.s/mx),24,12);x.fill()}x.font=FF(600,26);x.fillStyle=PC.ink;x.textAlign='right';x.fillText(eur(mode==='plan'?bc.t:bc.s),PW-PM,y+20);x.textAlign='left'})}
   return c}
 async function placePages(mode,v,s,i,pages,dayOwner,wxOwn){let pg=newPage(),x=pg.x;pages.push(pg.c);const BOT=PH-PM-40,CW=PW-2*PM;
   const sim=s.img?await loadImg(s.img):null;if(sim)coverImg(x,sim,0,0,PW,440);else if(s.lat!=null)drawMapC(x,0,0,PW,440,v.stops,s);else{x.fillStyle=PC.soft;x.fillRect(0,0,PW,440)}
-  x.beginPath();x.arc(PM+48,440,48,0,7);x.fillStyle=stopFill(s);x.fill();x.lineWidth=4;x.strokeStyle=PC.ink;x.stroke();x.font=FF(700,44);x.fillStyle=s.done||!s.plan?PC.ink:'#fff';x.textAlign='center';x.fillText(String(i+1),PM+48,456);x.textAlign='left';
+  const SCc=STAGEC[i%STAGEC.length];x.fillStyle=SCc;x.fillRect(0,432,PW,10);x.beginPath();x.arc(PM+48,440,48,0,7);x.fillStyle=SCc;x.fill();x.lineWidth=5;x.strokeStyle='#fdfbf7';x.stroke();x.font=FF(700,44);x.fillStyle='#fff';x.textAlign='center';x.fillText(String(i+1),PM+48,456);x.textAlign='left';
   const tw=v.stops.filter(o=>o.key===s.key);
-  let y=590;x.font=FF(700,88);x.fillStyle=PC.ink;const nl=wrapT(x,s.name,CW).slice(0,2);nl.forEach((l,j)=>{x.fillText(l,PM,y);if(j<nl.length-1)y+=96});
+  let y=590;x.font=FS(500,88);x.fillStyle=PC.ink;const nl=wrapT(x,s.name,CW).slice(0,2);nl.forEach((l,j)=>{x.fillText(l,PM,y);if(j<nl.length-1)y+=96});
   y+=52;let mx=PM;if(s.pin){drawIc(x,'tack',PM,y-25,30,PC.red,true);mx=PM+50}
   const meta=[s.country,!s.plan&&!s.done?'tentativo':'',tw.length>1?`${tw.indexOf(s)+1}.ª vez`:''].filter(Boolean).join(' · ');if(meta){x.font=FF(500,30);x.fillStyle=PC.mut;x.fillText(meta,mx,y)}
   y+=34;const chips=[];if(s.arrive)chips.push(['in','Llegas '+sd(s.arrive)+(s.aTime?' · '+s.aTime:''),'#fff']);if(s.depart)chips.push(['out','Sales '+sd(s.depart)+(s.dTime?' · '+s.dTime:''),'#fff']);
@@ -2636,7 +2636,7 @@ async function placePages(mode,v,s,i,pages,dayOwner,wxOwn){let pg=newPage(),x=pg
   if(chips.length){y+=6;let cx=PM;for(const[icn,t,f]of chips){x.font=FF(600,28);const cw=x.measureText(t).width+72;if(cx+cw>PW-PM&&cx>PM){cx=PM;y+=70}rr(x,cx,y,cw,56,16);x.fillStyle=f;x.fill();x.lineWidth=2.5;x.strokeStyle=PC.ink;x.stroke();drawIc(x,icn,cx+16,y+14,28,PC.ink);x.fillStyle=PC.ink;x.fillText(t,cx+54,y+38);cx+=cw+12}y+=56}
   y+=20;if(mode==='plan'&&w&&w.note){x.font='italic '+FF(400,26);x.fillStyle=PC.mut;x.fillText(fitT(x,w.note,CW),PM,y+22);y+=40}
   y+=10;
-  const need=h=>{if(y+h<=BOT)return;const p=newPage();pages.push(p.c);x=p.x;x.font=FF(700,48);x.fillStyle=PC.ink;x.fillText(s.name,PM,PM+40);x.fillStyle=PC.yel;x.fillRect(PM,PM+62,110,9);y=PM+120};
+  const need=h=>{if(y+h<=BOT)return;const p=newPage();pages.push(p.c);x=p.x;x.font=FS(500,48);x.fillStyle=PC.ink;x.fillText(s.name,PM,PM+40);x.fillStyle=PC.yel;x.fillRect(PM,PM+62,110,9);y=PM+120};
   const sec=t=>{need(130);y+=26;x.font=FF(700,26);x.fillStyle=PC.red;const ls='letterSpacing' in x;if(ls)x.letterSpacing='3px';x.fillText(t.toUpperCase(),PM,y+26);if(ls)x.letterSpacing='0px';x.fillStyle=PC.line;x.fillRect(PM,y+42,CW,2);y+=68};
   const para=(text,font,col,lh,ind,bar)=>{x.font=font;const ls=wrapT(x,text,CW-(ind||0));for(const l of ls){need(lh);if(bar){x.fillStyle=PC.yel;x.fillRect(PM+(ind||0)-26,y,8,lh)}x.font=font;x.fillStyle=col;x.fillText(l,PM+(ind||0),y+lh*.76);y+=lh}};
   if(mode==='plan'&&s.note){para(s.note,'italic '+FF(400,32),PC.ink,46,26,true);y+=14}
@@ -2717,7 +2717,7 @@ function pdfPanel(){if(ed)commitEd();panel.dataset.mode='pdf';const v=V();if(!pd
   <h3 style="margin:26px 0 8px">Tu IA</h3><button class="act" data-chat style="width:100%;justify-content:center;min-height:48px">${ic('spark')}Hablar del viaje con tu IA</button>`;
   panel.classList.add('open');panel.scrollTop=0}
 async function pdfGo(btn){if(pdfBusy)return;pdfBusy=true;btn.disabled=true;const say=m=>{const el=$('#pdfst');if(el)el.textContent=m};const mode=pdfMode;
-  try{say('Preparando…');try{await Promise.all(['400 30px Outfit','500 30px Outfit','600 30px Outfit','700 30px Outfit','500 30px Caveat','700 30px Caveat'].map(f=>document.fonts.load(f)))}catch(e){}
+  try{say('Preparando…');try{await Promise.all(['400 30px Outfit','500 30px Outfit','600 30px Outfit','700 30px Outfit','500 30px Caveat','700 30px Caveat','500 60px Newsreader','400 30px Newsreader','italic 400 30px Newsreader'].map(f=>document.fonts.load(f)))}catch(e){}
     try{await loadGeo()}catch(e){}
     const pages=await buildPdfPages(mode,(i,n)=>say(`Página ${i} de ${n}…`));say('Montando el PDF…');const blob=await pdfFromCanvases(pages,T.name);
     const th=$('#pdfthumbs');if(th){th.innerHTML='';for(const c of pages){const sm=document.createElement('canvas');sm.width=310;sm.height=439;sm.getContext('2d').drawImage(c,0,0,310,439);const im=document.createElement('img');im.src=sm.toDataURL('image/jpeg',.82);im.alt='Página '+(th.children.length+1);th.appendChild(im)}}
@@ -2752,7 +2752,7 @@ async function postalFront(D){const W=1500,H=1000,c=document.createElement('canv
   const ch=[D.s&&D.s.country,monthYear(D.d)].filter(Boolean).join(' · ');if(ch){x.font=FF(600,28);const cw=x.measureText(ch).width+44;x.fillStyle='rgba(23,24,28,.72)';rrect(x,W-M-30-cw,M+30,cw,54,27);x.fill();x.fillStyle='#fff';x.fillText(ch,W-M-30-cw+22,M+67)}
   return c}
 async function postalBack(D){const W=1500,H=1000,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  try{await Promise.all(['600 30px Outfit','700 30px Outfit','500 30px Caveat','700 30px Caveat'].map(f=>document.fonts.load(f)))}catch(e){}
+  try{await Promise.all(['600 30px Outfit','700 30px Outfit','500 30px Caveat','700 30px Caveat','500 60px Newsreader','400 30px Newsreader','italic 400 30px Newsreader'].map(f=>document.fonts.load(f)))}catch(e){}
   x.fillStyle='#fbf8f1';x.fillRect(0,0,W,H);const stopN=D.s?D.s.name:(D.title||T.name);
   x.fillStyle='#d9d3c6';x.fillRect(890,70,2,H-140);
   x.fillStyle=PC.mut;x.font=FF(600,26);x.fillText(fitT(x,`${tr('DESDE')} ${stopN.toUpperCase()}, ${longD(D.d).toUpperCase()}`,780),70,110);
@@ -2771,7 +2771,7 @@ async function shRender(d){shBlob=null;shBack=null;const c=await shDraw();if(pan
 let shNT=null;document.addEventListener('input',e=>{if(e.target.id!=='shnote')return;shNotes[shDay]=e.target.value;clearTimeout(shNT);shNT=setTimeout(()=>shRender(shDay),600)});
 function findStopOf(x){const t=x.ref[0];if(t==='s')return x.o;if(t==='e'){const f=findExp(x.o.id);return f&&f.s}if(t==='r')return stopById(x.ref.slice(2).split('>')[0]);if(t==='b')return stopById(x.ref.split('|')[1]);return null}
 async function shDraw(){if(shStyle==='postal')return postalFront(shData(shDay));const D=shData(shDay),W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
-  try{await Promise.all(['500 30px Outfit','700 30px Outfit','500 30px Caveat','700 30px Caveat'].map(f=>document.fonts.load(f)))}catch(e){}
+  try{await Promise.all(['500 30px Outfit','700 30px Outfit','500 30px Caveat','700 30px Caveat','500 60px Newsreader','400 30px Newsreader','italic 400 30px Newsreader'].map(f=>document.fonts.load(f)))}catch(e){}
   const it=D.ph.length?D.ph[shPh%D.ph.length]:null,im=it?await photoImg(it.p):null;const place=D.s?D.s.name:T.name,date=longD(D.d);
   const lines=(t,font,mw,max)=>{x.font=font;const l=wrapT(x,t,mw);if(l.length>max){l.length=max;l[max-1]=fitT(x,l[max-1]+'…',mw)}return l};
   if(shStyle==='foto'){x.fillStyle='#1b1c20';x.fillRect(0,0,W,H);if(im)coverImg(x,im,0,0,W,H);else{try{await loadGeo()}catch(e){}if(D.s&&D.s.lat!=null)drawMapC(x,0,0,W,H,V().stops,D.s)}
