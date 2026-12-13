@@ -802,6 +802,29 @@ h2.bname{font-family:var(--serif);font-weight:500;font-size:25px;letter-spacing:
 .foldup{display:inline-flex;align-items:center;gap:6px;min-height:50px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:none;font-weight:600;font-size:15px;color:var(--ink)}
 .subt2{margin:10px 2px 0;font-size:14px;color:var(--mut);text-align:right}.subt2 b{color:var(--ink)}
 .sbox .dates .dch{border-radius:12px}
+
+/* fase 4 · datos, diario, apuntes, días e inicio */
+.task,.aprow{border:0;border-radius:16px;background:var(--card);box-shadow:0 1px 0 var(--line),0 6px 16px -10px rgba(60,45,20,.18)}
+.tbox .task{box-shadow:none;background:var(--soft)}
+.tsec{font-size:12px;font-weight:600;letter-spacing:.1em}
+.tsec span{font-weight:600}
+.aph{font-family:var(--serif);text-transform:none;letter-spacing:0;font-size:19px;font-weight:500;color:var(--ink)}.aph span{font-family:Outfit,sans-serif;font-size:13px;color:var(--mut)}
+.dsec{background:var(--card);border:0;box-shadow:0 1px 0 var(--line),0 8px 22px -12px rgba(60,45,20,.18)}
+.dmini div,.dmi,.dpi span{background:var(--soft);border-color:transparent}
+.dhero{background:radial-gradient(110% 70% at 100% 0%,color-mix(in srgb,#c8553d 38%,transparent) 0%,transparent 60%),linear-gradient(165deg,#22252b 0%,#15171b 100%)}
+.dhero h2{font-family:var(--serif);font-weight:500;letter-spacing:-.015em}
+.dkick{letter-spacing:.11em}
+.chc.np{background:var(--chc,#1d2635)}
+.chc.np .chov{background:none}
+.side{background:var(--card);border:0;box-shadow:0 1px 0 var(--line)}
+.day{border-top-color:var(--line)}
+.day .dn b{font-family:var(--serif);font-weight:500}
+.day.today .dn b{color:inherit;background:var(--viv);color:#2a2210;border-radius:10px;padding:0 6px}
+#cal .chip{border-width:0;border-radius:12px;background:var(--soft)}
+#cal .chip.place{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+.hero h1{font-family:var(--serif);font-weight:500;letter-spacing:-.025em}
+.tcard,.feat{border:0;box-shadow:0 1px 0 var(--line),0 10px 24px -14px rgba(60,45,20,.28)}
+.tinfo b{font-family:var(--serif);font-weight:500;font-size:21px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffd23f"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cuaderno"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
@@ -2283,7 +2306,7 @@ function renderDiary(){const v=V(),r=range(v),en=entries(v);T.wxReal=T.wxReal||{
   let h=`<div class="dbar2"><h2>Diario</h2>${days.length||pre||post?`<button class="act" data-read>${ic('book')}Leer</button>`:''}${anyViv?`<button class="act" data-tour="viv" aria-label="Volver a recorrerlo en el mapa">${ic('map')}Recorrerlo</button>`:''}</div>`+pre;
   if(!days.length&&!pre){h+=`<div class="welcome"><h3>Tu cuaderno del viaje</h3><p>Lo que escribas antes de salir irá al prólogo, «Antes de partir». ${r?`Desde el ${sd(r.a)} tendrás una página por día.`:'Cuando el viaje tenga fechas tendrás una página por día.'} Usa el botón «Escribir».</p></div>`}
   chapters(v,days).forEach((ch,ci)=>{const s=ch.s,cv=chCover(v,ch,en),a=ch.days[0],z=ch.days.at(-1),left=s.depart&&s.depart<today;
-    h+=`<section class="chap"><div class="chc${cv?'':' np'}">${cv?`<button class="chimg" data-lb="${cv.ref}|0" aria-label="Ver la portada"><img src="${esc(photoSrc(cv.p))}" alt=""></button>`:''}<div class="chov"><span>Capítulo ${ci+1} · ${a===z?sd(a):sd(a)+' → '+sd(z)}</span><h2>${esc(s.name)}</h2></div><button class="chpost" data-postal="s|${s.id}" aria-label="Enviar una postal de ${esc(s.name)}">${POSTI}</button></div>
+    h+=`<section class="chap"><div class="chc${cv?'':' np'}" style="--chc:${STAGEC[Math.max(0,v.stops.indexOf(s))%STAGEC.length]}">${cv?`<button class="chimg" data-lb="${cv.ref}|0" aria-label="Ver la portada"><img src="${esc(photoSrc(cv.p))}" alt=""></button>`:''}<div class="chov"><span>Capítulo ${ci+1} · ${a===z?sd(a):sd(a)+' → '+sd(z)}</span><h2>${esc(s.name)}</h2></div><button class="chpost" data-postal="s|${s.id}" aria-label="Enviar una postal de ${esc(s.name)}">${POSTI}</button></div>
       ${s.diary?`<p class="chin">${esc(s.diary)}</p><button class="linkbtn chl" data-dsh="s|${s.id}">${ic('pen')}Editar</button>`:''}`;
     for(const d of ch.days){const st=dayStuff(v,d,en),n=r&&d>=r.a?nights(r.a,d)+1:0,has=!!(st.j.trim()||st.blocks.length),openJ=d===today||st.j.trim()||JOPEN.has(d);
       if(!has&&!st.chips.length&&d!==today&&!JOPEN.has(d)){h+=`<button class="pgmin" data-jopen="${d}" id="pg-${d}"><b>${dWd(d)}</b><span>${ic('pen')}Escribir</span></button>`;continue}
