@@ -2255,11 +2255,15 @@ function apListHTML(){const all=aps();let h=`<div class="thead"><h2>Apuntes</h2>
   for(const [ref,l] of groups){const ks=all.filter(k=>(k.ref||'')===ref&&!(ref===''&&false));if(!ks.length)continue;h+=`<h3 class="tsec aph">${ref?`<button class="linkbtn" data-ed="${ref}">${esc(l)}</button>`:esc(l)}<span>${ks.length}</span></h3>${ks.map(k=>apRow(k,1)).join('')}`}
   if(orphan.length)h+=`<h3 class="tsec">De otro plan <span>${orphan.length}</span></h3>${orphan.map(k=>apRow(k)).join('')}`;
   return h}
-function apAddImg(ref,files,after){const o=get(ref);if(!o||!files||!files.length)return;push();Promise.all([...files].map(f=>shrink(f,1600))).then(u=>{u=u.filter(Boolean);o.photos=(o.photos||[]).concat(u);save();renderAll();if(ed===ref)openEd(ref);if(after)after();
+function apAddImg(ref,files,after){files=[...(files||[])];if(!files.length)return;if(!get(ref))return toast('No encuentro el apunte. Ciérralo y vuelve a intentarlo');toast(files.length>1?'Añadiendo '+files.length+' imágenes…':'Añadiendo la imagen…');push();Promise.all(files.map(f=>shrink(f,1400).catch(()=>null))).then(u=>{u=u.filter(Boolean);if(!u.length)return toast('No he podido leer la imagen. Prueba con una captura de pantalla');const o=get(ref);if(!o)return toast('No encuentro el apunte');o.photos=(o.photos||[]).concat(u);try{localStorage.setItem(KEY,JSON.stringify(Object.assign({},DB,{trips:Object.assign({},DB.trips,{[DB.cur]:T})})))}catch(x){o.photos.splice(-u.length,u.length);return toast('No cabe: el móvil no deja guardar más imágenes. Quita fotos que ya no necesites')}save();renderAll();if(ed===ref)openEd(ref);if(after)after();
   let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);n+=(localStorage.getItem(k)||'').length}}catch(x){}
   toast(n>4.2e6?'Imagen guardada. Queda poco espacio en el móvil: quita fotos o imágenes que ya no necesites':u.length>1?u.length+' imágenes añadidas':'Imagen añadida')})}
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.apimg){apAddImg(t.dataset.apimg,t.files);t.value=''}
-  if(t.dataset&&t.dataset.apresv!=null){const ref=t.dataset.apresv,files=t.files;const k={id:uid('t'),kind:'apunte',t:'Confirmación · '+label(ref),due:null,time:'',alert:null,done:false,doneAt:null,resv:false,ref,note:'',alerted:false,photos:[]};allTk().push(k);save();apAddImg('t|'+k.id,files);t.value='';const lb=t.closest('label');if(lb)lb.innerHTML=ic('check')+'Guardado en Apuntes'}},true);
+function apFile(e){const t=e.currentTarget||e.target,files=[...(t.files||[])];if(!files.length)return;
+  if(t.dataset.apimg){apAddImg(t.dataset.apimg,files)}
+  else if(t.dataset.apresv!=null){const ref=t.dataset.apresv;const k={id:uid('t'),kind:'apunte',t:'Confirmación · '+label(ref),due:null,time:'',alert:null,done:false,doneAt:null,resv:false,ref,note:'',alerted:false,photos:[]};allTk().push(k);save();apAddImg('t|'+k.id,files);const lb=t.closest('label');if(lb)lb.innerHTML=ic('check')+'Guardado en Apuntes'}
+  try{t.value=''}catch(x){}}
+document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('input[type=file]');if(!i||!(i.dataset.apimg||i.dataset.apresv!=null)||i.__apH)return;i.__apH=1;i.addEventListener('change',apFile)},true);
+document.addEventListener('change',e=>{const t=e.target;if(t.__apH||!(t.dataset&&(t.dataset.apimg||t.dataset.apresv!=null)))return;apFile({currentTarget:t})},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tkind],[data-tkv],[data-newap],[data-aprm]');if(!b)return;e.stopPropagation();
   if(b.dataset.tkv){TKV=b.dataset.tkv;return renderTasks()}
   if(b.dataset.newap!=null){const r=b.dataset.newap;if(view!=='tareas'&&r==='')show('tareas');return newTask(r,'apunte')}
