@@ -732,13 +732,19 @@ h2.bname{font-family:var(--serif);font-weight:500;font-size:25px;letter-spacing:
 .seg3{padding:3px;border-radius:14px;background:var(--soft);border:0}.seg3 button{min-height:38px;padding:0 14px;border-radius:11px;font-size:14px;font-weight:500;border:0;background:none}.seg3 button.on{background:var(--ink);color:var(--bg);font-weight:600}
 .tmenu{position:absolute;right:0;top:calc(100% + 6px);z-index:30;min-width:230px;padding:6px;border-radius:16px;background:var(--card);box-shadow:0 14px 34px rgba(0,0,0,.2),0 0 0 1px var(--line);display:flex;flex-direction:column}
 .tmenu[hidden]{display:none}.tmenu button{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 12px;border:0;border-radius:11px;background:none;text-align:left;font-size:15px}.tmenu button:hover{background:var(--soft)}
-.itin{position:relative;padding-left:30px;margin-top:8px}
-.itin::before{content:"";position:absolute;left:10px;top:34px;bottom:34px;width:2px;background:var(--ink);border-radius:2px}
+.itin{position:relative;padding-left:70px;margin-top:8px}
+.itin::before{content:"";position:absolute;left:50px;top:34px;bottom:34px;width:2px;background:var(--ink);border-radius:2px}
 .itin .conn{padding-left:4px;min-height:48px}.itin .conn::before{display:none}
 .itin .box,.itin .box.conf,.itin .box.must{border:0;border-radius:20px;background:var(--card);box-shadow:inset 5px 0 0 var(--sc),0 1px 0 var(--line),0 8px 22px -8px rgba(60,45,20,.16);margin-top:6px}
 .itin .box.tent{border:1.5px dashed var(--idea);background:transparent;box-shadow:none}
 .itin .box.done .bh,.itin .box.done{color:inherit}
 .itin .box.live{box-shadow:inset 5px 0 0 var(--viv),0 0 0 2px var(--viv),0 10px 24px -8px rgba(120,90,20,.25)}
+.bdate{display:none}
+.itin .bdate{position:absolute;right:calc(100% + 35px);top:15px;width:35px;display:flex;flex-direction:column;align-items:center;line-height:1;color:var(--ink);pointer-events:none}
+.itin .bdate b{font-family:var(--serif);font-weight:500;font-size:25px;letter-spacing:-.02em;margin:3px 0 2px}
+.itin .bdate small{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.itin .bdate.same{opacity:.4}.itin .box.tent .bdate b{font-style:italic;color:color-mix(in srgb,var(--ink) 75%,transparent)}
+.itin .box.live .bdate b,.itin .box.live .bdate small{color:light-dark(#8a6512,#e9b949)}
 .node{position:absolute;left:-27px;top:30px;z-index:2;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);display:grid;place-items:center}
 .node.nt{border-style:dashed;border-color:var(--idea)}
 .node.ne{left:-25px;top:32px;width:12px;height:12px;border:0;background:var(--ink)}
@@ -1866,10 +1872,11 @@ function boxHTML(v,s,i){const st=v.stops,w=warnings(v,s,i);const own=s.exps.filt
   if(!s.arrive&&!s.depart&&!(i===0||i===st.length-1))d+=`<span class="dch n">Sin fechas todavía</span>`;d+=wxChip(s);
   const OPN=boxOpen(s);const AG=!OPN?null:agendaHTML(s),AGI=AG?AG.ids:new Set();
   const first=i===0,last=i===st.length-1&&st.length>1,nn=s.arrive&&s.depart&&s.depart>=s.arrive?nights(s.arrive,s.depart):null,live=tripNow()&&!!s.arrive&&s.arrive<=today&&(!s.depart||today<=s.depart);
-  const when=first&&!s.arrive?'Salida'+(s.depart?' · '+sd(s.depart):''):last&&!s.depart?'Vuelta'+(s.arrive?' · '+sd(s.arrive):''):[s.arrive&&s.depart?sd(s.arrive)+' → '+sd(s.depart):s.arrive?'Llegas '+sd(s.arrive):s.depart?'Sales '+sd(s.depart):'Sin fechas',nn!=null&&!(first||last)?(nn?pl(nn,'noche','noches'):'de paso'):''].filter(Boolean).join(' · ');
+  const dOf=q=>q&&(q===st[0]&&!q.arrive?q.depart:(q.arrive||q.depart)),dd=dOf(s),dx=dd?pd(dd):null,dcol=dx?`<span class="bdate${i&&dOf(st[i-1])===dd?' same':''}" data-notr aria-hidden="true"><small>${DIA[dx.getDay()]}</small><b>${dx.getDate()}</b><small>${MES[dx.getMonth()]}</small></span>`:'';
+  const when=first&&!s.arrive?'Salida':last&&!s.depart?'Vuelta':[s.arrive&&s.depart?(s.depart>s.arrive?'→ '+sd(s.depart):''):s.arrive?'':s.depart?'Sales':'Sin fechas',nn!=null&&!(first||last)?(nn?pl(nn,'noche','noches'):'de paso'):''].filter(Boolean).join(' · ');
   const kick=[live?'Ahora':!s.plan&&!s.done?'Tentativo':'',when,twins.length>1&&!(first||last)?(nth+1)+'.ª vez':''].filter(Boolean).join(' · ');
   const node=`<span class="node ${s.done?'nd':live?'nl':first||last?'ne':s.plan?'nc':'nt'}" aria-hidden="true">${s.done?ic('check'):''}</span>`;
-  const head=`<article class="box sbox ${s.done?'done':''} ${s.plan?'conf':'tent'}${s.pin?' must':''}${OPN?' open':''}${live?' live':''}" data-stop="${s.id}" style="--sc:${STAGEC[i%STAGEC.length]}">${node}${OPN?bgMap(s):''}<h2 class="bhh"><button class="bh2" data-${OPN?'fold':'unfold'}="${s.id}" aria-expanded="${OPN}"><span class="bht"><span class="bkick">${esc(kick)}</span><span class="bname2">${esc(s.name)}</span></span><span class="bchev">${ic('down')}</span></button></h2>`;
+  const head=`<article class="box sbox ${s.done?'done':''} ${s.plan?'conf':'tent'}${s.pin?' must':''}${OPN?' open':''}${live?' live':''}" data-stop="${s.id}" style="--sc:${STAGEC[i%STAGEC.length]}">${node}${dcol}${OPN?bgMap(s):''}<h2 class="bhh"><button class="bh2" data-${OPN?'fold':'unfold'}="${s.id}" aria-expanded="${OPN}"><span class="bht"><span class="bkick">${esc(kick)}</span><span class="bname2">${esc(s.name)}</span></span><span class="bchev">${ic('down')}</span></button></h2>`;
   if(!OPN){const ex=s.exps.filter(e=>e.cat!=='traslado'&&e.cat!=='alojamiento'),np=ex.filter(e=>e.plan||e.done).length,ni=ex.length-np,beds=s.exps.filter(e=>e.cat==='alojamiento'),bedW=w.some(x=>x.bed),wn=w.filter(x=>!x.bed).length;
     const ch=[bedW?`<span class="bfc bad">${ic('alojamiento')}Falta alojamiento</span>`:beds.length?`<span class="bfc">${ic('alojamiento')}${esc(beds.length===1?(beds[0].text||'Alojamiento'):pl(beds.length,'alojamiento','alojamientos'))}</span>`:'',np?`<span class="bfc"><b>${np}</b> ${np===1?'plan':'planes'}</span>`:'',ni?`<span class="bfc"><b>${ni}</b> ${ni===1?'idea':'ideas'}</span>`:'',s.subs.length?`<span class="bfc"><b>${s.subs.length}</b> ${s.subs.length===1?'zona':'zonas'}</span>`:'',wn?`<span class="bfc bad">${ic('warn')}${pl(wn,'aviso','avisos')}</span>`:'',tBadge('s|'+s.id),stopSub(s)?`<span class="bfc">${eur(stopSub(s))}</span>`:''].filter(Boolean).join('');
     let occ='';if(nn&&nn<=31){const ds=[];for(let d=s.arrive;d<s.depart;d=addD(d,1))ds.push(d);occ=`<span class="bocc" aria-hidden="true">${ds.map(d=>{const n=s.exps.filter(e=>e.date===d&&(e.plan||e.done)&&e.cat!=='alojamiento'&&e.cat!=='traslado').length;return `<i class="o${Math.min(n,3)}${tripNow()&&d<today?' p':''}"></i>`}).join('')}</span>`}
