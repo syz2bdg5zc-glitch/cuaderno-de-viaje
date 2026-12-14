@@ -134,6 +134,7 @@ details.more{margin-top:14px;border-top:1px solid var(--line)}details.more>summa
 .welcome ol{margin:10px 0 14px;padding-left:20px;color:var(--mut)}
 .act{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:15px}
 .act.go{background:var(--viv);border-color:var(--viv);color:#1d1a10;font-weight:600}
+.askbar,.askapps{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.askapps .act{min-height:38px;font-size:14px;padding:0 12px}.askpaste{box-shadow:0 0 0 3px rgba(0,0,0,.08);animation:askp 1.6s ease-in-out 3}@keyframes askp{50%{transform:scale(1.04)}}details.askcfg{margin-top:10px}
 .act input{display:none}
 .small{font-size:13px;color:var(--mut)}
 h2{font-size:26px;letter-spacing:-.02em;line-height:1.1;margin:4px 0 8px}
@@ -2528,7 +2529,7 @@ function iaPanel(sid){if(ed)commitEd();const s=owner(sid);const KEYS=sid==='_tri
   <div class="disc">${ic('warn')}<span>Las sugerencias las genera una IA externa que tú eliges. Pueden ser inexactas o estar desactualizadas: compruébalas antes de reservar o desplazarte. El prompt solo lleva los datos ${sid==='_trip'?'del viaje':'de este lugar'} que ves abajo; tú decides qué compartes con tu IA.</span></div>${profBar()}${sid==='_trip'?`<button class="act" data-chat style="margin-top:8px;width:100%;justify-content:center">${ic('spark')}Hablar del viaje con tu IA</button>`:''}
   <div class="fld"><span>Qué pedir</span><div class="seg">${IASEC.filter(([k])=>KEYS.includes(k)).map(([k,l])=>`<button data-iasec="${k}" class="${SECS.has(k)?'on':''}" aria-pressed="${SECS.has(k)}">${l}</button>`).join('')}</div></div>
   ${sid==='_trip'?'':`<label class="cbx" style="margin-top:10px"><input type="checkbox" data-iactx ${iaCtx?'checked':''}>Incluir mis notas y lo ya previsto</label>`}
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="act go" data-iacopy>${ic('copy')}Copiar prompt</button></div>
+  ${askBar()}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="act ${PWA?'':'go'}" data-iacopy>${ic('copy')}Copiar prompt</button></div>
   <details class="iap" id="iapd"><summary class="small">Ver prompt</summary><textarea class="inp" id="iaprompt" rows="9" readonly>${esc(iaPrompt(s))}</textarea></details>
   <label class="fld"><span>Respuesta de tu IA</span><textarea class="inp" id="iaresp" rows="6">${esc(iaResp)}</textarea></label>
   <button class="act" data-iaread style="margin-top:8px">Leer respuesta</button>
@@ -2986,7 +2987,7 @@ function xiaPanel(ref){if(ed)commitEd();const c=xiaCtx(ref);if(!c)return;if(xiaR
   panel.innerHTML=`<div class="ph"><b style="font-size:20px;display:flex;gap:8px;align-items:center">${ic('spark')}Ideas con tu IA</b><button class="ibtn" data-close aria-label="Cerrar">${ic('x')}</button></div>
   <div style="font-size:20px;font-weight:700;margin-top:4px">${esc(label(ref))}</div>
   <div class="disc">${ic('warn')}<span>Las sugerencias las genera una IA externa que tú eliges. Pueden ser inexactas o estar desactualizadas: compruébalas antes de reservar o desplazarte.</span></div>${profBar()}
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="act go" data-xcopy>${ic('copy')}Copiar prompt</button><button class="act" data-ed="${ref}">${ic('pen')}Volver a la ficha</button></div>
+  ${askBar()}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="act ${PWA?'':'go'}" data-xcopy>${ic('copy')}Copiar prompt</button><button class="act" data-ed="${ref}">${ic('pen')}Volver a la ficha</button></div>
   <details class="iap"><summary class="small">Ver prompt</summary><textarea class="inp" id="xiaprompt" rows="9" readonly>${esc(xiaPrompt(ref))}</textarea></details>
   <label class="fld"><span>Respuesta de tu IA</span><textarea class="inp" id="xiaresp" rows="6">${esc(xiaResp)}</textarea></label>
   <button class="act" data-xread style="margin-top:8px">Leer respuesta</button><div id="xiaprev">${prev}</div>`;panel.classList.add('open');panel.scrollTop=sc}
@@ -3140,7 +3141,7 @@ function chPanel(){if(ed)commitEd();const sc=panel.classList.contains('open')&&p
   <div style="font-size:17px;font-weight:600">${esc(T.name)}</div>
   <div class="disc">${ic('warn')}<span>Las respuestas las genera una IA externa que tú eliges. Pueden ser inexactas o estar desactualizadas: compruébalas antes de reservar o desplazarte. El documento lleva los datos del viaje, nunca las fotos.</span></div>${profBar()}
   <label class="cbx" style="margin-top:10px"><input type="checkbox" id="chpriv" ${chPriv?'checked':''}><span>Incluir diario y notas personales</span></label>
-  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="act go" data-chcopy>${ic('copy')}Copiar documento</button><button class="act" data-chfile>${ic('out')}Enviar como archivo</button></div>
+  ${askBar()}<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"><button class="act ${PWA?'':'go'}" data-chcopy>${ic('copy')}Copiar documento</button><button class="act" data-chfile>${ic('out')}Enviar como archivo</button></div>
   <details class="iap"><summary class="small">Ver documento</summary><textarea class="inp" id="chdoc" rows="10" readonly>${esc(chDoc())}</textarea></details>
   <label class="fld"><span>Respuesta de tu IA</span><textarea class="inp" id="chresp" rows="6">${esc(chResp)}</textarea></label>
   <button class="act" data-chread style="margin-top:8px">Leer respuesta</button><div id="chprev">${prev}</div>`;panel.classList.add('open');panel.scrollTop=sc}
@@ -3175,6 +3176,42 @@ panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||pan
   if(b.hasAttribute('data-chcopy')){const tx=chDoc();(navigator.clipboard?navigator.clipboard.writeText(tx):Promise.reject()).then(()=>toast('Documento copiado. Pégalo en tu IA.')).catch(()=>{const d=panel.querySelector('details.iap');if(d)d.open=true;const ta=$('#chdoc');if(ta){ta.focus();ta.select()}toast('Cópialo a mano')});return}
   if(b.hasAttribute('data-chfile'))return chFile();if(b.hasAttribute('data-chread'))return chRead();if(b.hasAttribute('data-chapply'))return chApply()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-chat]');if(!b)return;e.stopPropagation();chPanel()},true);
+/* ---------- Consultar IA (atajo de iOS y apps de IA) ---------- */
+const ASKK='cuaderno-ask',ASKP='cuaderno-ask-pend';
+const ASKAPPS=[['ChatGPT','chatgpt://','https://chatgpt.com/'],['Claude','claude://','https://claude.ai/new'],['Gemini','googlegemini://','https://gemini.google.com/app']];
+function askCfg(){let o={};try{o=JSON.parse(localStorage.getItem(ASKK)||'{}')||{}}catch(e){}return{via:o.via==='atajos'?'atajos':'compartir',name:String(o.name||'Consultar IA').slice(0,60)||'Consultar IA',icloud:/^https:\/\/www\.icloud\.com\/shortcuts\//.test(o.icloud||'')?o.icloud:''}}
+function askSetCfg(k,v){const o=askCfg();o[k]=v;try{localStorage.setItem(ASKK,JSON.stringify(o))}catch(e){}}
+function askPend(){try{const p=JSON.parse(localStorage.getItem(ASKP)||'null');if(p&&Date.now()-p.at<6*3600e3)return p}catch(e){}return null}
+function askClear(){try{localStorage.removeItem(ASKP)}catch(e){}}
+function askHash(){let h=0;const s=JSON.stringify(T.vars||[]);for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
+function askCtx(){const m=panel.dataset.mode;if(m==='chat')return{k:'ch',r:''};if(m==='ia')return{k:'ia',r:iaStop};if(m==='xia')return{k:'x',r:xiaRef};return null}
+function askText(c){return c.k==='ch'?chDoc():c.k==='ia'?iaPrompt(owner(c.r)):xiaPrompt(c.r)}
+const ASKONE=()=>'\n\n---\n'+L3('Esta consulta te llega desde un atajo y no podré contestarte: no me hagas preguntas. Responde directamente con el bloque <<<CUADERNO … CUADERNO>>> en el formato indicado y, fuera del bloque, como mucho tres líneas.','This request reaches you through a shortcut and I won’t be able to reply: don’t ask me questions. Answer directly with the <<<CUADERNO … CUADERNO>>> block in the format given and, outside the block, at most three lines.','To zapytanie trafia do Ciebie przez skrót i nie będę mógł odpowiedzieć: nie zadawaj mi pytań. Odpowiedz od razu blokiem <<<CUADERNO … CUADERNO>>> we wskazanym formacie, a poza blokiem najwyżej trzy linijki.');
+function askMine(c){const p=askPend();return p&&c&&p.k===c.k&&p.r===c.r&&p.t===DB.cur?p:null}
+function askBar(){const c=askCtx();if(!PWA||!c)return '';const p=askMine(c),cf=askCfg();
+  return `<div class="askbar"><button class="act go" data-askrun>${ic('spark')}Consultar IA</button>${p?`<button class="act go askpaste" data-askpaste>${ic('in')}Pegar respuesta${p.ia?' · '+esc(p.ia):''}</button>`:''}</div>
+  <div class="askapps">${ASKAPPS.map(a=>`<button class="act" data-askapp="${a[0]}">${ic('copy')}${a[0]}</button>`).join('')}</div>
+  <details class="iap askcfg"><summary class="small">Atajo</summary><label class="fld"><span>Abrir con</span><select class="inp" data-askcfg="via"><option value="compartir" ${cf.via==='compartir'?'selected':''}>Compartir</option><option value="atajos" ${cf.via==='atajos'?'selected':''}>App Atajos</option></select></label><label class="fld"><span>Nombre del atajo</span><input class="inp" data-askcfg="name" value="${esc(cf.name)}"></label><label class="fld"><span>Enlace de iCloud del atajo</span><input class="inp" data-askcfg="icloud" inputmode="url" value="${esc(cf.icloud)}"></label>${cf.icloud?`<a class="act" href="${esc(cf.icloud)}" target="_blank" rel="noopener">${ic('out')}Instalar atajo</a>`:''}</details>`}
+function askSave(c,via,ia){const p={k:c.k,r:c.r,t:DB.cur,h:askHash(),at:Date.now(),via,ia:ia||''};try{localStorage.setItem(ASKP,JSON.stringify(p))}catch(e){}return p}
+function askRefresh(){const c=askCtx();if(!c)return;c.k==='ch'?chPanel():c.k==='ia'?iaPanel(c.r):xiaPanel(c.r)}
+function askCopy(tx){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(tx);return Promise.reject()}
+async function askRun(){const c=askCtx();if(!c)return;const tx=askText(c)+ASKONE(),cf=askCfg();
+  if(cf.via==='compartir'&&navigator.share){askSave(c,'compartir');askRefresh();try{await navigator.share({text:tx})}catch(e){if(e&&e.name==='AbortError'){askClear();askRefresh();return}}askRefresh();return}
+  try{await askCopy(tx)}catch(e){return toast('No pude copiar la consulta')}askSave(c,'atajos');askRefresh();location.href='shortcuts://run-shortcut?name='+encodeURIComponent(cf.name)+'&input=clipboard'}
+function askApp(name){const c=askCtx(),a=ASKAPPS.find(x=>x[0]===name);if(!c||!a)return;const tx=askText(c);
+  askCopy(tx).then(()=>{askSave(c,'app',a[0]);askRefresh();toast('Copiado. Pégalo en '+a[0]);setTimeout(()=>{location.href=a[1];setTimeout(()=>{if(document.visibilityState==='visible')window.open(a[2],'_blank','noopener')},1500)},350)}).catch(()=>toast('No pude copiar el texto'))}
+function askUse(txt){const c=askCtx(),p=askMine(c);let src='';const m=/^\s*<<<\s*IA\s*:\s*([^>]{1,30})>>>\s*/i.exec(txt);if(m){src=m[1].trim();txt=txt.slice(m[0].length)}
+  const chg=p&&p.h!==askHash();
+  if(c.k==='ch'){chResp=txt;chRead()}else if(c.k==='ia'){iaResp=txt;iaRead()}else{xiaResp=txt;xiaRead()}
+  if(/<<<\s*CUADERNO/i.test(iaNorm(txt))){askClear();if(askCtx())askRefresh();const m2=[src?'Respuesta de '+src:'',chg?'El viaje ha cambiado desde la consulta':''].filter(Boolean).join(' · ');if(m2)setTimeout(()=>toast(m2),3300)}}
+async function askPaste(){let t='';try{t=await navigator.clipboard.readText()}catch(e){}
+  if(!t||!t.trim()){const ta=$('#chresp')||$('#iaresp')||$('#xiaresp');if(ta){ta.focus();ta.scrollIntoView({block:'center'})}return toast('Pega la respuesta aquí')}askUse(t)}
+function askResume(){const p=askPend();if(!p||p.t!==DB.cur)return;const c=askCtx();if(c&&c.k===p.k&&c.r===p.r){askRefresh();return}
+  if(panel.classList.contains('open'))return;if(p.k==='ch')chPanel();else if(p.k==='ia'){if(owner(p.r))iaPanel(p.r)}else if(xiaCtx(p.r))xiaPanel(p.r)}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&PWA)setTimeout(askResume,250)});
+panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-askrun')){e.stopImmediatePropagation();return askRun()}if(b.hasAttribute('data-askpaste')){e.stopImmediatePropagation();return askPaste()}if(b.dataset.askapp){e.stopImmediatePropagation();return askApp(b.dataset.askapp)}},true);
+panel.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.askcfg){askSetCfg(t.dataset.askcfg,t.value.trim());if(t.dataset.askcfg==='icloud')askRefresh()}});
+
 
 
 /* ---------- hora de llegada de rutas ---------- */
