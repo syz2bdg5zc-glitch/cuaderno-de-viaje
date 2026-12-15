@@ -904,6 +904,11 @@ details.aihow{margin:10px 0 0}details.aihow>summary{display:flex;align-items:cen
 .lfmore summary{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border-radius:999px;color:var(--mut);font-size:13px;cursor:pointer;list-style:none}.lfmore summary::-webkit-details-marker{display:none}.lfmore summary .i{width:15px;height:15px}
 .lfmore[open]{flex-basis:100%}.lfmore>div{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .lfnew{display:inline-flex;align-items:center;gap:4px;margin-top:4px;font-style:normal;font-size:12.5px;font-weight:600;color:light-dark(#8a6512,#e9b949)}.lfnew .i{width:14px;height:14px}
+.lfhome{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:12px 14px;margin:12px 0 6px;min-height:56px}
+.lfhl{display:flex;align-items:center;gap:8px;font-size:16px}.lfhl b{font-weight:600}.lfhl .i{width:20px;height:20px;color:var(--mut)}
+.lfhome .lfbig b{font-size:26px}.lfhome .lfcs{grid-column:1/-1;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.lfhome .lfe .i{width:20px;height:20px;color:var(--mut)}
+.lftab{margin:2px 0 8px}
 /* diario (v9.51.0): capítulos con mapa del tramo, hoja de contactos y un día por página */
 .dch2{margin:18px 0 6px}
 .dchh{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:10px}
@@ -2628,17 +2633,24 @@ function lfCount(f){const a=life().filter(x=>lfIn(x,f));return {n:a.length,s:a.f
 function lfBadge(s){if(!DB.life||!life().length)return '';const c=lfCount({trip:DB.cur,stop:s.key});return c.n?`<span class="bfc">${ic('life')}<b>${c.s}</b>/${c.n}</span>`:''}
 function lifeChip(s){if(!DB.life||!life().length)return '';const c=lfCount({trip:DB.cur,stop:s.key});if(!c.n)return '';return `<button class="lfchip${c.s===c.n?' all':''}" data-life="${s.key}" aria-label="Lista de vida: ${c.s} de ${c.n} vistos">${ic('life')}<span>${c.s}/${c.n}</span></button>`}
 let lfF={},LFO=new Set();
-function lifePanel(f){if(ed)commitEd();if(f)lfF=f;const sc=panel.classList.contains('open')&&panel.dataset.mode==='life'?panel.scrollTop:0;panel.dataset.mode='life';
+function lifePanel(f){if(ed)commitEd();if(f)lfF=f;panel.dataset.lfsheet='';const sc=panel.classList.contains('open')&&panel.dataset.mode==='life'?panel.scrollTop:0;panel.dataset.mode='life';
   const tripOk=lfF.trip&&DB.trips[lfF.trip],st=lfF.stop&&tripOk?lfStopName({trip:lfF.trip,stop:lfF.stop}):'';
   const all=life().filter(x=>lfIn(x,lfF)),c=lfCount(lfF);
   let h=`<div class="ph"><b>Lista de vida</b><button class="ibtn" data-close aria-label="Cerrar">${ic('x')}</button></div>`;
   h+=`<div class="lfhd"><div class="lfbig"><b>${c.s}</b><span>de ${c.n}</span></div>${life().length&&DB.cur&&DB.trips[DB.cur]&&!DB.cur.startsWith('ejemplo')||lfF.trip?`<div class="seg2 lfseg" role="group" aria-label="Qué ver"><button class="${!lfF.trip?'on':''}" data-lff="all" aria-pressed="${!lfF.trip}">Toda</button><button class="${lfF.trip&&!lfF.stop?'on':''}" data-lff="trip" aria-pressed="${!!(lfF.trip&&!lfF.stop)}">${esc(lfTripN(lfF.trip||DB.cur))}</button>${st?`<button class="on" aria-pressed="true">${esc(st)}</button>`:''}</div>`:''}</div>`;
   h+=`<button class="act go lfadd" data-lfnew>${ic('plus')}Añadir</button>`;
-  for(const col of lfCols()){const its=all.filter(x=>(x.c||'')===col);if(!its.length)continue;const sn=its.filter(x=>x.seen).length,open=LFO.has(col)||lfCols().length===1||all.length<=12;
-    its.sort((a,b)=>(!!a.seen-!!b.seen)||(b.seen||'').localeCompare(a.seen||'')||a.t.localeCompare(b.t));
-    h+=`<details class="lfcol"${open?' open':''} data-lfcol="${esc(col)}"><summary><b>${esc(col||'General')}</b><span>${sn}/${its.length}</span><i style="--p:${its.length?Math.round(sn/its.length*100):0}%"></i></summary>${its.map(x=>{const w=lfWhere(x);return `<div class="lfi${x.seen?' on':''}"><button class="lfck" data-lfseen="${x.id}" aria-pressed="${!!x.seen}" aria-label="${x.seen?'Visto':'Marcar como visto'}">${ic('check')}</button><button class="lft" data-lfed="${x.id}"><span>${esc(x.t)}</span>${w?`<small>${esc(w)}</small>`:''}</button>${!x.seen&&!x.trip?`<button class="ibtn sm lftrip" data-lftrip="${x.id}" aria-label="Empezar un viaje con este deseo">${ic('plus')}</button>`:''}</div>`}).join('')}</details>`}
+  h+=lfGroups(all);
   panel.innerHTML=h;panel.classList.add('open');panel.scrollTop=sc}
-function lfSheet(id,pre){const x=id?life().find(q=>q.id===id):null;panel.dataset.mode='life';panel.dataset.lfid=id||'';
+function lfGroups(all,ord){let h='';for(const col of lfCols()){const its=all.filter(x=>(x.c||'')===col);if(!its.length)continue;const sn=its.filter(x=>x.seen).length,open=LFO.has(col)||lfCols().length===1||all.length<=12;
+    const o=x=>ord&&x.stop in ord?ord[x.stop]:999;its.sort((a,b)=>(!!a.seen-!!b.seen)||(b.seen||'').localeCompare(a.seen||'')||o(a)-o(b)||a.t.localeCompare(b.t));
+    h+=`<details class="lfcol"${open?' open':''} data-lfcol="${esc(col)}"><summary><b>${esc(col||'General')}</b><span>${sn}/${its.length}</span><i style="--p:${its.length?Math.round(sn/its.length*100):0}%"></i></summary>${its.map(x=>{const w=lfWhere(x);return `<div class="lfi${x.seen?' on':''}"><button class="lfck" data-lfseen="${x.id}" aria-pressed="${!!x.seen}" aria-label="${x.seen?'Visto':'Marcar como visto'}">${ic('check')}</button><button class="lft" data-lfed="${x.id}"><span>${esc(x.t)}</span>${w?`<small>${esc(w)}</small>`:''}</button>${!x.seen&&!x.trip?`<button class="ibtn sm lftrip" data-lftrip="${x.id}" aria-label="Empezar un viaje con este deseo">${ic('plus')}</button>`:''}</div>`}).join('')}</details>`}
+  return h}
+/* pestaña «Lista» en Apuntes: la lista de vida filtrada por este viaje; el lugar de hoy primero */
+function lfTabHTML(){const v=V(),st=v.stops,ord={};const cur=dStay(v,today),r=range(v),during=r&&today>=r.a&&today<=r.b;st.forEach((s,i)=>{if(!(s.key in ord))ord[s.key]=i+1});if(during&&cur)ord[cur.key]=0;
+  lfF={trip:DB.cur};const all=life().filter(x=>x.trip===DB.cur),c=lfCount({trip:DB.cur});
+  return `<div class="thead"><h2>Lista</h2><button class="act" data-lifeh aria-label="Toda tu lista de vida">${ic('life')}Toda</button><button class="act go" data-lfnew>${ic('plus')}Añadir</button></div>${all.length?`<div class="lfbig lftab"><b>${c.s}</b><span>de ${c.n}</span></div>${lfGroups(all,ord)}`:`<div class="welcome"><h3>Sin deseos en este viaje</h3></div>`}`}
+function lfRefresh(){if(panel.classList.contains('open')&&panel.dataset.mode==='life'&&!panel.dataset.lfsheet)lifePanel();if(view==='tareas'&&TKV==='lista')renderTasks();if(view==='inicio')renderHome()}
+function lfSheet(id,pre){const x=id?life().find(q=>q.id===id):null;lfBackPanel=panel.classList.contains('open')&&panel.dataset.mode==='life'&&!panel.dataset.lfsheet||lfBackPanel&&panel.dataset.lfsheet==='1';panel.dataset.mode='life';panel.dataset.lfsheet='1';panel.dataset.lfid=id||'';
   const trip=x?x.trip:(pre&&pre.trip)||'',stop=x?x.stop:(pre&&pre.stop)||'',col=x?x.c:(pre&&pre.c)||'';
   const tid=trip||'',T2=DB.trips[tid];const sts=[];if(T2)for(const v of T2.vars)for(const s of v.stops)if(!sts.find(q=>q.key===s.key))sts.push({key:s.key,name:s.name});
   let h=`<div class="ph"><b>${x?'Deseo':'Añadir a tu lista'}</b><button class="ibtn" data-lfback aria-label="Volver">${ic('x')}</button></div>`;
@@ -2651,7 +2663,9 @@ function lfSheet(id,pre){const x=id?life().find(q=>q.id===id):null;panel.dataset
 function lfSaveSheet(){const id=panel.dataset.lfid,t=($('#lf-t')?.value||'').trim(),c=($('#lf-c')?.value||'').trim().slice(0,40),trip=$('#lf-tr')?.value||'',stop=trip?($('#lf-st')?.value||''):'';
   if(id){const x=life().find(q=>q.id===id);if(!x)return;if(t)x.t=t.slice(0,120);Object.assign(x,{c,trip,stop});if(x.seen){const d=$('#lf-d')?.value;if(d)x.seen=d;x.at=($('#lf-at')?.value||'').slice(0,80)}}
   else{const names=t.split(/\n|;/).map(q=>q.replace(/^[\s\-–•*\d.)]+/,'').trim()).filter(Boolean);for(const n of names)if(!life().some(q=>q.t.toLowerCase()===n.toLowerCase()&&q.trip===trip))life().push({id:uid('l'),t:n.slice(0,120),c,trip,stop,seen:null,at:''});if(c)LFO.add(c)}
-  save();renderAll();lifePanel()}
+  save();renderAll();lfDone()}
+let lfBackPanel=false;
+function lfDone(){panel.dataset.lfsheet='';if(lfBackPanel)return lifePanel();closePanel();lfRefresh()}
 function lfMark(x,d,at,link){x.seen=d;x.at=at||'';if(!x.trip&&link)x.trip=DB.cur;save()}
 document.addEventListener('change',e=>{if(e.target.id!=='lf-tr')return;const id=panel.dataset.lfid,x=id&&life().find(q=>q.id===id);const pre={trip:e.target.value,stop:'',c:$('#lf-c')?.value||''};const t=$('#lf-t')?.value||'';if(x){x.trip=pre.trip;x.stop='';x.c=pre.c;save();lfSheet(id)}else{lfSheet('',pre);$('#lf-t').value=t}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.lfcol!=null){d.open?LFO.add(d.dataset.lfcol):LFO.delete(d.dataset.lfcol)}},true);
@@ -2659,12 +2673,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-life],[dat
   if(b.dataset.life!=null){menu=null;return lifePanel({trip:DB.cur,stop:b.dataset.life})}
   if(b.hasAttribute('data-lifeh'))return lifePanel({});
   if(b.dataset.lff)return lifePanel(b.dataset.lff==='all'?{}:{trip:lfF.trip||DB.cur});
-  if(b.hasAttribute('data-lfnew'))return lfSheet('',{trip:lfF.trip||'',stop:lfF.stop||'',c:LFO.size===1?[...LFO][0]:''});
+  if(b.hasAttribute('data-lfnew')){if(view==='tareas'&&!panel.classList.contains('open'))lfF={trip:DB.cur};return lfSheet('',{trip:lfF.trip||'',stop:lfF.stop||'',c:LFO.size===1?[...LFO][0]:''})}
   if(b.dataset.lfed)return lfSheet(b.dataset.lfed);
-  if(b.dataset.lfseen){const x=life().find(q=>q.id===b.dataset.lfseen);if(!x)return;if(x.seen){x.seen=null;x.at='';save()}else{const s=x.trip===DB.cur&&view!=='inicio'?dStay(V(),today):null;lfMark(x,today,lfStopName(x)||(s?s.name:''),!!lfF.trip)}renderAll();return lifePanel()}
+  if(b.dataset.lfseen){const x=life().find(q=>q.id===b.dataset.lfseen);if(!x)return;if(x.seen){x.seen=null;x.at='';save()}else{const s=x.trip===DB.cur&&view!=='inicio'?dStay(V(),today):null;lfMark(x,today,lfStopName(x)||(s?s.name:''),!!lfF.trip)}renderAll();return lfRefresh()}
   if(b.hasAttribute('data-lfsave'))return lfSaveSheet();
-  if(b.hasAttribute('data-lfdel')){if(!b.dataset.sure){b.dataset.sure=1;b.lastChild.textContent='Toca otra vez para borrar';return}DB.life=life().filter(q=>q.id!==panel.dataset.lfid);save();renderAll();return lifePanel()}
-  if(b.hasAttribute('data-lfback'))return lifePanel();
+  if(b.hasAttribute('data-lfdel')){if(!b.dataset.sure){b.dataset.sure=1;b.lastChild.textContent='Toca otra vez para borrar';return}DB.life=life().filter(q=>q.id!==panel.dataset.lfid);save();renderAll();return lfDone()}
+  if(b.hasAttribute('data-lfback'))return lfDone();
   if(b.dataset.lftrip){const x=life().find(q=>q.id===b.dataset.lftrip);if(!x)return;closePanel();lfPendingIdea=x.id;newTripPanel('blank');setTimeout(()=>{const n=$('#t-name'),i=$('#t-idea');if(n&&!n.value)n.value=x.t;if(i&&!i.value)i.value=x.t},60);return}
   if(b.dataset.lfday){const[id,d]=b.dataset.lfday.split('|');const x=life().find(q=>q.id===id);if(!x)return;if(x.seen===d){x.seen=null;x.at=''}else{const s=dStay(V(),d);lfMark(x,d,lfStopName(x)||(s?s.name:''),true)}save();return renderDiary()}},true);
 let lfPendingIdea=null;
@@ -2886,8 +2900,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tkind],[da
   if(b.dataset.aprm!=null&&ed){const o=get(ed);if(!o)return;push();o.photos.splice(+b.dataset.aprm,1);save();renderAll();return openEd(ed)}},true);
 function renderTasks(){const ks=tasks();const g={vencida:[],hoy:[],proxima:[],sinfecha:[],hecha:[]};for(const k of ks)g[tState(k)].push(k);
   const by=(a,b)=>((a.due||'9')+(a.time||'99')).localeCompare((b.due||'9')+(b.time||'99'));
-  const seg=`<div class="seg2 tkview" role="group" aria-label="Ver"><button class="${TKV==='tareas'?'on':''}" data-tkv="tareas" aria-pressed="${TKV==='tareas'}">${ic('task')}Tareas${ks.filter(k=>!k.done).length?` <em>${ks.filter(k=>!k.done).length}</em>`:''}</button><button class="${TKV==='apuntes'?'on':''}" data-tkv="apuntes" aria-pressed="${TKV==='apuntes'}">${ic('clip')}Apuntes${aps().length?` <em>${aps().length}</em>`:''}</button></div>`;
+  const seg=`<div class="seg2 tkview" role="group" aria-label="Ver"><button class="${TKV==='tareas'?'on':''}" data-tkv="tareas" aria-pressed="${TKV==='tareas'}">${ic('task')}Tareas${ks.filter(k=>!k.done).length?` <em>${ks.filter(k=>!k.done).length}</em>`:''}</button><button class="${TKV==='apuntes'?'on':''}" data-tkv="apuntes" aria-pressed="${TKV==='apuntes'}">${ic('clip')}Apuntes${aps().length?` <em>${aps().length}</em>`:''}</button><button class="${TKV==='lista'?'on':''}" data-tkv="lista" aria-pressed="${TKV==='lista'}">${ic('life')}Lista${(n=>n?` <em>${n}</em>`:'')(life().filter(x=>x.trip===DB.cur&&!x.seen).length)}</button></div>`;
   if(TKV==='apuntes'){$('#tareas').innerHTML=seg+apListHTML();return}
+  if(TKV==='lista'){$('#tareas').innerHTML=seg+lfTabHTML();return}
   let h=seg+`<div class="thead"><h2>Tareas</h2>${ks.some(k=>k.due&&!k.done)?`<button class="act" data-ics>${ic('cal')}Al calendario</button>`:''}<button class="act go" data-newtask="">${ic('plus')}Tarea</button></div>`;
   const sec=(t,arr,cls)=>arr.length?`<h3 class="tsec ${cls||''}">${t} <span>${arr.length}</span></h3>${arr.sort(by).map(k=>taskRow(k)).join('')}`:'';
   h+=sec('Vencidas',g.vencida,'late')+sec('Hoy',g.hoy)+sec('Próximas',g.proxima)+sec('Sin fecha',g.sinfecha);
@@ -3300,12 +3315,11 @@ function renderHome(){const ids=Object.keys(DB.trips),mine=ids.filter(i=>!i.star
   $('#home').innerHTML=`<div class="hbar"><span class="mark">${ic('book')}</span><div class="lang" role="group" aria-label="Idioma">${[['es','ES'],['en','EN'],['pl','PL']].map(([k,l])=>`<button data-lang="${k}" data-notr class="${LANG===k?'on':''}" aria-pressed="${LANG===k}">${l}</button>`).join('')}</div></div>
   <section class="hero"><h1><span>Cuaderno</span> <span>de viaje</span></h1><p>Planifica tu viaje lugar a lugar, controla lo que cuesta y guarda lo vivido.</p></section>
   ${mine.length?'':`<div class="feats">${[['stack','Lugares en cajas','El recorrido y lo que harás en cada sitio'],['coin','Presupuesto','Lo previsto y lo gastado'],['book','Diario','Fotos y notas de cada día'],['share','Compartir','PDF e imágenes para tus amigos']].map(([i,t,d])=>`<div class="feat">${ic(i)}<b>${t}</b><span>${d}</span></div>`).join('')}</div><button class="act go hnew" data-hnew>${ic('plus')}Nuevo viaje</button>`}
-  ${mine.length?`<div class="hacts"><button class="act go hnew" data-hnew>${ic('plus')}Nuevo viaje</button><button class="act hpast" data-hpast>${ic('book')}Viaje pasado</button></div>${lmHome()}${tlHTML()}`:`<button class="act hpast solo" data-hpast>${ic('book')}Registrar un viaje pasado</button>`}
-  ${lfHome()}
+  ${mine.length?`<div class="hacts"><button class="act go hnew" data-hnew>${ic('plus')}Nuevo viaje</button><button class="act hpast" data-hpast>${ic('book')}Viaje pasado</button></div>${lfHome()}${lmHome()}${tlHTML()}`:`<button class="act hpast solo" data-hpast>${ic('book')}Registrar un viaje pasado</button>${lfHome()}`}
   ${exs.length?`<h2 class="hh">Ejemplo</h2><div class="tgrid">${exs.map(tripCard).join('')}</div>`:''}
   <div class="hfoot"><label class="act">${ic('in')}Abrir un archivo<input type="file" accept=".json,.txt,application/json,text/plain" id="himport" hidden></label><button class="act" data-prof="me">${ic('user')}Mi perfil</button><button class="act" data-fb>${ic('pen')}Enviar opinión</button></div>`;tlCenter()}
 function lfHome(){const a=life(),c=lfCount({});const cols=lfCols().map(col=>{const its=a.filter(x=>(x.c||'')===col);return {col,n:its.length,s:its.filter(x=>x.seen).length}});
-  return `<h2 class="hh">Lista de vida</h2><button class="lfhome" data-lifeh>${a.length?`<span class="lfbig"><b>${c.s}</b><span>de ${c.n}</span></span><span class="lfcs">${cols.slice(0,4).map(o=>`<span><b>${esc(o.col||'General')}</b><small>${o.s}/${o.n}</small><i style="--p:${o.n?Math.round(o.s/o.n*100):0}%"></i></span>`).join('')}</span>`:`<span class="lfe">${ic("life")}<b>Añadir</b></span>`}</button>`}
+  return `<button class="lfhome" data-lifeh><span class="lfhl">${ic('life')}<b>Lista de vida</b></span>${a.length?`<span class="lfbig"><b>${c.s}</b><span>de ${c.n}</span></span><span class="lfcs">${cols.slice(0,4).map(o=>`<span><b>${esc(o.col||'General')}</b><small>${o.s}/${o.n}</small><i style="--p:${o.n?Math.round(o.s/o.n*100):0}%"></i></span>`).join('')}</span>`:`<span class="lfe">${ic("plus")}</span>`}</button>`}
 let newCover=null;
 /* ---------- línea de tiempo, viajes pasados y mapa de tu vida (v9.55.0) ---------- */
 function tVar(t){return t.vars.find(x=>x.id===t.cv)||t.vars.find(x=>!x.archived)||t.vars[0]}
