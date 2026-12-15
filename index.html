@@ -885,13 +885,13 @@ body.agfocus #cal{padding-bottom:0}body.agfocus #alertbar,body.agfocus #tripSub{
 .ags.on{background:var(--ink);color:var(--bg)}.ags.on b{color:var(--bg)}
 .ags.td:after{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--viv)}
 .ags.mo{margin-left:12px}.ags.mo:before{content:"";position:absolute;left:-8px;top:9px;bottom:9px;width:1.5px;background:var(--line)}
-.agpager{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-padding:0 16px;overscroll-behavior-x:contain}
+.agpager{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 12px;scroll-padding:0 12px;overscroll-behavior-x:contain}
 .agpager::-webkit-scrollbar{display:none}
-.agcard{flex:none;width:calc(100% - 30px);max-width:600px;scroll-snap-align:start;scroll-snap-stop:always;border:1.5px solid var(--line);border-radius:20px;background:var(--card);overflow-y:auto;overscroll-behavior-y:contain;height:100%}
+.agcard{flex:none;width:calc(100% - 12px);max-width:600px;scroll-snap-align:start;scroll-snap-stop:always;border:1.5px solid var(--line);border-radius:20px;background:var(--card);overflow-y:auto;overscroll-behavior-y:contain;height:100%}
 .agcard>header{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
 .agcard>header .big{display:flex;align-items:center;gap:8px}
 .agcard>header .big b{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.02em;line-height:1.1}
-.agsum{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.agsum{font-size:15px;font-weight:500;line-height:1.35;overflow-wrap:anywhere;margin-top:2px}
 .agsum .m{color:var(--mut);font-weight:400}
 .agbody{position:relative;padding:6px 14px 96px 6px}
 .agbody.has:before{content:"";position:absolute;left:84px;top:16px;bottom:110px;width:1.5px;background:var(--line)}
@@ -905,16 +905,16 @@ body.agfocus #cal{padding-bottom:0}body.agfocus #alertbar,body.agfocus #tripSub{
 .agr.idea .agn{border-style:dashed;border-color:var(--idea);color:var(--idea)}
 .agr.viv .agn{background:var(--viv);border-color:var(--viv);color:#2a2210}
 .agx{min-width:0;padding-top:1px}
-.agx .ti{font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.agx .de{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.agx .ti{font-size:16px;font-weight:500;line-height:1.3;overflow-wrap:anywhere;display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.agx .de{font-size:13.5px;line-height:1.35;color:var(--mut);overflow-wrap:anywhere;margin-top:2px}
 .agx .de .eu{color:var(--ink);font-weight:500}
 .agr.idea .ti{color:var(--mut)}
-.agtag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:0 6px;border-radius:5px;border:1px solid color-mix(in srgb,var(--res) 55%,transparent);color:var(--res);margin-left:6px;vertical-align:2px}
+.agtag{display:inline-block;white-space:nowrap;font-size:11px;font-weight:600;letter-spacing:.04em;padding:0 6px;border-radius:5px;border:1px solid color-mix(in srgb,var(--res) 55%,transparent);color:var(--res);margin-left:6px;vertical-align:2px}
 .agm{display:grid;grid-template-columns:50px 34px minmax(0,1fr);gap:0 10px;align-items:center;padding:1px 0 3px;width:100%;border:0;background:none;text-align:left;color:inherit;font:inherit}
 .agm .agt{font-size:12px;color:var(--mut);padding:0}
 .agm .dot{display:grid;place-items:center;position:relative;z-index:1}
 .agm .dot i{width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--card)}
-.agm .l{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agm .l{font-size:13px;color:var(--mut);overflow-wrap:anywhere}
 .agm .l b{color:var(--ink);font-weight:600}
 .agnow{display:grid;grid-template-columns:50px 34px minmax(0,1fr);gap:0 10px;align-items:center;height:14px;margin:-2px 0}
 .agnow .agt{font-size:11.5px;font-weight:700;color:light-dark(#8a6512,#e9b949);padding:0}
@@ -2401,10 +2401,9 @@ function agItems(v,d){const out=[];
   v.stops.forEach((s,i)=>{const nx=v.stops[i+1],k=nx&&rkey(s,nx),r=nx&&v.routes[k];
     if(r&&r.date===d){const ar=rArr(s,nx,r);let t2='';if(ar&&ar.t)t2=(ar.auto?'≈ ':'')+ar.t+(ar.d&&ar.d>d?` (+${nights(d,ar.d)})`:'');
       out.push({t:r.time,t2,ic:modeIc(r.mode),ti:`${r.mode} a ${nx.name}`,de:`${endName(s,r.fromSub)} → ${endName(nx,r.toSub)}`,cost:+r.cost||0,ref:'r|'+k,st:r.done?'viv':r.plan?'':'idea',res:!!r.ref,pl:1})}
-    if(s.arrive===d&&i>0){const pv=v.stops[i-1],pr=v.routes[rkey(pv,s)],ar=pr&&rArr(pv,s,pr);let t=s.aTime||'';if(!t&&ar&&ar.t&&(ar.d||pr.date)===d)t=ar.t;
-      out.push({m:1,t,ti:s.name,ref:'s|'+s.id,key:t||(pr&&pr.date===d&&pr.time?pr.time+'~':'')})}
+    if(s.arrive===d&&i>0){const pv=v.stops[i-1],pr=v.routes[rkey(pv,s)];if(!(pr&&pr.date===d))out.push({m:1,t:s.aTime||'',ti:s.name,ref:'s|'+s.id})}
     for(const e of s.exps){if(e.date!==d)continue;const b=e.sub&&s.subs.find(x=>x.id===e.sub);
-      const de=e.cat==='alojamiento'?[b?b.name:s.name,e.date2&&e.date2>e.date?pl(nights(e.date,e.date2),'noche','noches'):''].filter(Boolean).join(' · '):e.cat==='traslado'?`${endName(s,e.from)} → ${endName(s,e.to)}`:(b?b.name+' · ':'')+s.name;
+      const de=e.cat==='alojamiento'?[b?b.name:'',e.date2&&e.date2>e.date?pl(nights(e.date,e.date2),'noche','noches'):''].filter(Boolean).join(' · '):e.cat==='traslado'?`${endName(s,e.from)} → ${endName(s,e.to)}`:(b?b.name:'');
       const tl=e.cat==='traslado';out.push({t:e.cat==='alojamiento'?'':e.time,t2:e.cat==='alojamiento'?'':e.time2,ic:tl?(MIC[e.kind]||'traslado'):e.cat,ti:tl?`${e.kind||'Traslado'} a ${endName(s,e.to)}`:expLabel(e),de,cost:+e.cost||0,ref:'e|'+e.id,st:e.done?'viv':e.plan?'':'idea',res:!!e.ref,pl:1,bed:e.cat==='alojamiento'})}});
   for(const k of tasks())if(k.due===d)out.push({t:k.time,ic:'task',ti:k.t||'Tarea',de:'',ref:'t|'+k.id,st:k.done?'viv':''});
   return out.sort((a,b)=>(a.key??a.t??'').localeCompare(b.key??b.t??'')||(a.m?-1:0)).sort((a,b)=>(!(a.key??a.t))-(!(b.key??b.t)))}
@@ -2417,8 +2416,8 @@ const agCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
 function agRows(it,d){let h='',nowDone=d!==today;const now=new Date(),nm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
   const nowL=`<div class="agnow"><span class="agt">${nm}</span><span class="dot"><i></i></span><span class="ln"></span></div>`;
   for(const o of it){const t=o.key??o.t;if(!nowDone&&(!t||t>nm)){h+=nowL;nowDone=true}
-    if(o.m){h+=`<button class="agm" data-ed="${o.ref}"><span class="agt">${esc(o.t)}</span><span class="dot"><i></i></span><span class="l"><span>Llegas a</span> <b>${esc(o.ti)}</b></span></button>`;continue}
-    h+=`<button class="agr ${o.st}" data-ed="${o.ref}"><span class="agt">${o.t?`<b>${esc(o.t)}</b>`:''}${o.t2?`<small>${esc(o.t2)}</small>`:''}</span><span class="agn">${ic(o.st==='viv'?'check':o.ic)}</span><span class="agx"><span class="ti" style="display:block">${esc(o.ti)}${o.res?'<span class="agtag">Reservado</span>':''}</span>${o.de||o.cost?`<span class="de" style="display:block">${esc(o.de||'')}${o.cost?`${o.de?' · ':''}<span class="eu">${eur(o.cost)}</span>`:''}</span>`:''}</span></button>`}
+    if(o.m){h+=`<button class="agm" data-agv="${o.ref}"><span class="agt">${esc(o.t)}</span><span class="dot"><i></i></span><span class="l"><span>Llegas a</span> <b>${esc(o.ti)}</b></span></button>`;continue}
+    h+=`<button class="agr ${o.st}" ${o.ref[0]==='t'?'data-ed':'data-agv'}="${o.ref}"><span class="agt">${o.t?`<b>${esc(o.t)}</b>`:''}${o.t2?`<small>${esc(o.t2)}</small>`:''}</span><span class="agn">${ic(o.st==='viv'?'check':o.ic)}</span><span class="agx"><span class="ti" style="display:block">${esc(o.ti)}${o.res?'<span class="agtag">Reservado</span>':''}</span>${o.de||o.cost?`<span class="de" style="display:block">${esc(o.de||'')}${o.cost?`${o.de?' · ':''}<span class="eu">${eur(o.cost)}</span>`:''}</span>`:''}</span></button>`}
   if(!nowDone&&it.length)h+=nowL;return h}
 function renderCal(){const v=V(),r=range(v);let h=`<div class="toolrow tr2">${segV('calendario')}</div>`;
   document.body.classList.toggle('agfocus',!!agDay);
@@ -2446,11 +2445,12 @@ function agFit(jump){const pg=document.getElementById('agPager');if(!pg)return;c
   const tb=document.querySelector('.tabs'),bot=tb?tb.getBoundingClientRect().top:innerHeight;pg.style.height=Math.max(260,bot-pg.getBoundingClientRect().top-10)+'px';
   pg.querySelectorAll('.agcard').forEach(c=>{if(agKeep[c.dataset.d])c.scrollTop=agKeep[c.dataset.d]});
   if(jump){const c=pg.querySelector(`[data-d="${agDay}"]`);if(c)pg.scrollLeft+=agOff(pg,c);agStrip(false)}}
-const agOff=(pg,c)=>c.getBoundingClientRect().left-pg.getBoundingClientRect().left-16;
+const agOff=(pg,c)=>c.getBoundingClientRect().left-pg.getBoundingClientRect().left-12;
 function agStrip(smooth){const st=document.getElementById('agStrip');if(!st)return;st.querySelectorAll('.ags').forEach(b=>b.classList.toggle('on',b.dataset.agto===agDay));const b=st.querySelector('.ags.on');if(b)st.scrollTo({left:b.offsetLeft-st.clientWidth/2+b.offsetWidth/2,behavior:smooth?'smooth':'auto'})}
 function agSet(d){if(d===agDay)return;agDay=d;agStrip(true);const v=V(),r=range(v),x=pd(d);const m=document.getElementById('agMon'),n=document.getElementById('agN');if(m)m.textContent=agCap(MESL[x.getMonth()]);if(n&&r)n.textContent=`día ${nights(r.a,d)+1} de ${nights(r.a,r.b)+1}`}
 document.addEventListener('scroll',e=>{const pg=e.target;if(!pg||pg.id!=='agPager')return;clearTimeout(pg._t);pg._t=setTimeout(()=>{let best=null,bd=1e9;pg.querySelectorAll('.agcard').forEach(c=>{const dd=Math.abs(agOff(pg,c));if(dd<bd){bd=dd;best=c}});if(best)agSet(best.dataset.d)},90)},true);
-document.addEventListener('click',e=>{const a=e.target.closest('[data-agday],[data-agto],[data-agback]');if(!a)return;
+document.addEventListener('click',e=>{const a=e.target.closest('[data-agday],[data-agto],[data-agback],[data-agv]');if(!a)return;
+  if(a.dataset.agv)return openView(a.dataset.agv);
   if(a.dataset.agday){agDay=a.dataset.agday;renderCal();return}
   if(a.hasAttribute('data-agback')){agDay=null;renderCal();document.getElementById('main').scrollTop=0;return}
   const pg=document.getElementById('agPager'),c=pg&&pg.querySelector(`[data-d="${a.dataset.agto}"]`);if(c){pg.scrollTo({left:pg.scrollLeft+agOff(pg,c),behavior:'smooth'});agSet(a.dataset.agto)}});
