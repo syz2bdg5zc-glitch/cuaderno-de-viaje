@@ -853,6 +853,74 @@ h2.bname{font-family:var(--serif);font-weight:500;font-size:25px;letter-spacing:
 .ntb b{font-family:var(--serif);font-weight:500;font-size:22px}.ntb small{color:var(--mut);font-size:14px}
 .ntb.ia .nti{background:var(--viv);color:#2a2210}
 .iab{min-height:44px;padding:0 12px}.iab .i{width:18px;height:18px}
+/* agenda (v9.50.0) */
+#cal .aghd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 10px}
+#cal .aghd h2{margin:0;font-size:23px;line-height:1.2}
+#cal .aghd>span{font-size:14px;color:var(--mut);white-space:nowrap}
+.agback{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;color:inherit;min-height:40px}
+.agback .i{width:20px;height:20px;color:var(--mut)}
+.aggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.agc{display:flex;flex-direction:column;align-items:flex-start;text-align:left;position:relative;border:1.5px solid var(--line);border-radius:16px;background:var(--card);padding:9px 10px;min-width:0;color:inherit;font:inherit}
+.agc small{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.agc small em{font-style:normal;color:var(--ink)}
+.agc b{font-family:var(--serif);font-weight:500;font-size:29px;line-height:1;letter-spacing:-.03em;margin:3px 0 4px}
+.agc .cc{max-width:100%;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agc .ci{display:flex;gap:6px;margin-top:6px;min-height:15px;color:var(--mut)}
+.agc .ci .i{width:15px;height:15px}.agc .ci .w{color:var(--res)}
+.agc.past{opacity:.5}
+.agc .ok{position:absolute;top:8px;right:8px;color:light-dark(#8a6512,#e9b949)}.agc .ok .i{width:16px;height:16px}
+.agc.today{border-color:var(--viv);background:color-mix(in srgb,var(--viv) 12%,var(--card))}
+.agc.today b{color:light-dark(#8a6512,#e9b949)}
+.aghoy{background:var(--viv);color:#2a2210;font-size:10.5px;font-weight:700;letter-spacing:.05em;border-radius:6px;padding:0 5px;text-transform:uppercase}
+.agc .aghoy{position:absolute;top:8px;right:8px}
+.agside{margin-top:16px}.agside>b{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.agside .items{display:flex;flex-wrap:wrap;gap:6px}
+body.agfocus #cal{padding-bottom:0}body.agfocus #alertbar,body.agfocus #tripSub{display:none}body.agfocus .trip h1{font-size:20px}body.agfocus #cal .aghd{margin:6px 0 6px}
+.agstrip{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 10px}
+.agstrip::-webkit-scrollbar{display:none}
+.ags{flex:none;width:46px;padding:5px 0 7px;border:0;border-radius:12px;background:none;text-align:center;color:var(--mut);position:relative}
+.ags small{display:block;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.ags b{display:block;font-family:var(--serif);font-weight:500;font-size:20px;line-height:1.1;color:var(--ink)}
+.ags.past b{color:var(--mut)}
+.ags.on{background:var(--ink);color:var(--bg)}.ags.on b{color:var(--bg)}
+.ags.td:after{content:"";position:absolute;left:50%;bottom:2px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--viv)}
+.ags.mo{margin-left:12px}.ags.mo:before{content:"";position:absolute;left:-8px;top:9px;bottom:9px;width:1.5px;background:var(--line)}
+.agpager{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px;scroll-padding:0 16px;overscroll-behavior-x:contain}
+.agpager::-webkit-scrollbar{display:none}
+.agcard{flex:none;width:calc(100% - 30px);max-width:600px;scroll-snap-align:start;scroll-snap-stop:always;border:1.5px solid var(--line);border-radius:20px;background:var(--card);overflow-y:auto;overscroll-behavior-y:contain;height:100%}
+.agcard>header{padding:14px 16px 10px;border-bottom:1px solid var(--line)}
+.agcard>header .big{display:flex;align-items:center;gap:8px}
+.agcard>header .big b{font-family:var(--serif);font-weight:500;font-size:28px;letter-spacing:-.02em;line-height:1.1}
+.agsum{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.agsum .m{color:var(--mut);font-weight:400}
+.agbody{position:relative;padding:6px 14px 96px 6px}
+.agbody.has:before{content:"";position:absolute;left:84px;top:16px;bottom:110px;width:1.5px;background:var(--line)}
+.agr{display:grid;grid-template-columns:50px 34px minmax(0,1fr);gap:0 10px;padding:9px 0;align-items:start;position:relative;width:100%;border:0;background:none;text-align:left;color:inherit;font:inherit}
+.agr+.agr:before{content:"";position:absolute;left:94px;right:0;top:0;height:1px;background:color-mix(in srgb,var(--line) 75%,transparent)}
+.agt{text-align:right;font-variant-numeric:tabular-nums;padding-top:2px;min-width:0}
+.agt b{display:block;font-size:15px;font-weight:600;line-height:1.15}
+.agt small{display:block;font-size:12px;color:var(--mut);line-height:1.3;white-space:nowrap}
+.agn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1.5px solid var(--pos);color:var(--pos);position:relative;z-index:1}
+.agn .i{width:17px;height:17px}
+.agr.idea .agn{border-style:dashed;border-color:var(--idea);color:var(--idea)}
+.agr.viv .agn{background:var(--viv);border-color:var(--viv);color:#2a2210}
+.agx{min-width:0;padding-top:1px}
+.agx .ti{font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agx .de{font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.agx .de .eu{color:var(--ink);font-weight:500}
+.agr.idea .ti{color:var(--mut)}
+.agtag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:0 6px;border-radius:5px;border:1px solid color-mix(in srgb,var(--res) 55%,transparent);color:var(--res);margin-left:6px;vertical-align:2px}
+.agm{display:grid;grid-template-columns:50px 34px minmax(0,1fr);gap:0 10px;align-items:center;padding:1px 0 3px;width:100%;border:0;background:none;text-align:left;color:inherit;font:inherit}
+.agm .agt{font-size:12px;color:var(--mut);padding:0}
+.agm .dot{display:grid;place-items:center;position:relative;z-index:1}
+.agm .dot i{width:9px;height:9px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--card)}
+.agm .l{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agm .l b{color:var(--ink);font-weight:600}
+.agnow{display:grid;grid-template-columns:50px 34px minmax(0,1fr);gap:0 10px;align-items:center;height:14px;margin:-2px 0}
+.agnow .agt{font-size:11.5px;font-weight:700;color:light-dark(#8a6512,#e9b949);padding:0}
+.agnow .dot{display:grid;place-items:center;z-index:1}.agnow .dot i{width:9px;height:9px;border-radius:50%;background:var(--viv)}
+.agnow .ln{height:1.5px;background:var(--viv);margin-left:-20px}
+.agcard .warn{margin:8px 0 0 94px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffd23f"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cuaderno"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
@@ -987,7 +1055,7 @@ const D={
 'h':['h','godz.'],'min':['min','min'],
 'Preparativos':['Preparations','Przygotowania'],'Preparativo':['Preparation','Przygotowanie'],'+ Añadir preparativo':['+ Add preparation','+ Dodaj przygotowanie'],'Qué llevar y preparar':['What to bring and prepare','Co zabrać i przygotować'],'Todo el viaje':['Whole trip','Cała podróż'],'Para todo el viaje':['For the whole trip','Na całą podróż'],'Sin preparativos':['No preparations','Brak przygotowań'],
 'Tarea':['Task','Zadanie'],'Nueva tarea':['New task','Nowe zadanie'],'+ Añadir tarea':['+ Add task','+ Dodaj zadanie'],'Sin tareas':['No tasks','Brak zadań'],'Fecha límite':['Due date','Termin'],'Alerta':['Alert','Przypomnienie'],'Sin alerta':['No alert','Bez przypomnienia'],'A la hora':['At the time','O czasie'],'1 hora antes':['1 hour before','1 godzinę wcześniej'],'1 día antes':['1 day before','1 dzień wcześniej'],'1 semana antes':['1 week before','1 tydzień wcześniej'],
-'Próximas':['Upcoming','Nadchodzące'],'Vencidas':['Overdue','Zaległe'],'Sin fecha':['No date','Bez daty'],'Hoy':['Today','Dziś'],'Al calendario':['To calendar','Do kalendarza'],'Marcar como hecha':['Mark as done','Oznacz jako zrobione'],'Marcar como pendiente':['Mark as pending','Oznacz jako do zrobienia'],'Tarea hecha':['Task done','Zadanie zrobione'],'Tarea pendiente':['Task pending','Zadanie do zrobienia'],'Tareas pendientes':['Pending tasks','Zadania do zrobienia'],'No hay tareas pendientes con fecha':['No pending tasks with a date','Brak zadań z terminem'],'Descartar':['Dismiss','Odrzuć'],'Descartar alerta':['Dismiss alert','Odrzuć przypomnienie'],
+'Próximas':['Upcoming','Nadchodzące'],'Vencidas':['Overdue','Zaległe'],'Sin fecha':['No date','Bez daty'],'Al calendario':['To calendar','Do kalendarza'],'Marcar como hecha':['Mark as done','Oznacz jako zrobione'],'Marcar como pendiente':['Mark as pending','Oznacz jako do zrobienia'],'Tarea hecha':['Task done','Zadanie zrobione'],'Tarea pendiente':['Task pending','Zadanie do zrobienia'],'Tareas pendientes':['Pending tasks','Zadania do zrobienia'],'No hay tareas pendientes con fecha':['No pending tasks with a date','Brak zadań z terminem'],'Descartar':['Dismiss','Odrzuć'],'Descartar alerta':['Dismiss alert','Odrzuć przypomnienie'],
 'Por lugar':['By place','Według miejsc'],'Por tipo':['By type','Według rodzaju'],'Tope del viaje (opcional)':['Trip limit (optional)','Limit podróży (opcjonalnie)'],'sin tope':['no limit','bez limitu'],'Aún no hay costes.':['No costs yet.','Brak kosztów.'],'gastado':['spent','wydane'],'previsto':['planned','zaplanowane'],
 'Aún no hay nada vivido':['Nothing lived yet','Jeszcze nic nie przeżyto'],'fotos y notas':['photos and notes','zdjęcia i notatki'],'Foto':['Photo','Zdjęcie'],'Fotos':['Photos','Zdjęcia'],'Añadir fotos':['Add photos','Dodaj zdjęcia'],'Foto de ejemplo':['Sample photo','Przykładowe zdjęcie'],'Foto añadida':['Photo added','Dodano zdjęcie'],'Nada pendiente para hoy en esta caja.':['Nothing pending today here.','Na dziś nic tu nie zostało.'],'Lo vivido':['What we lived','Przeżyte'],
 'Compartir':['Share','Udostępnij'],'Compartir imagen':['Share image','Udostępnij obraz'],'Descargar':['Download','Pobierz'],'Polaroid':['Polaroid','Polaroid'],'Imagen descargada':['Image downloaded','Obraz pobrany'],
@@ -1018,7 +1086,8 @@ const D={
 'Fresco y lluvioso, típico de diciembre.':['Cool and rainy, typical for December.','Chłodno i deszczowo, typowo dla grudnia.'],'Noches frías en el valle; niebla por la mañana.':['Cold nights in the valley; morning fog.','Zimne noce w dolinie; rano mgła.'],'Templado y húmedo, con chubascos.':['Mild and humid, with showers.','Łagodnie i wilgotno, z przelotnymi opadami.'],
 'Oporto':['Porto','Porto'],'Lisboa':['Lisbon','Lizbona'],'Valle del Douro':['Douro Valley','Dolina Douro'],'Coímbra':['Coimbra','Coimbra'],'Sevilla':['Seville','Sewilla'],'Córdoba':['Córdoba','Kordoba']
 };
-const PLN={'noche':['night','nights','noc','noce','nocy'],'día':['day','days','dzień','dni','dni'],'cosa':['thing','things','rzecz','rzeczy','rzeczy'],'experiencia':['experience','experiences','atrakcja','atrakcje','atrakcji'],'lugar':['place','places','miejsce','miejsca','miejsc'],'opción':['option','options','opcja','opcje','opcji'],'página':['page','pages','strona','strony','stron'],'sublugar':['inner place','inner places','miejsce w środku','miejsca w środku','miejsc w środku'],'lugar dentro':['inner place','inner places','miejsce w środku','miejsca w środku','miejsc w środku'],'tarea':['task','tasks','zadanie','zadania','zadań'],'tarea pendiente':['pending task','pending tasks','zadanie do zrobienia','zadania do zrobienia','zadań do zrobienia'],'alerta más':['more alert','more alerts','przypomnienie więcej','przypomnienia więcej','przypomnień więcej'],'sugerencia añadida':['suggestion added','suggestions added','sugestia dodana','sugestie dodane','sugestii dodanych']};
+Object.assign(D,{'Agenda':['Agenda','Agenda'],'Llegas a':['Arriving at','Przyjazd:'],'Ver todos los días':['See all days','Wszystkie dni']});
+const PLN={'plan':['plan','plans','plan','plany','planów'],'vivido':['lived','lived','przeżyte','przeżyte','przeżytych'],'noche':['night','nights','noc','noce','nocy'],'día':['day','days','dzień','dni','dni'],'cosa':['thing','things','rzecz','rzeczy','rzeczy'],'experiencia':['experience','experiences','atrakcja','atrakcje','atrakcji'],'lugar':['place','places','miejsce','miejsca','miejsc'],'opción':['option','options','opcja','opcje','opcji'],'página':['page','pages','strona','strony','stron'],'sublugar':['inner place','inner places','miejsce w środku','miejsca w środku','miejsc w środku'],'lugar dentro':['inner place','inner places','miejsce w środku','miejsca w środku','miejsc w środku'],'tarea':['task','tasks','zadanie','zadania','zadań'],'tarea pendiente':['pending task','pending tasks','zadanie do zrobienia','zadania do zrobienia','zadań do zrobienia'],'alerta más':['more alert','more alerts','przypomnienie więcej','przypomnienia więcej','przypomnień więcej'],'sugerencia añadida':['suggestion added','suggestions added','sugestia dodana','sugestie dodane','sugestii dodanych']};
 const KINDX={'Comida':['Lunch','Obiad']};
 const DTX={
  en:{DIA:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],DIAL:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],MES:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MESL:['January','February','March','April','May','June','July','August','September','October','November','December'],nf:'en-GB'},
@@ -1853,7 +1922,7 @@ function renderDatos(){migPoints();alsoMig();renderTop();const v=V(),o=tStats(v)
   h+=`<p class="dfoot">Los kilómetros son aproximados: distancia en línea recta entre los puntos, corregida según el medio de transporte. Las horas salen de tus rutas${o.auto?'; las marcadas con ≈ son estimadas porque no tienen duración puesta':''}.</p>`;
   el.innerHTML=h;dCount(el)}
 
-const segV=VW=>`<div class="seg2 seg3" role="group" aria-label="Vista"><button class="${VW==='viaje'?'on':''}" data-goview="viaje" aria-pressed="${VW==='viaje'}">Etapas</button><button class="${VW==='calendario'?'on':''}" data-goview="calendario" aria-pressed="${VW==='calendario'}">Días</button><button data-tour="trip" aria-pressed="false">Mapa</button></div>`;
+const segV=VW=>`<div class="seg2 seg3" role="group" aria-label="Vista"><button class="${VW==='viaje'?'on':''}" data-goview="viaje" aria-pressed="${VW==='viaje'}">Etapas</button><button class="${VW==='calendario'?'on':''}" data-goview="calendario" aria-pressed="${VW==='calendario'}">Agenda</button><button data-tour="trip" aria-pressed="false">Mapa</button></div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-goview]');if(!b)return;e.stopPropagation();vmode='cajas';placing=null;show(b.dataset.goview)},true);
 function menuHTML(s,subId){const it=(k,icn,t,cls)=>`<button data-mi="${k}" data-stop="${s.id}"${subId?` data-sub="${subId}"`:''}${cls?` class="${cls}"`:''}>${ic(icn)}${t}</button>`;
   if(subId)return `<div class="menu" role="menu">${it('comida','comida','Comida')}${it('visita','visita','Visita guiada o libre')}${it('espectaculo','espectaculo','Espectáculo')}${it('otro','otro','Otra experiencia')}<hr>${it('ruta','ruta','Ruta desde aquí')}${it('editsub','pen','Editar esta zona')}</div>`;
@@ -2325,19 +2394,68 @@ function switchTrip(id){if(ed){ed=null;edSnap=null}alertQ=[];placing=null;vmode=
 
 /* ---------- calendario ---------- */
 function taskChip(k,withDate){return `<button class="chip task ${k.done?'done':''}" data-ed="t|${k.id}">${ic('task')}${withDate?`<span class="tm">${sd(k.due)}</span>`:''}${k.time?`<span class="tm">${esc(k.time)}</span>`:''}${esc(k.t||'Tarea')}</button>`}
+/* ---------- agenda (cuadrícula de días y día con foco) ---------- */
+let agDay=null;const agKeep={};
+function agPlaces(v,d){return v.stops.filter(s=>(s.arrive||s.depart)&&d>=(s.arrive||s.depart)&&d<=(s.depart||s.arrive))}
+function agItems(v,d){const out=[];
+  v.stops.forEach((s,i)=>{const nx=v.stops[i+1],k=nx&&rkey(s,nx),r=nx&&v.routes[k];
+    if(r&&r.date===d){const ar=rArr(s,nx,r);let t2='';if(ar&&ar.t)t2=(ar.auto?'≈ ':'')+ar.t+(ar.d&&ar.d>d?` (+${nights(d,ar.d)})`:'');
+      out.push({t:r.time,t2,ic:modeIc(r.mode),ti:`${r.mode} a ${nx.name}`,de:`${endName(s,r.fromSub)} → ${endName(nx,r.toSub)}`,cost:+r.cost||0,ref:'r|'+k,st:r.done?'viv':r.plan?'':'idea',res:!!r.ref,pl:1})}
+    if(s.arrive===d&&i>0){const pv=v.stops[i-1],pr=v.routes[rkey(pv,s)],ar=pr&&rArr(pv,s,pr);let t=s.aTime||'';if(!t&&ar&&ar.t&&(ar.d||pr.date)===d)t=ar.t;
+      out.push({m:1,t,ti:s.name,ref:'s|'+s.id,key:t||(pr&&pr.date===d&&pr.time?pr.time+'~':'')})}
+    for(const e of s.exps){if(e.date!==d)continue;const b=e.sub&&s.subs.find(x=>x.id===e.sub);
+      const de=e.cat==='alojamiento'?[b?b.name:s.name,e.date2&&e.date2>e.date?pl(nights(e.date,e.date2),'noche','noches'):''].filter(Boolean).join(' · '):e.cat==='traslado'?`${endName(s,e.from)} → ${endName(s,e.to)}`:(b?b.name+' · ':'')+s.name;
+      const tl=e.cat==='traslado';out.push({t:e.cat==='alojamiento'?'':e.time,t2:e.cat==='alojamiento'?'':e.time2,ic:tl?(MIC[e.kind]||'traslado'):e.cat,ti:tl?`${e.kind||'Traslado'} a ${endName(s,e.to)}`:expLabel(e),de,cost:+e.cost||0,ref:'e|'+e.id,st:e.done?'viv':e.plan?'':'idea',res:!!e.ref,pl:1,bed:e.cat==='alojamiento'})}});
+  for(const k of tasks())if(k.due===d)out.push({t:k.time,ic:'task',ti:k.t||'Tarea',de:'',ref:'t|'+k.id,st:k.done?'viv':''});
+  return out.sort((a,b)=>(a.key??a.t??'').localeCompare(b.key??b.t??'')||(a.m?-1:0)).sort((a,b)=>(!(a.key??a.t))-(!(b.key??b.t)))}
+function agInfo(v,d){const pls=agPlaces(v,d),it=agItems(v,d),rows=it.filter(o=>o.pl);
+  const sum=pls.length>1&&pls[0].key!==pls.at(-1).key?`${esc(pls[0].name)} → ${esc(pls.at(-1).name)}`:pls.length?esc(pls.at(-1).name):'';
+  const bed=pls.find(s=>s.depart!==d&&bedCovers(s,d))?false:pls.some(s=>s.arrive&&s.depart&&s.depart!==d);
+  const icons=[];for(const o of [...rows.filter(o=>o.ref[0]==='r'),...rows.filter(o=>o.bed),...rows])if(!icons.includes(o.ic))icons.push(o.ic);
+  return {pls,it,rows,sum,bed,icons:icons.slice(0,3),city:pls.length?pls.at(-1).name:'',cost:rows.reduce((a,o)=>a+o.cost,0),viv:rows.filter(o=>o.st==='viv').length}}
+const agCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function agRows(it,d){let h='',nowDone=d!==today;const now=new Date(),nm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  const nowL=`<div class="agnow"><span class="agt">${nm}</span><span class="dot"><i></i></span><span class="ln"></span></div>`;
+  for(const o of it){const t=o.key??o.t;if(!nowDone&&(!t||t>nm)){h+=nowL;nowDone=true}
+    if(o.m){h+=`<button class="agm" data-ed="${o.ref}"><span class="agt">${esc(o.t)}</span><span class="dot"><i></i></span><span class="l"><span>Llegas a</span> <b>${esc(o.ti)}</b></span></button>`;continue}
+    h+=`<button class="agr ${o.st}" data-ed="${o.ref}"><span class="agt">${o.t?`<b>${esc(o.t)}</b>`:''}${o.t2?`<small>${esc(o.t2)}</small>`:''}</span><span class="agn">${ic(o.st==='viv'?'check':o.ic)}</span><span class="agx"><span class="ti" style="display:block">${esc(o.ti)}${o.res?'<span class="agtag">Reservado</span>':''}</span>${o.de||o.cost?`<span class="de" style="display:block">${esc(o.de||'')}${o.cost?`${o.de?' · ':''}<span class="eu">${eur(o.cost)}</span>`:''}</span>`:''}</span></button>`}
+  if(!nowDone&&it.length)h+=nowL;return h}
 function renderCal(){const v=V(),r=range(v);let h=`<div class="toolrow tr2">${segV('calendario')}</div>`;
-  if(!r){$('#cal').innerHTML=h+`<div class="welcome"><h3>Sin fechas todavía</h3></div>`;return}
+  document.body.classList.toggle('agfocus',!!agDay);
+  if(!r){agDay=null;document.body.classList.remove('agfocus');$('#cal').innerHTML=h+`<div class="welcome"><h3>Sin fechas todavía</h3></div>`;return}
   const days=[];for(let d=r.a;d<=r.b&&days.length<200;d=addD(d,1))days.push(d);
-  const tk=tasks().filter(k=>k.due).sort((a,b)=>(a.due+(a.time||'99')).localeCompare(b.due+(b.time||'99')));
-  const pre=tk.filter(k=>k.due<r.a),post=tk.filter(k=>k.due>r.b);
-  const side=(l,arr)=>arr.length?`<div class="day"><div class="dn"><b style="font-size:20px">${l}</b></div><div><div class="items">${arr.map(k=>taskChip(k,true)).join('')}</div></div></div>`:'';
-  const exps=v.stops.flatMap(s=>s.exps.map(e=>({e,s})));const rts=v.stops.slice(0,-1).map((s,i)=>({r:v.routes[rkey(s,v.stops[i+1])],a:s,b:v.stops[i+1],k:rkey(s,v.stops[i+1])})).filter(x=>x.r);
-  h+=side('Antes',pre)+days.map(d=>{const x=pd(d);const places=v.stops.filter(s=>(s.arrive||s.depart)&&d>=(s.arrive||s.depart)&&d<=(s.depart||s.arrive));
-    const pc=places.map(s=>`<button class="chip place" data-ed="s|${s.id}">${ic(s.arrive===d?'in':s.depart===d?'out':'pin')}${s.arrive===d?'Llegas a ':s.depart===d?'Sales de ':'En '}${esc(s.name)}${s.arrive===d&&s.aTime?' · '+esc(s.aTime):s.depart===d&&s.dTime?' · '+esc(s.dTime):''}</button>`).join('');
-    const it=[...rts.filter(o=>o.r.date===d).map(o=>({t:o.r.time,h:`<button class="chip ${o.r.done?'done':o.r.plan?'':'idea'}" data-ed="r|${o.k}">${ic(modeIc(o.r.mode))}${o.r.time?`<span class="tm">${esc(o.r.time)}${(()=>{const A=stopById(o.k.split('>')[0]);const ar=A&&rArr(A,o.b,o.r);return ar&&ar.t?esc(arrTxt(o.r,ar)):''})()}</span>`:''}${esc(o.r.mode)} a ${esc(o.b.name)}${o.r.cost?' · '+eur(o.r.cost):''}</button>`})),...exps.filter(o=>o.e.date===d).map(o=>({t:o.e.time,h:`<button class="chip ${o.e.done?'done':o.e.plan?'':'idea'}" data-ed="e|${o.e.id}">${ic(o.e.cat)}${o.e.time?`<span class="tm">${esc(tR(o.e))}</span>`:''}${esc(expLabel(o.e))}</button>`})),...tk.filter(k=>k.due===d).map(k=>({t:k.time,h:taskChip(k)}))].sort((a,b)=>(a.t||'99').localeCompare(b.t||'99')).map(o=>o.h).join('');
-    const bed=places.find(s=>s.depart!==d&&bedCovers(s,d))?'':places.some(s=>s.arrive&&s.depart&&s.depart!==d)?`<div class="warn" style="margin-top:6px">${ic('warn')}Noche sin alojamiento</div>`:'';
-    return `<div class="day ${d===today?'today':''} ${d<today?'past':''}"><div class="dn"><b>${x.getDate()}</b><span>${DIA[x.getDay()]}${d===today?' · hoy':''}</span></div><div><div class="items">${pc}</div><div class="items" style="margin-top:6px">${it}</div>${bed}</div></div>`}).join('')+side('Después',post);
-  $('#cal').innerHTML=h}
+  if(agDay&&!days.includes(agDay)){agDay=null;document.body.classList.remove('agfocus')}
+  const during=today>=r.a&&today<=r.b,nTxt=d=>`día ${nights(r.a,d)+1} de ${days.length}`;
+  if(!agDay){
+    const A=pd(r.a),Z=pd(r.b);h+=`<div class="aghd"><h2>${A.getDate()} ${MES[A.getMonth()]} – ${Z.getDate()} ${MES[Z.getMonth()]}</h2><span>${during?nTxt(today):pl(days.length-1,'noche','noches')}</span></div><div class="aggrid">`;
+    h+=days.map((d,i)=>{const x=pd(d),o=agInfo(v,d),past=d<today&&during,td=d===today;
+      return `<button class="agc${past?' past':''}${td?' today':''}" data-agday="${d}">${td?'<span class="aghoy">Hoy</span>':past?`<span class="ok">${ic('check')}</span>`:''}<small>${DIA[x.getDay()]}${i===0||x.getDate()===1?` · <em>${MES[x.getMonth()]}</em>`:''}</small><b>${x.getDate()}</b><span class="cc">${esc(o.city)}</span><span class="ci">${o.icons.map(n=>ic(n)).join('')}${o.bed?`<span class="w">${ic('warn')}</span>`:''}</span></button>`}).join('')+'</div>';
+    const tk=tasks().filter(k=>k.due).sort((a,b)=>(a.due+(a.time||'99')).localeCompare(b.due+(b.time||'99')));
+    const side=(l,arr)=>arr.length?`<div class="agside"><b>${l}</b><div class="items">${arr.map(k=>taskChip(k,true)).join('')}</div></div>`:'';
+    h+=side('Antes',tk.filter(k=>k.due<r.a))+side('Después',tk.filter(k=>k.due>r.b));
+    $('#cal').innerHTML=h;return}
+  const pg=document.getElementById('agPager');if(pg)pg.querySelectorAll('.agcard').forEach(c=>agKeep[c.dataset.d]=c.scrollTop);
+  const x0=pd(agDay);
+  h+=`<div class="aghd"><button class="agback" data-agback aria-label="Ver todos los días">${ic('cal')}<h2 id="agMon">${agCap(MESL[x0.getMonth()])}</h2></button><span id="agN">${nTxt(agDay)}</span></div>`;
+  h+=`<div class="agstrip" id="agStrip">${days.map((d,i)=>{const x=pd(d);return `<button class="ags${d===agDay?' on':''}${d===today?' td':''}${d<today&&during?' past':''}${i&&x.getDate()===1?' mo':''}" data-agto="${d}"><small>${DIA[x.getDay()]}</small><b>${x.getDate()}</b></button>`}).join('')}</div>`;
+  h+=`<div class="agpager" id="agPager">${days.map(d=>{const x=pd(d),o=agInfo(v,d),past=d<today;
+    const meta=past&&o.viv?[pl(o.viv,'vivido','vividos')]:[o.rows.length?pl(o.rows.length,'plan','planes'):'',o.cost?eur(o.cost):''];
+    return `<section class="agcard" data-d="${d}"><header><div class="big"><b>${agCap(DIAL[x.getDay()])} ${x.getDate()}</b>${d===today?'<span class="aghoy">Hoy</span>':''}</div><div class="agsum">${o.sum?`<span>${o.sum}</span>`:''}${meta.filter(Boolean).map((m,j)=>`<span class="m">${o.sum||j?' · ':''}</span><span class="m">${m}</span>`).join('')}</div></header><div class="agbody${o.it.length?' has':''}">${agRows(o.it,d)}${o.bed?`<div class="warn">${ic('warn')}Noche sin alojamiento</div>`:''}</div></section>`}).join('')}</div>`;
+  $('#cal').innerHTML=h;agFit(true)}
+function agFit(jump){const pg=document.getElementById('agPager');if(!pg)return;const M=document.getElementById('main');if(jump)M.scrollTop=0;
+  const tb=document.querySelector('.tabs'),bot=tb?tb.getBoundingClientRect().top:innerHeight;pg.style.height=Math.max(260,bot-pg.getBoundingClientRect().top-10)+'px';
+  pg.querySelectorAll('.agcard').forEach(c=>{if(agKeep[c.dataset.d])c.scrollTop=agKeep[c.dataset.d]});
+  if(jump){const c=pg.querySelector(`[data-d="${agDay}"]`);if(c)pg.scrollLeft+=agOff(pg,c);agStrip(false)}}
+const agOff=(pg,c)=>c.getBoundingClientRect().left-pg.getBoundingClientRect().left-16;
+function agStrip(smooth){const st=document.getElementById('agStrip');if(!st)return;st.querySelectorAll('.ags').forEach(b=>b.classList.toggle('on',b.dataset.agto===agDay));const b=st.querySelector('.ags.on');if(b)st.scrollTo({left:b.offsetLeft-st.clientWidth/2+b.offsetWidth/2,behavior:smooth?'smooth':'auto'})}
+function agSet(d){if(d===agDay)return;agDay=d;agStrip(true);const v=V(),r=range(v),x=pd(d);const m=document.getElementById('agMon'),n=document.getElementById('agN');if(m)m.textContent=agCap(MESL[x.getMonth()]);if(n&&r)n.textContent=`día ${nights(r.a,d)+1} de ${nights(r.a,r.b)+1}`}
+document.addEventListener('scroll',e=>{const pg=e.target;if(!pg||pg.id!=='agPager')return;clearTimeout(pg._t);pg._t=setTimeout(()=>{let best=null,bd=1e9;pg.querySelectorAll('.agcard').forEach(c=>{const dd=Math.abs(agOff(pg,c));if(dd<bd){bd=dd;best=c}});if(best)agSet(best.dataset.d)},90)},true);
+document.addEventListener('click',e=>{const a=e.target.closest('[data-agday],[data-agto],[data-agback]');if(!a)return;
+  if(a.dataset.agday){agDay=a.dataset.agday;renderCal();return}
+  if(a.hasAttribute('data-agback')){agDay=null;renderCal();document.getElementById('main').scrollTop=0;return}
+  const pg=document.getElementById('agPager'),c=pg&&pg.querySelector(`[data-d="${a.dataset.agto}"]`);if(c){pg.scrollTo({left:pg.scrollLeft+agOff(pg,c),behavior:'smooth'});agSet(a.dataset.agto)}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-goview]');if(b){agDay=null;document.body.classList.remove('agfocus')}},true);
+addEventListener('resize',()=>{if(view==='calendario'&&agDay)agFit(false)});
 
 /* ---------- diario ---------- */
 const dday=(o,...c)=>{for(const x of c)if(x&&x<=today)return x;return o.doneAt&&o.doneAt<=today?o.doneAt:today};
