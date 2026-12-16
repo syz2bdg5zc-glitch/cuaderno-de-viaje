@@ -1392,6 +1392,7 @@ const PAT=[
  [/^Sales de (.+)$/,m=>LL('You leave '+t1(m[1]),'Wyjazd: '+t1(m[1]))],
  [/^Llegas (.+)$/,m=>LL('Arrive '+m[1],'Przyjazd '+m[1])],
  [/^Sales (.+)$/,m=>LL('Leave '+m[1],'Wyjazd '+m[1])],
+ [/^sale (.+)$/,m=>LL('leave '+m[1],'wyjazd '+m[1])],
  [/^(.+) a (.+)$/,m=>D[m[1]]&&/^(Avión|Tren|Autobús|Coche|Barco|A pie|Otro|Taxi|Metro|Tranvía)$/.test(m[1])?LL(D[m[1]][0]+' to '+t1(m[2]),D[m[1]][1]+' do: '+t1(m[2])):null],
  [/^\+ Ruta de (.+) a (.+)$/,m=>LL(`+ Route from ${t1(m[1])} to ${t1(m[2])}`,`+ Trasa z: ${t1(m[1])} do: ${t1(m[2])}`)],
  [/^Ruta de (.+) a (.+)$/,m=>LL(`Route from ${t1(m[1])} to ${t1(m[2])}`,`Trasa z: ${t1(m[1])} do: ${t1(m[2])}`)],
@@ -2310,7 +2311,7 @@ function boxHTML(v,s,i){const st=v.stops,w=warnings(v,s,i);const own=s.exps.filt
   const OPN=boxOpen(s);const AG=!OPN?null:agendaHTML(s),AGI=AG?AG.ids:new Set();
   const first=ER==='ini',last=ER==='fin',nn=!ER&&s.arrive&&s.depart&&s.depart>=s.arrive?nights(s.arrive,s.depart):null,live=tripNow()&&!!s.arrive&&s.arrive<=today&&(!s.depart||today<=s.depart);
   const dOf=q=>q&&(q===st[0]&&!q.arrive?q.depart:(q.arrive||q.depart)),dd=dOf(s),dx=dd?pd(dd):null,dcol=dx?`<span class="bdate${i&&dOf(st[i-1])===dd?' same':''}" data-notr aria-hidden="true"><small>${DIA[dx.getDay()]}</small><b>${dx.getDate()}</b><small>${MES[dx.getMonth()]}</small></span>`:'';
-  const when=first?'Salida':last?(endHome(s,v)?'Vuelta a casa':'Final'):[s.arrive&&s.depart?(s.depart>s.arrive?'→ '+sd(s.depart):''):s.arrive?'':s.depart?'Sales':undated(v)?(ntsOf(s,v)?pl(ntsOf(s,v),'noche','noches'):'de paso'):'Sin fechas',nn!=null&&!(first||last)?(nn?pl(nn,'noche','noches'):'de paso'):''].filter(Boolean).join(' · ');
+  const when=first?'Salida':last?(endHome(s,v)?'Vuelta a casa':'Final'):[nn!=null&&!(first||last)?(nn?pl(nn,'noche','noches'):'de paso'):'',s.arrive&&s.depart?(s.depart>s.arrive?'sale '+sd(s.depart):''):s.arrive?'':s.depart?'Sales':undated(v)?(ntsOf(s,v)?pl(ntsOf(s,v),'noche','noches'):'de paso'):'Sin fechas'].filter(Boolean).join(' · ');
   const kick=[live?'Ahora':!s.plan&&!s.done?'Tentativo':'',when,twins.length>1&&!(first||last)?(nth+1)+'.ª vez':''].filter(Boolean).join(' · ');
   const node=first||last?`<span class="node ne" aria-hidden="true">${ic(first?'home':'flag')}</span>`:`<button class="node np ${s.done?'nd':live?'nl':s.plan?'nc':'nt'}" data-done="s|${s.id}" aria-label="Estado de ${esc(s.name)}">${pinSvg(s.done)}</button>`;
   const head=`<article class="box sbox ${s.done?'done':''} ${s.plan?'conf':'tent'}${s.pin?' must':''}${OPN?' open':''}${live?' live':''}${ER?' end':''}" data-stop="${s.id}" style="--sc:${STAGEC[i%STAGEC.length]}">${node}${dcol}${OPN?bgMap(s):''}<h2 class="bhh"><button class="bh2" data-${OPN?'fold':'unfold'}="${s.id}" aria-expanded="${OPN}"><span class="bht"><span class="bkick">${esc(kick)}</span><span class="bname2">${esc(s.name)}</span></span><span class="bchev">${ic('down')}</span></button></h2>`;
