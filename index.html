@@ -1204,6 +1204,12 @@ button.node{border:0;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit
 .sbox .exp .chk.on .i,.sbox .sub .chk.on .i{opacity:1}
 .sbox .exp.idea .chk{display:none}
 
+/* v9.64: revisar el viaje */
+.rvx{align-items:flex-start!important;padding:6px 0}.rvx input{margin-top:3px;flex:none}.rvx>span{display:flex;flex-direction:column;gap:2px;min-width:0}.rvx b{font-weight:600;font-size:15px}.rvx small{color:var(--mut);font-size:13.5px;line-height:1.35}
+.rvinfo{display:flex;gap:10px;font-size:15px}.rvinfo>svg{width:18px;height:18px;flex:none;color:var(--res);margin-top:2px}
+.rvnm{margin-top:6px}.rvnm button{min-height:34px;font-size:13px;text-align:left}.rvnm button.on{border-color:var(--ink);font-weight:600}
+.rvok{display:flex;gap:10px;align-items:center;margin:28px 0;font-size:17px}.rvok svg{width:22px;height:22px;color:var(--ok,#3a8a4a)}
+.agcard .rvday{margin:10px 0 0 94px;min-height:36px;font-size:14px}
 /* v9.63: menú ⋯ de la ficha */
 #stmenu button.mxdel{color:var(--res)}
 #toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 16px}
@@ -2769,10 +2775,10 @@ function createTrip(ia){const now=!!$('[data-ntnow]');const name=($('#t-name').v
 panel.addEventListener('change',e=>{if(e.target.id!=='t-cover')return;const f=e.target.files&&e.target.files[0];if(f)shrink(f,1400).then(u=>{if(!u)return toast('No pude leer la imagen');newCover=u;const p=$('#t-cprev');if(p)p.innerHTML=`<div class="imgprev" style="background-image:url(${u})"></div>`})});
 /* v9.59.0: tocar el nombre del viaje abre su menú; Datos sale de la barra y vive aquí */
 function tripMenu(){const m=$('#tripMenu');if(!m)return tripsPanel();if(!m.hidden){m.hidden=true;return}const pc=packCount(),nl=life().filter(x=>x.trip===DB.cur&&!x.seen).length;
-  m.innerHTML=`<button role="menuitem" data-tm="datos">${ic('chart')}Datos y gastos</button><button role="menuitem" data-tm="ajustes">${ic('pen')}Ajustes del viaje</button><button role="menuitem" data-tm="planes">${ic('stack')}Planes${T.vars.filter(x=>!x.archived).length>1?' · '+T.vars.filter(x=>!x.archived).length:''}</button><button role="menuitem" data-tm="lista">${ic('life')}Lista de vida${nl?' · '+nl:''}</button><button role="menuitem" data-tm="llevar">${ic('bag')}Qué llevar${pc.n?` · ${pc.d}/${pc.n}`:''}</button><button role="menuitem" data-tm="compartir">${ic('share')}Compartir</button>`;
+  m.innerHTML=`<button role="menuitem" data-tm="datos">${ic('chart')}Datos y gastos</button><button role="menuitem" data-tm="ajustes">${ic('pen')}Ajustes del viaje</button><button role="menuitem" data-tm="planes">${ic('stack')}Planes${T.vars.filter(x=>!x.archived).length>1?' · '+T.vars.filter(x=>!x.archived).length:''}</button><button role="menuitem" data-tm="lista">${ic('life')}Lista de vida${nl?' · '+nl:''}</button><button role="menuitem" data-tm="llevar">${ic('bag')}Qué llevar${pc.n?` · ${pc.d}/${pc.n}`:''}</button><button role="menuitem" data-tm="revisar">${ic('check')}Revisar el viaje${(()=>{const n=rvCount();return n?' · '+n:''})()}</button><button role="menuitem" data-tm="compartir">${ic('share')}Compartir</button>`;
   setTimeout(()=>{m.hidden=false},0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;e.stopPropagation();$('#tripMenu').hidden=true;const k=b.dataset.tm;
-  if(k==='datos')return show('datos');if(k==='ajustes')return tripsPanel();if(k==='planes')return varsPanel();if(k==='lista'){TKV='lista';return show('tareas')}if(k==='llevar')return packPanel();if(k==='compartir')return $('#pdfBtn').click()},true);
+  if(k==='datos')return show('datos');if(k==='ajustes')return tripsPanel();if(k==='planes')return varsPanel();if(k==='lista'){TKV='lista';return show('tareas')}if(k==='llevar')return packPanel();if(k==='compartir')return $('#pdfBtn').click();if(k==='revisar')return rvPanel()},true);
 function switchTrip(id){if(ed){ed=null;edSnap=null}alertQ=[];placing=null;vmode='cajas';if(!DB.trips[id])DB.trips[id]=sample();DB.cur=id;T=DB.trips[id];hist=[];$('#undo').disabled=true;menu=null;save();closePanel();renderTop();show(isPast(T)?'diario':'viaje')}
 
 /* ---------- calendario ---------- */
@@ -2827,12 +2833,12 @@ function renderCal(){let v=V(),r=range(v),virt=false;if(!r){const vv=virtVar(v);
     if(!virt)h+=side('Antes',tk.filter(k=>k.due<r.a))+side('Después',tk.filter(k=>k.due>r.b));
     $('#cal').innerHTML=h;return}
   const pg=document.getElementById('agPager');if(pg)pg.querySelectorAll('.agcard').forEach(c=>agKeep[c.dataset.d]=c.scrollTop);
-  const x0=pd(agDay);
+  const x0=pd(agDay);const RVC={};if(!v._virt)try{for(const x of rvScan())if(x.ops&&x.on&&x.day)RVC[x.day]=(RVC[x.day]||0)+1}catch(e){}
   h+=`<div class="aghd"><button class="agback" data-agback aria-label="Ver todos los días">${ic('cal')}<h2 id="agMon">${virt?'Días':agCap(MESL[x0.getMonth()])}</h2></button><span id="agN">${nTxt(agDay)}</span></div>`;
   h+=`<div class="agstrip" id="agStrip">${days.map((d,i)=>{const x=pd(d);return `<button class="ags${d===agDay?' on':''}${d===today?' td':''}${d<today&&during?' past':''}${i&&x.getDate()===1?' mo':''}" data-agto="${d}"><small>${virt?'Día':DIA[x.getDay()]}</small><b>${virt?i+1:x.getDate()}</b></button>`}).join('')}</div>`;
   h+=`<div class="agpager" id="agPager">${days.map(d=>{const x=pd(d),o=agInfo(v,d),past=d<today;
     const meta=past&&o.viv?[pl(o.viv,'vivido','vividos')]:[o.rows.length?pl(o.rows.length,'plan','planes'):'',o.cost?eur(o.cost):''];
-    return `<section class="agcard" data-d="${d}"><header><div class="big"><b>${virt?'Día '+dN(d):agCap(DIAL[x.getDay()])+' '+x.getDate()}</b>${d===today?'<span class="aghoy">Hoy</span>':''}</div><div class="agsum">${o.sum?`<span>${o.sum}</span>`:''}${meta.filter(Boolean).map((m,j)=>`<span class="m">${o.sum||j?' · ':''}</span><span class="m">${m}</span>`).join('')}</div></header><div class="agbody${o.it.length?' has':''}">${(()=>{if(d!==today)return agRows(o.it,d);const pk=tasks().filter(k=>!k.done&&k.due&&k.due<=today);if(!pk.length)return agRows(o.it,d);const ids=new Set(pk.map(k=>'t|'+k.id));return `<div class="agpend"><b>Pendiente hoy</b>${pk.map(k=>`<button class="agpt" data-ed="t|${k.id}"><span class="bx"></span><span>${esc(k.t||'Tarea')}${k.due<today?` <small>${sd(k.due)}</small>`:''}</span></button>`).join('')}</div>`+agRows(o.it.filter(x=>!ids.has(x.ref)),d)})()}${o.bed?`<div class="warn">${ic('warn')}Noche sin alojamiento</div>`:''}</div></section>`}).join('')}</div>`;
+    return `<section class="agcard" data-d="${d}"><header><div class="big"><b>${virt?'Día '+dN(d):agCap(DIAL[x.getDay()])+' '+x.getDate()}</b>${d===today?'<span class="aghoy">Hoy</span>':''}</div><div class="agsum">${o.sum?`<span>${o.sum}</span>`:''}${meta.filter(Boolean).map((m,j)=>`<span class="m">${o.sum||j?' · ':''}</span><span class="m">${m}</span>`).join('')}</div></header><div class="agbody${o.it.length?' has':''}">${(()=>{if(d!==today)return agRows(o.it,d);const pk=tasks().filter(k=>!k.done&&k.due&&k.due<=today);if(!pk.length)return agRows(o.it,d);const ids=new Set(pk.map(k=>'t|'+k.id));return `<div class="agpend"><b>Pendiente hoy</b>${pk.map(k=>`<button class="agpt" data-ed="t|${k.id}"><span class="bx"></span><span>${esc(k.t||'Tarea')}${k.due<today?` <small>${sd(k.due)}</small>`:''}</span></button>`).join('')}</div>`+agRows(o.it.filter(x=>!ids.has(x.ref)),d)})()}${o.bed?`<div class="warn">${ic('warn')}Noche sin alojamiento</div>`:''}${!v._virt&&RVC[d]?`<button class="act rvday" data-rv="${d}">${ic('check')}Cuadrar horas · ${RVC[d]}</button>`:''}</div></section>`}).join('')}</div>`;
   $('#cal').innerHTML=h;agFit(true)}
 function agFit(jump){const pg=document.getElementById('agPager');if(!pg)return;const M=document.getElementById('main');if(jump)M.scrollTop=0;
   const tb=document.querySelector('.tabs'),bot=tb?tb.getBoundingClientRect().top:innerHeight;pg.style.height=Math.max(260,bot-pg.getBoundingClientRect().top-10)+'px';
@@ -4375,6 +4381,103 @@ function show(v){if(!VIEWS.includes(v))v='inicio';if(TOUR&&$('#tour.intrip'))clo
 function renderView(){if(view==='inicio')renderHome();if(view==='viaje')renderViaje();if(view==='calendario')renderCal();if(view==='datos')renderDatos();if(view==='tareas')renderTasks();if(view==='guia')renderGuia();if(view==='diario'&&!(document.activeElement&&document.activeElement.dataset.j))renderDiary()}
 function renderAll(){renderTop();renderView();if(PWA&&DB.cur&&!GSW.has(DB.cur))setTimeout(gSweep,2000);if(panel.dataset.mode==='view'&&panel.classList.contains('open')&&panel.dataset.vref){const sc=panel.scrollTop;openView(panel.dataset.vref,1);panel.scrollTop=sc}}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+/* v9.64.0: revisar el viaje y cuadrar horas (rv*). Propone arreglos y horas a partir de lo ya fijado; nada cambia hasta «Aplicar». */
+const RVM={Desayuno:[480,420,630,45],Comida:[780,690,930,75],Merienda:[1020,930,1110,45],Cena:[1200,1110,1320,90],Picoteo:[720,660,1200,45]};
+const RVSCH=['Avión','Tren','Barco','Autobús'];
+const rvSn=n=>String(n||'').split(',')[0].trim();
+const rvTidy=n=>String(n||'').replace(/\(\s+/g,'(').replace(/\s+\)/g,')').replace(/\s{2,}/g,' ').trim();
+const rvCore=n=>norm(n).replace(/\([^)]*\)/g,' ').replace(/\b(aeropuerto|internacional|international|airport|aeroport|lotnisko|estacion|station|hotel|de|del|la|las|el|los|the|of|y|and)\b/g,' ').replace(/[^a-z0-9]/g,'');
+function rvSame(a,b){if(rvTidy(a.name)===rvTidy(b.name))return 0;const x=rvCore(a.name),y=rvCore(b.name);if(x.length>=5&&y.length>=5&&(x===y||(Math.min(x.length,y.length)>=8&&(x.includes(y)||y.includes(x)))))return 2;if(a.lat!=null&&b.lat!=null&&kmBetween(a,b)<1.5)return 1;return 0}
+function rvTyp(e){if(e.cat==='comida')return (RVM[e.kind]||RVM.Comida)[3];if(e.cat==='visita'||e.cat==='espectaculo')return 120;return 60}
+function rvEnd(e){const a=hmM(e.time);if(a==null)return null;const b=hmM(e.time2);if(b!=null&&b>=a)return b;return e.dur!=null?a+e.dur:null}
+const rvHM=m=>mHM(((Math.round(m)%1440)+1440)%1440);
+function rvTrDur(s,e){if(e.dur!=null)return e.dur;const back=s.exps.find(x=>x!==e&&x.cat==='traslado'&&x.from===e.to&&x.to===e.from&&hmM(x.time)!=null&&hmM(x.time2)!=null&&hmM(x.time2)>hmM(x.time));if(back)return hmM(back.time2)-hmM(back.time);const m=estDur(endPos(s,e.from),endPos(s,e.to),SPD[e.kind]?e.kind:'Coche');return m?Math.max(10,m):20}
+function rvGet(W,ref){const[t,a,b]=ref.split('|');const st=W.stops.find(x=>x.id===(t==='s'||t==='b'?a:''));if(t==='s')return st;if(t==='b')return st&&st.subs.find(x=>x.id===b);if(t==='r')return W.routes[a];if(t==='e'){for(const s of W.stops){const e=s.exps.find(x=>x.id===a);if(e)return e}}return null}
+function rvDo(ops,W){for(const o of ops){if(o.del){if(!W)rvDel(o.del);continue}const x=W?rvGet(W,o.ref):get(o.ref);if(!x)continue;if(o.v===undefined)delete x[o.f];else x[o.f]=o.v}}
+function rvDel(ref){const t=ref[0];if(t==='t'){T.tasks=allTk().filter(k=>k.id!==ref.slice(2));return}if(t==='e'){const f=findExp(ref.slice(2));if(f)f.s.exps=f.s.exps.filter(x=>x!==f.e);return}
+  if(t==='b'){const[,sid,bid]=ref.split('|');const s=stopById(sid);if(!s)return;s.subs=s.subs.filter(q=>q.id!==bid);for(const e of s.exps){if(e.sub===bid)e.sub=null;if(e.from===bid)e.from='';if(e.to===bid)e.to=''}}}
+/* llegada a b (fecha ad, minuto am, hora local de b) → salida local de a */
+function rvBack(a,b,ad,am,du){const[Y,M,D]=ad.split('-').map(Number);const lb=Date.UTC(Y,M-1,D)+am*6e4;let ob=tzOff(stopTZ(b),lb);const u0=lb-(ob||0)*6e4-du*6e4;let oa=tzOff(stopTZ(a),u0);if(oa==null&&ob==null)oa=ob=0;else if(oa==null)oa=ob;else if(ob==null)ob=oa;
+  const z=new Date(lb-ob*6e4-du*6e4+oa*6e4);return {d:z.toISOString().slice(0,10),m:z.getUTCHours()*60+z.getUTCMinutes()}}
+function rvBusy(W,d,skip){const B=[];for(const s of W.stops)for(const e of s.exps){if(e===skip||e.cat==='alojamiento'||!(e.plan||e.done)||e.date!==d)continue;const a=hmM(e.time);if(a==null)continue;let z=rvEnd(e);if(z==null||z<a)z=a+(e.cat==='traslado'?30:rvTyp(e));B.push([a,z,e])}
+  W.stops.forEach((s,i)=>{const nx=W.stops[i+1],r=nx&&W.routes[rkey(s,nx)];if(!r||!r.time||!r.date)return;const ar=rArr(s,nx,r),a=hmM(r.time);if(r.date===d)B.push([a,ar&&ar.t&&ar.d===d?hmM(ar.t):1440,r]);else if(ar&&ar.t&&ar.d===d&&r.date<d)B.push([0,hmM(ar.t),r])});return B}
+function rvSlot(B,lo,hi,L,pref){let best=null;for(let t=Math.ceil(lo/5)*5;t+L<=hi;t+=5){if(B.some(([a,z])=>t<z&&t+L>a))continue;const dd=Math.abs(t-pref);if(!best||dd<best.dd)best={t,dd}}return best?best.t:null}
+function rvRouteIn(W,i,d){const s=W.stops[i],pv=W.stops[i-1],r=pv&&W.routes[rkey(pv,s)];if(!r)return null;const ar=rArr(pv,s,r);return ar&&ar.t&&ar.d===d?{m:hmM(ar.t),r}:null}
+function rvRouteOut(W,i,d){const s=W.stops[i],nx=W.stops[i+1],r=nx&&W.routes[rkey(s,nx)];return r&&r.date===d&&r.time?{m:hmM(r.time),r}:null}
+function rvScan(){const v=V(),st=v.stops,out=[];const W=JSON.parse(JSON.stringify(v,(k,x)=>k==='photos'||k==='img'||k==='guide'?undefined:x));
+  const add=(o)=>{o.i=out.length;out.push(o);if(o.on&&o.ops&&!o.later)rvDo(o.ops(),W);return o};
+  /* 1. restos y duplicados */
+  for(const k of allTk())if(!String(k.t||'').trim()&&!String(k.note||'').trim()&&!(k.photos||[]).length)add({sec:'d',t:k.resv?'Reserva sin texto':'Tarea sin texto',d:[k.ref&&label(k.ref),k.due?sd(k.due):''].filter(Boolean).join(' · ')||'En Tareas',on:true,ops:()=>[{del:'t|'+k.id}]});
+  const seen=new Set();
+  for(let i=0;i<st.length;i++)for(let j=i+1;j<st.length;j++){const a=st[i],b=st[j],q=rvSame(a,b);if(!q||seen.has(b.id))continue;seen.add(b.id);
+    const sc=x=>(x.country?1:0)+(x.lat!=null?1:0);const M=sc(b)>sc(a)?b:a,O=M===a?b:a;const names=[...new Set([rvTidy(M.name),rvTidy(O.name)])];
+    const it={sec:'d',t:'El mismo lugar con dos nombres',d:`«${a.name}» y «${b.name}»`,names,pick:0,on:q===2,ops:()=>{const n=names[it.pick]||names[0],o=[{ref:'s|'+a.id,f:'name',v:n},{ref:'s|'+b.id,f:'name',v:n},{ref:'s|'+O.id,f:'key',v:M.key}];
+      for(const[x,y]of[[O,M],[M,O]]){if(!x.country&&y.country)o.push({ref:'s|'+x.id,f:'country',v:y.country});if(x.lat==null&&y.lat!=null){o.push({ref:'s|'+x.id,f:'lat',v:y.lat},{ref:'s|'+x.id,f:'lon',v:y.lon})}}return o}};add(it)}
+  st.forEach((s,i)=>{if(s.country||seen.has(s.id))return;const p=st[i-1],n=st[i+1];const c=p&&n&&p.country&&norm(p.country)===norm(n.country)?p.country:(!n&&p&&p.country)||(!p&&n&&n.country)||'';
+    if(c)add({sec:'d',t:`${rvSn(s.name)} no tiene país`,d:`Poner ${c}. Sin país, las horas de llegada pueden salir mal.`,on:true,ops:()=>[{ref:'s|'+s.id,f:'country',v:c}]});else add({sec:'i',t:`${rvSn(s.name)} no tiene país`,d:'Las horas de llegada pueden salir mal. Ponlo en la ficha del lugar.'})});
+  st.forEach((s,i)=>{const pv=st[i-1],nx=st[i+1],rin=pv&&v.routes[rkey(pv,s)],rout=nx&&v.routes[rkey(s,nx)];
+    for(const e of s.exps){if(e.cat!=='traslado')continue;const fn=endName(s,e.from),tn=endName(s,e.to);
+      const like=(x,y)=>{const p=rvCore(x),q=rvCore(y);return p.length>=4&&q.length>=4&&(p.includes(q)||q.includes(p)||norm(x).split(/[^a-z0-9]+/).filter(w=>w.length>=5).some(w=>norm(y).includes(w)))};
+      let r=null,k='';if(rin&&e.from&&like(fn,pv.name)&&(!e.date||!rin.date||e.date===rin.date||e.date===(rArr(pv,s,rin)||{}).d)){r=rin;k=rkey(pv,s)}else if(rout&&e.to&&like(tn,nx.name)&&(!e.date||!rout.date||e.date===rout.date)){r=rout;k=rkey(s,nx)}
+      if(r){add({sec:'d',t:'Trayecto repetido',d:`${expLabel(e)} ya está como ruta ${rvSn((r===rin?pv:s).name)} → ${rvSn((r===rin?s:nx).name)}. Se borra y sus datos pasan a la ruta.`,on:true,day:e.date||r.date,ops:()=>{const o=[{del:'e|'+e.id}];if(e.cost&&!r.cost)o.push({ref:'r|'+k,f:'cost',v:e.cost});if(e.ref&&!r.ref)o.push({ref:'r|'+k,f:'ref',v:e.ref});if(e.note&&!String(r.note||'').includes(e.note))o.push({ref:'r|'+k,f:'note',v:[r.note,e.note].filter(Boolean).join('\n')});if(e.time&&!r.time&&r===rin)o.push({ref:'r|'+k,f:'time',v:e.time});return o}});continue}
+      const lost=[e.from,e.to].filter(x=>x&&!(x.startsWith('p:')?tPoint(x):s.subs.some(b=>b.id===x)||s.exps.some(y=>y.id===x)));
+      if(lost.length)add({sec:'d',t:'Ruta interna con un extremo que ya no existe',d:`${expLabel(e)} · ${rvSn(s.name)}`,on:false,ops:()=>[{del:'e|'+e.id}]})}
+    for(const b of s.subs){const used=s.exps.some(e=>e.sub===b.id||e.from===b.id||e.to===b.id),empty=!used&&!String(b.note||'').trim()&&!(b.photos||[]).length&&!b.web;
+      const far=s.lat!=null&&b.lat!=null?kmBetween(s,b):0,gen=/^(playa|lugar|sublugar|zona|barrio|sitio|hotel|restaurante|mirador|nuevo lugar)$/.test(norm(b.name));
+      if(empty&&(far>40||gen))add({sec:'d',t:`«${b.name}», dentro de ${rvSn(s.name)}, parece un resto`,d:far>40?`Está a ${Math.round(far)} km y no tiene nada dentro. Se borra.`:'No tiene nada dentro. Se borra.',on:true,ops:()=>[{del:'b|'+s.id+'|'+b.id}]});
+      else if(far>40)add({sec:'i',t:`«${b.name}» está a ${Math.round(far)} km de ${rvSn(s.name)}`,d:'Revisa su ubicación.'})}
+    if(s.lat!=null)for(const e of s.exps){if(e.cat==='traslado'||e.lat==null)continue;const km=kmBetween(s,e);if(km>80)add({sec:'i',t:`${expLabel(e)} está a ${Math.round(km)} km de ${rvSn(s.name)}`,d:'Revisa su ubicación.'})}});
+  /* 2. horas al revés o sin fin */
+  const WS=W.stops;
+  for(const s of WS)for(const e of s.exps){if(e.cat==='alojamiento'||!(e.plan||e.done)||e.done)continue;const a=hmM(e.time);if(a==null)continue;const b=hmM(e.time2);
+    if(b!=null&&b<a){const du=e.cat==='traslado'?rvTrDur(s,e):(e.dur!=null?e.dur:rvTyp(e));const z=Math.ceil((a+du)/5)*5;add({sec:'h',t:`${expLabel(e)}: termina antes de empezar`,d:`${e.time}–${e.time2} → ${e.time}–${rvHM(z)}`,on:true,day:e.date,ops:()=>[{ref:'e|'+e.id,f:'time2',v:rvHM(z)}]});continue}
+    if(b==null&&e.dur==null){let z=a+(e.cat==='traslado'?rvTrDur(s,e):rvTyp(e));if(e.date&&e.cat!=='traslado'){const nx=rvBusy(W,e.date,e).map(x=>x[0]).filter(x=>x>a).sort((p,q)=>p-q)[0];if(nx!=null&&nx<z&&nx-a>=15)z=nx}z=Math.ceil(z/5)*5;
+      add({sec:'h',t:`${expLabel(e)}: sin hora de fin`,d:`${e.time} → ${e.time}–${rvHM(z)}`,on:true,day:e.date,ops:()=>[{ref:'e|'+e.id,f:'time2',v:rvHM(z)}]})}}
+  /* 3. rutas entre lugares sin hora de salida (varias pasadas: lo sugerido sirve de apoyo al siguiente) */
+  const sure={};
+  const tryR=(i,mode)=>{const a=WS[i],b=WS[i+1],k=rkey(a,b),r=W.routes[k];if(!r||!r.date||r.time)return false;const du=rDur(a,b,r).m;if(du==null)return false;
+    const lbl=`${r.mode||'Ruta'}: ${rvSn(a.name)} → ${rvSn(b.name)}`,ad=r.date;let dep=null,why='',on=true;
+    let fw=null;{const ri=rvRouteIn(W,i,ad);for(const e of a.exps){if(e.cat==='alojamiento'||!e.plan||e.done||e.date!==ad)continue;const z=rvEnd(e);if(z!=null&&(fw==null||z>fw.m))fw={m:z,t:expLabel(e)}}
+      if(ri&&(fw==null||ri.m>fw.m)){const k0=rkey(WS[i-1],a),stay=a.arrive===a.depart&&!RVSCH.includes(ri.r.mode)&&!a.exps.some(e=>e.plan&&!e.done&&e.date===ad&&e.time);fw={m:ri.m+(stay?180:ri.r.mode==='Avión'?45:15),t:stay?`una visita de 3 h en ${rvSn(a.name)}`:`llegar a ${rvSn(a.name)}`,pr:sure[k0]===false}}}
+    if(mode==='at'){if(!r.atime||hmM(r.atime)==null)return false;const x=rvBack(a,b,r.adate||r.date,hmM(r.atime),du);if(x.d!==ad)return false;dep=Math.floor(x.m/5)*5;why=`para llegar a las ${r.atime}`}
+    else if(mode==='back'){let anc=null;for(const e of b.exps){if(e.cat==='alojamiento'||!e.plan||e.done||e.date!==ad)continue;const m=hmM(e.time);if(m!=null&&(anc==null||m<anc.m))anc={m:m-15,t:expLabel(e)}}
+      const ro=rvRouteOut(W,i+1,ad);if(ro&&(anc==null||ro.m<anc.m+15)){const k2=rkey(b,WS[i+2]);anc={m:ro.m-(ro.r.mode==='Avión'&&r.mode==='Avión'?60:15),t:`la salida hacia ${rvSn(WS[i+2].name)}`,pr:sure[k2]===false}}
+      if(!anc)return false;const x=rvBack(a,b,ad,anc.m,du);if(x.d!==ad)return false;dep=Math.floor(x.m/5)*5;why=RVSCH.includes(r.mode)?`como tarde, para llegar antes de ${anc.t}`:`para llegar antes de ${anc.t}`;on=!anc.pr&&!RVSCH.includes(r.mode);
+      if(fw&&dep<fw.m){add({sec:'i',t:`${lbl}: no da tiempo`,d:`Habría que salir a las ${rvHM(dep)} ${why}, pero ${fw.t} acaba a las ${rvHM(fw.m)}.`,day:ad});r.time=rvHM(dep);sure[k]=false;return true}}
+    else if(mode==='fwd'){if(!fw||RVSCH.includes(r.mode))return false;dep=Math.ceil((fw.m+(fw.pr||/visita de 3/.test(fw.t)||/^llegar/.test(fw.t)?0:15))/5)*5;why=`después de ${fw.t}`;on=!fw.pr;if(dep>=1440)return false}
+    else{if(RVSCH.includes(r.mode)||!(a.exps.some(e=>e.cat==='alojamiento'&&e.date2===ad)||a.depart===ad))return false;dep=570;why='hora orientativa';on=false}
+    r.time=rvHM(dep);sure[k]=on;const ar=rArr(a,b,r);
+    add({sec:'h',t:`${lbl}: sin hora de salida`,d:`Salida ${rvHM(dep)}${ar&&ar.t?` · llegada ${ar.auto?'≈ ':''}${ar.t}`:''} · ${why}`,on,later:1,day:ad,ops:()=>[{ref:'r|'+k,f:'time',v:rvHM(dep)}]});return true};
+  const run=m=>{for(let pass=0;pass<8;pass++){let ch=false;const ix=[...Array(Math.max(0,WS.length-1)).keys()];if(m==='back')ix.reverse();for(const i of ix)if(tryR(i,m))ch=true;if(!ch)break}};
+  run('at');for(let g=0;g<30;g++){run('back');run('fwd');let dn=false;for(let i=0;i<WS.length-1&&!dn;i++)dn=tryR(i,'def');if(!dn)break}
+  /* 4. planes con día y sin hora: el primer hueco libre que encaje */
+  for(let i=0;i<WS.length;i++){const s=WS[i];for(const e of s.exps){if(e.cat==='alojamiento'||e.cat==='traslado'||!e.plan||e.done||!e.date||e.time)continue;const d=e.date,B=rvBusy(W,d,e);
+      const tx=norm([e.text,e.kind,e.note].join(' '));let w;if(e.cat==='comida'){const m=RVM[e.kind]||RVM.Comida;w=[m[0],m[1],m[2],m[3],45]}
+      else if(/nocturn|noche|night/.test(tx))w=[1110,1080,1320,rvTyp(e),60];else if(/atardecer|puesta de sol|sunset/.test(tx))w=[1020,960,1110,60,30];else if(/amanecer|sunrise/.test(tx))w=[360,330,480,60,30];else w=[540,540,1140,rvTyp(e),60];
+      const ri=rvRouteIn(W,i,d),ro=rvRouteOut(W,i,d);let lo=w[1],hi=w[2];if(ri)lo=Math.max(lo,ri.m+15);if(ro)hi=Math.min(hi,ro.m-15);if(w[0]===540)w[0]=lo;
+      let t=rvSlot(B,lo,hi,w[3],w[0]),L=w[3];if(t==null&&w[4]<w[3]){t=rvSlot(B,lo,hi,w[4],w[0]);L=w[4]}
+      if(t==null){add({sec:'i',t:`${expLabel(e)}: no hay hueco el ${sd(d)}`,d:'Ese día ya está lleno. Muévela o quítale el día.',day:d});continue}
+      e.time=rvHM(t);e.time2=rvHM(t+L);const ref='e|'+e.id,a1=e.time,a2=e.time2;add({sec:'h',t:`${expLabel(e)}: sin hora`,d:`${sd(d)} · ${a1}–${a2}`,on:true,later:1,day:d,ops:()=>[{ref,f:'time',v:a1},{ref,f:'time2',v:a2}]})}}
+  /* 5. lo que se solapa y no se puede arreglar solo */
+  const days=new Set();for(const s of WS)for(const e of s.exps)if(e.date&&e.plan&&!e.done)days.add(e.date);
+  for(const d of days){const B=rvBusy(W,d).filter(x=>x[2].cat&&x[2].cat!=='traslado').sort((p,q)=>p[0]-q[0]);for(let j=1;j<B.length;j++){const p=B[j-1],q=B[j];if(p[1]-q[0]>=15)add({sec:'i',t:`Se solapan el ${sd(d)}`,d:`${expLabel(p[2])} (${rvHM(p[0])}–${rvHM(p[1])}) y ${expLabel(q[2])} (${rvHM(q[0])}–${rvHM(q[1])})`,day:d})}}
+  return out}
+let RVL=null,RVD=null;const RVSEL=new Set();
+const RVSEC={d:'Restos y duplicados',h:'Horas',i:'Para revisar tú'};
+function rvPanel(day,keep){if(ed)commitEd();if(!keep){RVL=rvScan();RVSEL.clear();RVL.forEach(x=>{if(x.on&&x.ops)RVSEL.add(x.i)})}RVD=day||null;const L=RVL.filter(x=>!RVD||x.day===RVD);panel.dataset.mode='rv';const sc=keep?panel.scrollTop:0;
+  const n=L.filter(x=>x.ops&&RVSEL.has(x.i)).length;
+  panel.innerHTML=`<div class="ph"><b style="font-size:20px;display:flex;gap:8px;align-items:center">${ic('check')}${RVD?'Cuadrar el día':'Revisar el viaje'}</b><button class="ibtn" data-close aria-label="Cerrar">${ic('x')}</button></div>
+  <div style="font-size:17px;font-weight:600">${RVD?sd(RVD):esc(T.name)}</div>${RVD?`<button class="act" data-rv="" style="margin-top:8px">${ic('cal')}Todo el viaje</button>`:''}
+  ${L.length?Object.keys(RVSEC).filter(k=>L.some(x=>x.sec===k)).map(k=>`<h4 class="iah">${RVSEC[k]}</h4>`+L.filter(x=>x.sec===k).map(x=>x.ops?`<label class="cbx rvx"><input type="checkbox" data-rvsel="${x.i}" ${RVSEL.has(x.i)?'checked':''}><span><b>${esc(x.t)}</b><small>${esc(x.d)}</small>${x.names&&x.names.length>1?`<span class="seg rvnm">${x.names.map((m,j)=>`<button class="${x.pick===j?'on':''}" data-rvnm="${x.i}|${j}">${esc(m)}</button>`).join('')}</span>`:''}</span></label>`:`<div class="rvx rvinfo">${ic('warn')}<span><b>${esc(x.t)}</b><small>${esc(x.d)}</small></span></div>`).join('')).join('')
+  +(L.some(x=>x.ops)?`<button class="act go" data-rvapply style="width:100%;justify-content:center;margin-top:14px;min-height:50px;position:sticky;bottom:10px;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.18)"${n?'':' disabled'}>${ic('check')}${n?`Aplicar ${pl(n,'cambio','cambios')}`:'Nada marcado'}</button>`:''):`<div class="rvok">${ic('check')}<b>Todo cuadra</b></div>`}`;
+  panel.classList.add('open');panel.scrollTop=sc}
+function rvApply(){const pick=RVL.filter(x=>x.ops&&RVSEL.has(x.i)&&(!RVD||x.day===RVD));if(!pick.length)return;push();const ops=[];for(const x of pick)ops.push(...x.ops());
+  rvDo(ops.filter(o=>!o.del));rvDo(ops.filter(o=>o.del));save();const d=RVD;renderAll();rvPanel(d);toastU(`${pl(pick.length,'cambio aplicado','cambios aplicados')}`)}
+function rvCount(day){try{return rvScan().filter(x=>x.ops&&x.on&&(!day||x.day===day)).length}catch(e){return 0}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rv],[data-rvnm],[data-rvapply]');if(!b)return;e.stopPropagation();e.preventDefault();
+  if(b.dataset.rvnm){const[i,j]=b.dataset.rvnm.split('|').map(Number);const x=RVL&&RVL[i];if(x){x.pick=j;RVSEL.add(i)}return rvPanel(RVD,1)}
+  if(b.hasAttribute('data-rvapply'))return rvApply();rvPanel(b.dataset.rv||null)},true);
+panel.addEventListener('change',e=>{const c=e.target.closest('[data-rvsel]');if(!c)return;const i=+c.dataset.rvsel;c.checked?RVSEL.add(i):RVSEL.delete(i);rvPanel(RVD,1)});
 function start(d){let db=d&&d.trips?d:null;if(!db){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.trips&&r.trips[r.cur])db=r}catch(e){}}
   if(!db)db={v:6,cur:'ejemplo',trips:{ejemplo:sample()}};
   for(const k of Object.keys(db.trips)){if(!fixTrip(db.trips[k]))delete db.trips[k]}
