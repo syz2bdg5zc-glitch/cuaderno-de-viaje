@@ -1778,7 +1778,7 @@ function tripEvents(sc,v){const st=v.stops,ev=[];let seq=0;const sPos=s=>s&&s.la
     for(const e of s.exps.filter(e=>sc.viv?(e.done&&e.cat!=='traslado'):((e.plan||e.done)&&e.date))){const x=tExpStep(e,s);if(!x.date&&sc.viv)x.date=s.arrive||'';x.seq=seq++;ev.push(x)}});
   let ld='';for(const x of [...ev].sort((a,b)=>a.seq-b.seq)){if(x.date)ld=x.date;else if(ld){x.date=ld;x.inh=1}}
   /* v9.64.0: lo que no tiene hora va detrás de lo anterior del mismo día (antes se iba a las 00:00 y el mapa dibujaba arcos de ida y vuelta) */
-  {let pd0='',pt='';for(const x of [...ev].sort((a,b)=>a.seq-b.seq)){if(x.date!==pd0){pd0=x.date;pt=''}if(x.time)pt=x.time;else if(!x.inh)x.st=pt||'00:00'}}
+  {const P={},M={};for(const x of [...ev].sort((a,b)=>a.seq-b.seq)){const d=x.date,t=x.time||(x.inh?'':x.st=(x.k==='rt'?M[d]:P[d])||'00:00');if(t){P[d]=t;if(!(M[d]>t))M[d]=t}}}
   ev.sort((a,b)=>((a.date||'9999')+' '+(a.time||a.st||(a.inh?'99:99':'00:00'))).localeCompare((b.date||'9999')+' '+(b.time||b.st||(b.inh?'99:99':'00:00')))||a.seq-b.seq);
   const days=[...new Set(ev.map(x=>x.date).filter(Boolean))].sort();let all=days;
   if(!sc.viv&&days.length){all=[];for(let d=days[0],n=0;d<=days[days.length-1]&&n<370;d=addD(d,1),n++)all.push(d)}
