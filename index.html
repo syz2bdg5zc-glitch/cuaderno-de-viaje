@@ -1177,6 +1177,32 @@ body.touring .tabs{position:relative;z-index:45}
 .sbox .aggap{margin-left:14px}
 .sbox .sub .sh .hdl,.sbox .sub:not(.open) .sh .wico,.sbox .sub:not(.open) .sh>span>[data-menu]{display:none}
 .sbox .sfold .sname,.sbox .sfold .scount{white-space:normal;overflow:visible}
+
+/* v9.61: cabecera del inicio como tapa de cuaderno */
+.hero .hc{position:relative;overflow:hidden;border-radius:26px;padding:26px 44px 24px 22px;background:light-dark(#efe9dc,#1d2027);box-shadow:inset 0 0 0 1px var(--line)}
+.hero .hc h1{position:relative;font-family:'Young Serif',var(--serif);font-weight:400;font-size:44px;line-height:1.04;letter-spacing:-.02em}
+.hero .hc h1 span{background:none;padding:0;margin:0}
+.hero .hc p{position:relative;font-size:16.5px}
+.hero .band{position:absolute;top:0;bottom:0;right:22px;width:12px;background:var(--viv);box-shadow:inset 2px 0 0 rgba(0,0,0,.12)}
+.hero .hr{position:absolute;right:30px;top:6px;width:240px;height:130px;opacity:.55}
+.hero .hr path{fill:none;stroke:light-dark(#b9ae97,#4a4f5a);stroke-width:2;stroke-dasharray:3 6;stroke-linecap:round}
+.hero .hr circle{fill:light-dark(#b9ae97,#4a4f5a)}
+.hero .hr .pp{fill:var(--viv);stroke:none;stroke-dasharray:none}.hero .hr .pd{fill:light-dark(#efe9dc,#1d2027)}
+
+/* v9.62: sin círculos; estado en la línea y casilla para lo vivido */
+.bchev,.box.tent .bchev,.itin .box.end:not(.open) .bchev{width:28px;height:28px;background:none;border:0;color:var(--mut)}
+.bchev .i,.itin .box.end:not(.open) .bchev .i{width:18px;height:18px}
+.sbox .agday>.i:first-child{background:none;padding:3px;color:var(--mut)}
+button.node{border:0;padding:0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.conn .route .chk{display:none}
+.rnode.done{background:var(--viv);border-color:var(--viv);color:#1c1d22}
+.rnode.idea{border-style:dashed}
+.sbox .chk[data-done^="s|"]{display:none}
+.sbox .exp .chk,.sbox .sub .chk{width:24px;height:24px;min-width:0;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--ink) 35%,transparent);background:none;box-shadow:none;color:#1c1d22;margin-right:4px}
+.sbox .exp .chk .i,.sbox .sub .chk .i{width:16px;height:16px;opacity:0}
+.sbox .exp .chk.on,.sbox .sub .chk.on{background:var(--viv);border-color:var(--viv)}
+.sbox .exp .chk.on .i,.sbox .sub .chk.on .i{opacity:1}
+.sbox .exp.idea .chk{display:none}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffd23f"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cuaderno"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
@@ -2214,7 +2240,7 @@ function boxHTML(v,s,i){const st=v.stops,w=warnings(v,s,i);const own=s.exps.filt
   const dOf=q=>q&&(q===st[0]&&!q.arrive?q.depart:(q.arrive||q.depart)),dd=dOf(s),dx=dd?pd(dd):null,dcol=dx?`<span class="bdate${i&&dOf(st[i-1])===dd?' same':''}" data-notr aria-hidden="true"><small>${DIA[dx.getDay()]}</small><b>${dx.getDate()}</b><small>${MES[dx.getMonth()]}</small></span>`:'';
   const when=first?'Salida':last?(endHome(s,v)?'Vuelta a casa':'Final'):[s.arrive&&s.depart?(s.depart>s.arrive?'→ '+sd(s.depart):''):s.arrive?'':s.depart?'Sales':undated(v)?(ntsOf(s,v)?pl(ntsOf(s,v),'noche','noches'):'de paso'):'Sin fechas',nn!=null&&!(first||last)?(nn?pl(nn,'noche','noches'):'de paso'):''].filter(Boolean).join(' · ');
   const kick=[live?'Ahora':!s.plan&&!s.done?'Tentativo':'',when,twins.length>1&&!(first||last)?(nth+1)+'.ª vez':''].filter(Boolean).join(' · ');
-  const node=first||last?`<span class="node ne" aria-hidden="true">${ic(first?'home':'flag')}</span>`:`<span class="node np ${s.done?'nd':live?'nl':s.plan?'nc':'nt'}" aria-hidden="true">${pinSvg(s.done)}</span>`;
+  const node=first||last?`<span class="node ne" aria-hidden="true">${ic(first?'home':'flag')}</span>`:`<button class="node np ${s.done?'nd':live?'nl':s.plan?'nc':'nt'}" data-done="s|${s.id}" aria-label="Estado de ${esc(s.name)}">${pinSvg(s.done)}</button>`;
   const head=`<article class="box sbox ${s.done?'done':''} ${s.plan?'conf':'tent'}${s.pin?' must':''}${OPN?' open':''}${live?' live':''}${ER?' end':''}" data-stop="${s.id}" style="--sc:${STAGEC[i%STAGEC.length]}">${node}${dcol}${OPN?bgMap(s):''}<h2 class="bhh"><button class="bh2" data-${OPN?'fold':'unfold'}="${s.id}" aria-expanded="${OPN}"><span class="bht"><span class="bkick">${esc(kick)}</span><span class="bname2">${esc(s.name)}</span></span><span class="bchev">${ic('down')}</span></button></h2>`;
   if(!OPN){const ex=s.exps.filter(e=>e.cat!=='traslado'&&e.cat!=='alojamiento'),np=ex.filter(e=>e.plan||e.done).length,ni=ex.length-np,beds=s.exps.filter(e=>e.cat==='alojamiento'),bedW=w.some(x=>x.bed),wn=w.filter(x=>!x.bed).length;
     const nv=ex.filter(e=>e.done).length;const ch=s.done?[beds.length?`<span class="bfc">${ic('alojamiento')}${esc(beds.length===1?(beds[0].text||'Alojamiento'):pl(beds.length,'alojamiento','alojamientos'))}</span>`:'',nv?`<span class="bfc v2">${ic('check')}<b>${nv}</b> ${nv===1?'vivido':'vividos'}</span>`:'',lfBadge(s)].filter(Boolean).join(''):[bedW?`<span class="bfc bad">${ic('alojamiento')}Falta alojamiento</span>`:beds.length?`<span class="bfc">${ic('alojamiento')}${esc(beds.length===1?(beds[0].text||'Alojamiento'):pl(beds.length,'alojamiento','alojamientos'))}</span>`:'',np?`<span class="bfc"><b>${np}</b> ${np===1?'plan':'planes'}</span>`:'',ni?`<span class="bfc"><b>${ni}</b> ${ni===1?'idea':'ideas'}</span>`:'',s.subs.length?`<span class="bfc"><b>${s.subs.length}</b> ${s.subs.length===1?'zona':'zonas'}</span>`:'',wn?`<span class="bfc bad">${ic('warn')}${pl(wn,'aviso','avisos')}</span>`:'',tBadge('s|'+s.id),lfBadge(s),stopSub(s)?`<span class="bfc">${eur(stopSub(s))}</span>`:''].filter(Boolean).join('');
@@ -2229,7 +2255,7 @@ function boxHTML(v,s,i){const st=v.stops,w=warnings(v,s,i);const own=s.exps.filt
   ${prepFold(s)}${tasksFold(s)}${gCount(s.guide)||(s.guide&&s.guide.notas)?`<button class="gbtn" data-guide="${s.id}">${ic('spark')}Guía${gCount(s.guide)?' · '+gCount(s.guide):''}</button>`:''}
   <div class="bfoot"><span class="bfadd"><button class="addbtn" data-menu="${s.id}" aria-expanded="${menu===s.id}">${ic('plus')}Añadir a ${esc(s.name.length>14?s.name.slice(0,13)+'…':s.name)}</button>${menu===s.id?menuHTML(s):''}</span><button class="foldup" data-fold="${s.id}" aria-label="Plegar ${esc(s.name)}"><svg class="i"><path d="M6 15l6-6 6 6"/></svg>Plegar</button></div>${stopSub(s)?`<p class="subt2">Subtotal de ${esc(s.name)} <b>${eur(stopSub(s))}</b></p>`:''}</div></article>`}
 function connHTML(v,a,b,ins){const r=v.routes[rkey(a,b)];const k=rkey(a,b),ib=(at,c)=>ins?`<button class="insb${c?' '+c:''}" data-insstop="${k}" data-insat="${at}" aria-label="Añadir un lugar ${at==='b'?'antes de la ruta':at==='a'?'después de la ruta':'entre '+esc(a.name)+' y '+esc(b.name)}"><span>${ic('plus')}</span></button>`:'';if(!r)return `<div class="conn">${ib('')}<button class="addroute" data-newroute="${rkey(a,b)}">+ Ruta de ${esc(a.name)} a ${esc(b.name)}</button></div>`;
-  return `<div class="conn${ins?' rconn':''}">${ib('b','top')}${ins?`<button class="rnode ${r.done?'done':r.plan?'':'idea'}" data-ed="r|${k}" aria-label="${esc(r.mode)}">${ic(modeIc(r.mode))}</button>`:''}${ib('a','bot')}<div class="route ${r.done?'done':r.plan?'':'idea'}" data-ed="r|${k}">${ins?'':ic(modeIc(r.mode))}<span class="rt"><b>${esc(r.mode)}</b> <span class="small" style="color:inherit;opacity:.85">${esc([rEnds(a,b,r),r.date?sd(r.date)+(r.time?' · '+r.time+arrTxt(r,rArr(a,b,r)):''):'',durTxt(rDur(a,b,r)),!r.plan&&!r.done?'idea':''].filter(Boolean).join(' · '))}</span>${r.ref&&!r.done?'<span class="stamp">Reservado</span>':''}${r.note?`<span class="enote">${esc(r.note)}</span>`:''}</span>${r.web?wLink(r.web):''}${tBadge('r|'+rkey(a,b))}${r.cost?`<span class="cost">${eur(r.cost)}</span>`:''}<button class="chk sm ${r.done?'on':''}" data-done="r|${rkey(a,b)}" aria-label="Marcar ruta como vivida">${ic('check')}</button></div></div>`}
+  return `<div class="conn${ins?' rconn':''}">${ib('b','top')}${ins?`<button class="rnode ${r.done?'done':r.plan?'':'idea'}" data-done="r|${k}" aria-label="Estado: ${esc(r.mode)}">${ic(modeIc(r.mode))}</button>`:''}${ib('a','bot')}<div class="route ${r.done?'done':r.plan?'':'idea'}" data-ed="r|${k}">${ins?'':ic(modeIc(r.mode))}<span class="rt"><b>${esc(r.mode)}</b> <span class="small" style="color:inherit;opacity:.85">${esc([rEnds(a,b,r),r.date?sd(r.date)+(r.time?' · '+r.time+arrTxt(r,rArr(a,b,r)):''):'',durTxt(rDur(a,b,r)),!r.plan&&!r.done?'idea':''].filter(Boolean).join(' · '))}</span>${r.ref&&!r.done?'<span class="stamp">Reservado</span>':''}${r.note?`<span class="enote">${esc(r.note)}</span>`:''}</span>${r.web?wLink(r.web):''}${tBadge('r|'+rkey(a,b))}${r.cost?`<span class="cost">${eur(r.cost)}</span>`:''}<button class="chk sm ${r.done?'on':''}" data-done="r|${rkey(a,b)}" aria-label="Marcar ruta como vivida">${ic('check')}</button></div></div>`}
 function varSum(v){const r=range(v),b=budget(v),n=noBedNights(v);return `${r?pl(nights(r.a,r.b)+1,'día','días'):'sin fechas'} · ${eur(b.total)}${n?` · <span class="w">${pl(n,'noche','noches')} sin alojamiento</span>`:''}`}
 function packCount(){let n=0,d=0;for(const p of T.prep||[]){n++;if(p.done)d++}for(const s of stops())for(const p of s.prep||[]){n++;if(p.done)d++}return {n,d}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-foldall]');if(!b)return;e.stopPropagation();const on=b.dataset.foldall==='open';const u=BXU();u.open=[];u.closed=[];for(const x of V().stops)(on?u.open:u.closed).push(x.id);save();renderViaje()},true);
@@ -3460,7 +3486,7 @@ function tripCard(id){const t=DB.trips[id],{v,r,n}=tripSum(t),ex=id.startsWith('
   return `<div class="tcard${id===DB.cur?' cur':''}"><button class="topen" data-open="${id}"><div class="tban"${t.cover?` style="background-image:url(${t.cover})"`:''}>${t.cover?'':routeSvg(v)}${ex?'<span class="exb">Ejemplo</span>':''}</div><div class="tinfo"><b>${esc(t.name)}</b><span>${[r?rangeTxt(r.a,r.b):'Sin fechas todavía',pl(n,'lugar','lugares')].join(' · ')}</span></div></button><button class="tmore" data-tset="${id}" aria-label="Ajustes del viaje">${ic('pen')}</button></div>`}
 function renderHome(){const ids=Object.keys(DB.trips),mine=ids.filter(i=>!i.startsWith('ejemplo')),exs=ids.filter(i=>i.startsWith('ejemplo'));
   $('#home').innerHTML=`<div class="hbar"><span class="mark">${ic('book')}</span><div class="lang" role="group" aria-label="Idioma">${[['es','ES'],['en','EN'],['pl','PL']].map(([k,l])=>`<button data-lang="${k}" data-notr class="${LANG===k?'on':''}" aria-pressed="${LANG===k}">${l}</button>`).join('')}</div></div>
-  <section class="hero"><h1><span>Cuaderno</span> <span>de viaje</span></h1><p>Planifica tu viaje lugar a lugar, controla lo que cuesta y guarda lo vivido.</p></section>
+  <section class="hero"><div class="hc"><svg class="hr" viewBox="0 0 300 160" aria-hidden="true"><path d="M20 130 C70 120 80 70 130 80 S210 120 250 40"/><circle cx="20" cy="130" r="4"/><g transform="translate(236 6)"><path class="pp" d="M14 34S3 23.5 3 14.5a11 11 0 0 1 22 0C25 23.5 14 34 14 34z"/><circle class="pd" cx="14" cy="14.5" r="4"/></g></svg><h1><span>Cuaderno</span><br><span>de viaje</span></h1><p>Planifica tu viaje lugar a lugar, controla lo que cuesta y guarda lo vivido.</p><i class="band" aria-hidden="true"></i></div></section>
   ${mine.length?'':`<div class="feats">${[['stack','Lugares en cajas','El recorrido y lo que harás en cada sitio'],['coin','Presupuesto','Lo previsto y lo gastado'],['book','Diario','Fotos y notas de cada día'],['share','Compartir','PDF e imágenes para tus amigos']].map(([i,t,d])=>`<div class="feat">${ic(i)}<b>${t}</b><span>${d}</span></div>`).join('')}</div><button class="act go hnew" data-hnew>${ic('plus')}Nuevo viaje</button>`}
   ${mine.length?`<div class="hacts"><button class="act go hnew" data-hnew>${ic('plus')}Nuevo viaje</button></div>${lfHome()}${lmHome()}${tlHTML()}`:lfHome()}
   ${exs.length?`<h2 class="hh">Ejemplo</h2><div class="tgrid">${exs.map(tripCard).join('')}</div>`:''}
@@ -4232,7 +4258,7 @@ document.addEventListener('click',e=>{const inMenu=e.target.closest('.menu,[data
   if(t.dataset.wxr){const[d,k]=t.dataset.wxr.split('|');push();T.wxReal=T.wxReal||{};const a=T.wxReal[d]||[];T.wxReal[d]=a.includes(k)?a.filter(x=>x!==k):a.concat(k);save();t.classList.toggle('on');t.setAttribute('aria-pressed',T.wxReal[d].includes(k));return}
   if(t.dataset.preprm){const[a,c]=t.dataset.preprm.split('|');const s=owner(a);if(s){push();s.prep=s.prep.filter(p=>p.id!==c);save();renderAll()}return}
   if(t.dataset.prepadd){const s=owner(t.dataset.prepadd);if(s)addPrep(s);return}
-  if(t.dataset.done){if($('#stmenu')&&$('#stmenu').dataset.ref===t.dataset.done)return closeStMenu();return stMenu(t)}
+  if(t.dataset.done){if(t.classList.contains('chk')&&/^[eb]\|/.test(t.dataset.done)&&t.closest('.sbox')){closeStMenu();return toggleDone(t.dataset.done)}if($('#stmenu')&&$('#stmenu').dataset.ref===t.dataset.done)return closeStMenu();return stMenu(t)}
   if(t.dataset.menu){menu=menu===t.dataset.menu?null:t.dataset.menu;renderViaje();const m=document.querySelector('.menu');if(m){const r=m.getBoundingClientRect(),mr=$('#main').getBoundingClientRect();if(r.bottom>mr.bottom-8){m.classList.add('up');if(m.getBoundingClientRect().top<mr.top){m.classList.remove('up');m.scrollIntoView({block:'nearest'})}}}return}
   if(t.dataset.mi){const s=stopById(t.dataset.stop),k=t.dataset.mi;if(!s)return;const i=stops().indexOf(s);
     if(k==='before')return newStopAt(i);
