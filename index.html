@@ -1164,6 +1164,7 @@ body.touring .tabs{position:relative;z-index:45}
 #tour .tvseg button.on{background:var(--ink);color:var(--bg);font-weight:600}
 .tveh{width:32px;height:32px;border-radius:50%;background:var(--viv);color:#2a2210;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg),0 4px 12px rgba(0,0,0,.3)}
 .tveh .i{width:17px;height:17px}
+.tveh.far{width:44px;height:44px}.tveh.far .i{width:24px;height:24px}
 
 /* v9.60: lugar abierto a lo ancho */
 .itin .box.open{margin-left:-58px;z-index:3}
@@ -1831,8 +1832,8 @@ function tPause(){if(!TOUR||!TOUR.play)return;TOUR.play=false;clearTimeout(TOUR.
 function tPlay(){if(!TOUR)return;if(TOUR.play)return tPause();TOUR.play=true;TOUR.tok=(TOUR.tok||0)+1;let w=600;if(TOUR.i>=TOUR.steps.length-1){tourGo(0,false,false,true);w=2800}tPlayBtn();tSched(TOUR.tok,w)}
 function tSched(tok,ms){clearTimeout(TOUR.tm);TOUR.tm=setTimeout(()=>tTick(tok),ms)}
 function tTick(tok){if(!TOUR||!TOUR.play||TOUR.tok!==tok)return;if(TOUR.i>=TOUR.steps.length-1){TOUR.play=false;tPlayBtn();return}
-  const moved=tourGo(TOUR.i+1,false,false,true);const x=TOUR.steps[TOUR.i],dwell=x.k==='day'?2200:x.k==='stop'?2600:3000;
-  if(moved&&TOUR.map){let done=false;const go=()=>{if(done)return;done=true;if(TOUR&&TOUR.tok===tok)tSched(tok,dwell)};TOUR.map.once('moveend',go);setTimeout(go,6000)}else tSched(tok,dwell);tPlayBtn()}
+  const moved=tourGo(TOUR.i+1,false,false,true);const x=TOUR.steps[TOUR.i],dwell=(x.k==='tr'||x.k==='rt')&&x.pos0?300+(TOUR.vd||2500)+900:x.k==='day'?2200:x.k==='stop'?2600:3000;
+  if(moved&&TOUR.map&&TOUR.map.isMoving()){let done=false;const go=()=>{if(done)return;done=true;if(TOUR&&TOUR.tok===tok)tSched(tok,dwell)};TOUR.map.once('moveend',go);setTimeout(go,6000)}else tSched(tok,dwell);tPlayBtn()}
 function tCarH(){const o=$('#tour'),c=$('#tcar');if(o&&c)o.style.setProperty('--carh',c.offsetHeight+'px')}
 function tourHTML(title){const st=TOUR.steps;return `<div id="tmapgl"><div class="tload">Cargando el mapa…</div></div>
   <div class="tbar">${TOUR.inTrip?`<div class="seg2 tvseg" role="group" aria-label="Vista"><button data-tclose>Etapas</button><button class="on" aria-pressed="true">Mapa</button></div>`:`<button class="ibtn" data-tclose aria-label="Cerrar el recorrido">${ic('x')}</button>`}<div class="tt"><b>${esc(title)}</b><span id="tcount">1 de ${st.length}</span></div><button class="ibtn" data-tprev aria-label="Anterior">${ic('up')}</button><button class="ibtn" data-tnext aria-label="Siguiente">${ic('down')}</button><button class="ibtn" data-tfit aria-label="Ver todo el recorrido">${ic('map')}</button></div>
@@ -1856,20 +1857,25 @@ async function openTour(code){const [k0,id,d]=code.split('|');const viv=k0==='vi
   map.on('load',()=>{if(!TOUR||TOUR.map!==map)return;$('#tmapgl .tload')?.remove();tAddLayers(map);
     const el=document.createElement('div');el.className='tpin';TOUR.mk=new maplibregl.Marker({element:el});TOUR.ready=true;setTimeout(()=>{if(TOUR&&TOUR.map===map)tourGo(TOUR.i,true,true)},600)});
   map.on('error',()=>{})}
+/* flyTo deja su margen puesto en el mapa y fitBounds lo suma al suyo: si no se descuenta, el encuadre no cabe y se ignora */
+function tFitPad(map){const p=tPad(),q=map.getPadding();for(const k in p)p[k]=Math.max(0,p[k]-(q[k]||0));return p}
 function tourGo(i,fromScroll,force,auto){if(!TOUR)return;if(!auto)tPause();const st=TOUR.steps;i=Math.max(0,Math.min(st.length-1,i));if(i===TOUR.i&&!force&&fromScroll)return;TOUR.i=i;const x=st[i];
   const c=$('#tcount');if(c)c.textContent=`${i+1} de ${st.length}`;$('#tcar').querySelectorAll('.tvc').forEach((el,j)=>el.classList.toggle('on',j===i));
   if(!fromScroll){TOUR.lock=Date.now()+900;const el=$('#tcar').children[i];if(el)$('#tcar').scrollTo({left:el.offsetLeft-($('#tcar').clientWidth-el.offsetWidth)/2,behavior:'smooth'})}
   const map=TOUR.map;if(!map||!TOUR.ready)return;const dt=tData(i);map.getSource('t-done')?.setData(dt.done);map.getSource('t-pts')?.setData(dt.p);
   const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const isR=(x.k==='tr'||x.k==='rt')&&x.pos0;if(TOUR.vk&&!isR){TOUR.vk.remove();TOUR.vk=null}
-  if(x.k==='all'){TOUR.mk.remove();map.fitBounds(tBounds(TOUR.pts.concat(TOUR.idOn?TOUR.ideas.map(g=>g.pos):[])),{padding:tPad(),maxZoom:13,duration:rm?0:1400});return true}
-  if(isR){TOUR.mk.remove();map.fitBounds(tBounds([x.pos0,x.pos]),{padding:tPad(),maxZoom:14,duration:rm?0:1800});tVeh(x,rm?0:2600);return true}
-  if(x.k==='day'&&x.bp&&x.bp.length){TOUR.mk.remove();map.fitBounds(tBounds(x.bp),{padding:tPad(),maxZoom:14,duration:rm?0:1800});return true}
+  if(x.k==='all'){TOUR.mk.remove();map.fitBounds(tBounds(TOUR.pts.concat(TOUR.idOn?TOUR.ideas.map(g=>g.pos):[])),{padding:tFitPad(map),maxZoom:13,duration:rm?0:1400});return true}
+  if(isR){TOUR.mk.remove();const bb=tBounds(tArc(x.pos0,x.pos).map(p=>({lon:p[0],lat:p[1]})).concat(x.pos0,x.pos)),op={padding:tFitPad(map),maxZoom:14},cd=rm?0:tCamD(map,bb,op);map.fitBounds(bb,{...op,duration:cd});TOUR.vd=tVehD(x);tVeh(x,rm?0:TOUR.vd,cd+300);return true}
+  if(x.k==='day'&&x.bp&&x.bp.length){TOUR.mk.remove();map.fitBounds(tBounds(x.bp),{padding:tFitPad(map),maxZoom:14,duration:rm?0:1800});return true}
   if(x.pos){TOUR.mk.setLngLat([x.pos.lon,x.pos.lat]).addTo(map);if(rm){map.jumpTo({center:[x.pos.lon,x.pos.lat],zoom:x.k==='stop'?(TOUR.sc.k==='trip'?9:11):x.approx?12:14.5,padding:tPad()});return true}const z=x.k==='stop'?(TOUR.sc.k==='trip'?9:11):x.approx?12:14.5;
     map.flyTo({center:[x.pos.lon,x.pos.lat],zoom:z,padding:tPad(),speed:.9,curve:1.6,essential:true});return true}return false}
-function tVeh(x,D){const map=TOUR&&TOUR.map;if(!map)return;if(TOUR.vk)TOUR.vk.remove();const el=document.createElement('div');el.className='tveh';el.innerHTML=ic(x.icon==='traslado'?'ruta':x.icon);
+/* v9.64.1: primero la cámara y luego el vehículo; la duración depende de la distancia */
+function tVehD(x){return Math.round(2500+2000*Math.min(1,kmBetween(x.pos0,x.pos)/8000))}
+function tCamD(map,bb,op){try{const c=map.cameraForBounds(bb,op);if(c){const p=map.project(c.center),q=map.project(map.getCenter());if(Math.abs(c.zoom-map.getZoom())<.15&&Math.hypot(p.x-q.x,p.y-q.y)<25)return 300}}catch(e){}return 1800}
+function tVeh(x,D,W){const map=TOUR&&TOUR.map;if(!map)return;if(TOUR.vk)TOUR.vk.remove();const el=document.createElement('div');el.className='tveh'+(kmBetween(x.pos0,x.pos)>1000?' far':'');el.innerHTML=ic(x.icon==='traslado'?'ruta':x.icon);
   const A=tArc(x.pos0,x.pos);if(A.length<2)A.push([x.pos.lon,x.pos.lat]);const m=new maplibregl.Marker({element:el}).setLngLat([x.pos0.lon,x.pos0.lat]).addTo(map);TOUR.vk=m;const T0=TOUR,t0=performance.now();
-  const step=t=>{if(TOUR!==T0||TOUR.vk!==m)return;let k=D?Math.min(1,Math.max(0,(t-t0-250)/D)):1;const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,f=e*(A.length-1),j=Math.min(A.length-2,Math.floor(f)),u=f-j,p0=A[j],p1=A[j+1]||p0;m.setLngLat([p0[0]+(p1[0]-p0[0])*u,p0[1]+(p1[1]-p0[1])*u]);if(k<1)requestAnimationFrame(step);else if(TOUR.mk){TOUR.mk.setLngLat([x.pos.lon,x.pos.lat]).addTo(map)}};requestAnimationFrame(step)}
-function tourFit(){if(!TOUR||!TOUR.map)return;TOUR.map.fitBounds(tBounds(TOUR.pts),{padding:tPad(),maxZoom:13,duration:1200})}
+  const step=t=>{if(TOUR!==T0||TOUR.vk!==m)return;let k=D?Math.min(1,Math.max(0,(t-t0-W)/D)):1;const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,f=e*(A.length-1),j=Math.min(A.length-2,Math.floor(f)),u=f-j,p0=A[j],p1=A[j+1]||p0;m.setLngLat([p0[0]+(p1[0]-p0[0])*u,p0[1]+(p1[1]-p0[1])*u]);if(k<1)requestAnimationFrame(step);else if(TOUR.mk){TOUR.mk.setLngLat([x.pos.lon,x.pos.lat]).addTo(map)}};requestAnimationFrame(step)}
+function tourFit(){if(!TOUR||!TOUR.map)return;TOUR.map.fitBounds(tBounds(TOUR.pts),{padding:tFitPad(TOUR.map),maxZoom:13,duration:1200})}
 function tIdeas(sts){const g={};for(const s of sts){if(!s)continue;for(const e of s.exps){if(e.cat==='traslado'||e.plan||e.done)continue;let pos=null;if(e.lat!=null&&e.lon!=null)pos={lat:+e.lat,lon:+e.lon};else{const b=e.sub&&s.subs.find(q=>q.id===e.sub);if(b&&b.lat!=null&&b.lon!=null)pos={lat:+b.lat,lon:+b.lon};else if(s.lat!=null&&s.lon!=null)pos={lat:+s.lat,lon:+s.lon}}
     if(!pos)continue;const k=pos.lat.toFixed(3)+','+pos.lon.toFixed(3);(g[k]=g[k]||{pos,items:[]}).items.push({ref:'e|'+e.id,t:expLabel(e)})}}return Object.values(g)}
 function tIdeasToggle(){if(!TOUR)return;tPause();TOUR.idOn=!TOUR.idOn;const b=$('#tour [data-tideas]');if(b)b.setAttribute('aria-pressed',TOUR.idOn);
