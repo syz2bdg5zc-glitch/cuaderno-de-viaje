@@ -6,7 +6,7 @@
 <title>Cuaderno de viaje</title>
 <meta name="claude:search" content="Prototipo móvil de un cuaderno de viaje: el viaje es una columna de cajas de lugares que se arrastran o se insertan antes o después, con sublugares, experiencias valoradas con coste y notas, comidas (desayuno, comida, cena), preparativos, clima estimado y rutas entre cajas, sobre un mapa simplificado. Tiene traslados dentro de cada lugar, rutas entre sublugares, ideas pedidas a la IA del usuario (copiar un prompt y pegar la respuesta), tareas con fecha límite y alertas (reservas incluidas) que se exportan a calendario, presupuesto, variantes Plan A y Plan B, calendario, diario con fotos y el tiempo que hizo, y exporta un PDF muy gráfico en modo plan o recuerdo. Parecido a un planificador de itinerarios o un diario de viaje.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Caveat:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Caveat:wght@500;700&family=Young+Serif&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: a pocket travel notebook
    IDEA a stack of place cards on a desk, top to bottom is the order of the journey, joined by ticket stubs
@@ -1097,7 +1097,9 @@ body.pasado #budget .bar{display:none}
 .itin .box:not(.open),.itin .box.conf:not(.open),.itin .box.tent:not(.open),.itin .box.live:not(.open),.itin .box.must:not(.open){background:transparent;border:0;box-shadow:none}
 .itin .box.must .node.np .pinm .pb{stroke:var(--res);stroke-width:2.4}
 .itin .box:not(.open) .bh2{padding-top:10px}
-.itin .box:not(.open) .bname2{font-size:32px;line-height:1.02}
+.bname2{font-family:'Young Serif',var(--serif);font-weight:400;letter-spacing:-.01em}
+.box.tent .bname2{font-style:normal}
+.itin .box:not(.open) .bname2{font-size:29px;line-height:1.08}
 .itin .box.live .bkick{color:light-dark(#8a6512,#e9b949)}
 .bsum .bfc.v2 .i{color:light-dark(#8a6512,#e9b949)}
 .agtiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 50px;gap:8px;margin:4px 0 6px}
