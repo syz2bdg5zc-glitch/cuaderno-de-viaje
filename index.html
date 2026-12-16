@@ -6,7 +6,7 @@
 <title>Cuaderno de viaje</title>
 <meta name="claude:search" content="Prototipo móvil de un cuaderno de viaje: el viaje es una columna de cajas de lugares que se arrastran o se insertan antes o después, con sublugares, experiencias valoradas con coste y notas, comidas (desayuno, comida, cena), preparativos, clima estimado y rutas entre cajas, sobre un mapa simplificado. Tiene traslados dentro de cada lugar, rutas entre sublugares, ideas pedidas a la IA del usuario (copiar un prompt y pegar la respuesta), tareas con fecha límite y alertas (reservas incluidas) que se exportan a calendario, presupuesto, variantes Plan A y Plan B, calendario, diario con fotos y el tiempo que hizo, y exporta un PDF muy gráfico en modo plan o recuerdo. Parecido a un planificador de itinerarios o un diario de viaje.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Caveat:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Caveat:wght@500;700&family=Young+Serif&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: a pocket travel notebook
    IDEA a stack of place cards on a desk, top to bottom is the order of the journey, joined by ticket stubs
@@ -1075,8 +1075,95 @@ body.agfocus #cal{padding-bottom:0}body.agfocus #alertbar,body.agfocus #tripSub{
 .lmm{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:4px 0;color:var(--mut);font:inherit;font-size:13.5px;min-height:30px}.lmm .i{width:14px;height:14px}.lmm.open{color:var(--ink)}
 .lmch{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.lmch button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;min-height:34px}.lmch button.on{background:var(--viv);border-color:var(--viv);color:#1d1a10;font-weight:600}
 body.pasado #budget .bar{display:none}
-body.pasado .tabs .tab[data-v=diario]{order:-1}
+
 .dundph{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:8px 0 0}.dundph button{padding:0;border:0;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--soft)}.dundph img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ===== v9.59.0: cuatro botones, Etapas con pines, Agenda con Tareas/Qué llevar/Apuntes, Guía ===== */
+.tr{position:relative}
+.tripmenu{left:52px;right:auto;top:100%}
+.itin::before{background:color-mix(in srgb,var(--ink) 32%,var(--line))}
+.itin .node.np{left:-34px;top:12px;width:30px;height:38px;border:0;border-radius:0;background:none;box-shadow:none;display:block}
+.pinm{width:30px;height:38px;display:block;overflow:visible;filter:drop-shadow(0 3px 4px rgba(0,0,0,.22))}
+.pinm .pb{fill:var(--pos);stroke:var(--bg);stroke-width:1.5}
+.pinm .pd{fill:var(--bg)}
+.pinm .pk{fill:none;stroke:#2a2210;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.itin .node.nt .pinm{filter:none}
+.itin .node.nt .pinm .pb{fill:var(--bg);stroke:var(--idea);stroke-width:1.8;stroke-dasharray:3.2 2.6}
+.itin .node.nt .pinm .pd{fill:var(--idea)}
+.itin .node.nd .pinm .pb{fill:var(--viv)}
+.itin .node.nl::before{content:"";position:absolute;left:50%;top:15px;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:color-mix(in srgb,var(--viv) 30%,transparent);z-index:-1}
+.itin .node.ne{left:-32px;top:20px;width:26px;height:26px;border:1.5px solid var(--line);border-radius:50%;background:var(--bg);color:var(--mut);display:grid;place-items:center}
+.itin .node.ne .i{width:14px;height:14px}
+.itin .box:not(.open),.itin .box.conf:not(.open),.itin .box.tent:not(.open),.itin .box.live:not(.open),.itin .box.must:not(.open){background:transparent;border:0;box-shadow:none}
+.itin .box.must .node.np .pinm .pb{stroke:var(--res);stroke-width:2.4}
+.itin .box:not(.open) .bh2{padding-top:10px}
+.bname2{font-family:'Young Serif',var(--serif);font-weight:400;letter-spacing:-.01em}
+.box.tent .bname2{font-style:normal}
+.itin .box:not(.open) .bname2{font-size:29px;line-height:1.08}
+.itin .box.live .bkick{color:light-dark(#8a6512,#e9b949)}
+.bsum .bfc.v2 .i{color:light-dark(#8a6512,#e9b949)}
+.agtiles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 50px;gap:8px;margin:4px 0 6px}
+.agt2{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:76px;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.agt2 .i{width:19px;height:19px;color:var(--mut);margin-bottom:4px}
+.agt2 b{font-size:14.5px;font-weight:600;line-height:1.2;white-space:nowrap}
+.agt2 small{font-size:12.5px;color:var(--mut)}
+.agt2 em{position:absolute;top:8px;right:9px;font-style:normal;font-size:12px;font-weight:700;background:#e8826a;color:#1b1d22;border-radius:9px;padding:0 6px;line-height:18px}
+.agt2.ia{align-items:center;justify-content:center;padding:6px}
+.agt2.ia .i{margin:0 0 4px;color:var(--ink)}
+.agtiles.sm{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:2px 0 4px}
+.agtiles.sm .agt2{flex:none;flex-direction:row;align-items:center;min-height:38px;padding:0 12px;border-radius:19px;gap:6px}
+.agtiles.sm .agt2 .i{margin:0;width:16px;height:16px}
+.agtiles.sm .agt2 b{font-size:14px;font-weight:500}
+.agtiles.sm .agt2 i{font-style:normal;color:var(--mut);font-size:13px}
+.agtiles.sm .agt2 em{position:static}
+.agpend{margin:2px 0 10px;padding:9px 12px;border-radius:14px;background:color-mix(in srgb,#e8826a 10%,var(--card));border:1px solid color-mix(in srgb,#e8826a 35%,var(--line))}
+.agpend>b{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--res);margin-bottom:2px}
+.agpt{display:flex;align-items:center;gap:9px;width:100%;min-height:36px;padding:2px 0;border:0;background:none;color:var(--ink);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+.agpt .bx{width:18px;height:18px;border-radius:5px;border:1.6px solid var(--mut);flex:none}
+.agpt small{color:var(--res);font-size:12.5px}
+.tkback{display:flex;align-items:center;gap:12px;margin:2px 0 10px}
+.tkback h2{margin:0;font-family:var(--serif);font-weight:400;font-size:26px}
+
+.ghd{display:flex;align-items:baseline;justify-content:space-between;margin:8px 0 10px}
+.ghd h2{margin:0;font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-.015em}
+.ghd span{color:var(--mut);font-size:14px}
+.gacts{display:flex;gap:8px;margin-bottom:12px}.gacts .act.go{flex:1;justify-content:center}
+.gchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px}
+.gchips button{flex:none;min-height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px}
+.gchips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.glist{display:flex;flex-direction:column;gap:10px}
+.gcard{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.gcard.feat{background:linear-gradient(135deg,color-mix(in srgb,var(--pos) 13%,var(--card)),var(--card) 62%)}
+.gcard>b{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.15;letter-spacing:-.01em}
+.gk{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.gk .i{width:14px;height:14px}
+.gm{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.gs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gtg{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:1px 8px;border-radius:7px;background:var(--soft);color:var(--ink)}
+.gtg.ia{background:color-mix(in srgb,var(--pos) 16%,transparent);color:var(--pos)}
+.gtg .i{width:12px;height:12px}
+.gsec{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600;margin:22px 0 8px}
+.gtop{display:flex;align-items:center;gap:8px;margin:4px 0 6px}
+.gread{padding:0 4px 30px}
+.gread .gk{margin-top:10px}
+.gread h1{font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.05;letter-spacing:-.02em;margin:8px 0 10px}
+.gtoc{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.gtoc button{min-height:32px;padding:0 11px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mut);font:inherit;font-size:13.5px}
+.gread h3{font-family:var(--serif);font-weight:500;font-size:22px;margin:24px 0 6px;scroll-margin-top:90px}
+.gread p{margin:0 0 10px;font-size:16.5px;line-height:1.55}
+.gread ul{margin:0 0 10px;padding:0;list-style:none}
+.gread li{padding:8px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.aigprev{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--soft);font-family:var(--serif);font-size:19px;line-height:1.2}
+.aigprev small{display:block;font-family:inherit;font-size:12.5px;color:var(--mut);margin-bottom:3px;font-family:Outfit,system-ui,sans-serif}
+
+#tour.intrip{bottom:calc(env(safe-area-inset-bottom,0px) + 80px);z-index:40}
+body.touring .tabs{position:relative;z-index:45}
+#tour.intrip .tt b{display:none}
+#tour .tvseg{flex:none;border-color:var(--line)}
+#tour .tvseg button{min-height:36px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--ink);font:inherit;font-size:14.5px}
+#tour .tvseg button.on{background:var(--ink);color:var(--bg);font-weight:600}
+.tveh{width:32px;height:32px;border-radius:50%;background:var(--viv);color:#2a2210;display:grid;place-items:center;box-shadow:0 0 0 3px var(--bg),0 4px 12px rgba(0,0,0,.3)}
+.tveh .i{width:17px;height:17px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#ffd23f"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Cuaderno"><meta name="apple-mobile-web-app-status-bar-style" content="default">
 </head>
@@ -1117,11 +1204,11 @@ body.pasado .tabs .tab[data-v=diario]{order:-1}
 <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
 <symbol id="i-task" viewBox="0 0 24 24"><path d="M4 4h5v5H4zM4 14h5v5H4zM12 6.5h8M12 16.5h8"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21.5h4"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol><symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 13v7h14v-7"/></symbol><symbol id="i-guia" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
 </svg>
 
 <header class="top">
-  <div class="tr"><button class="ibtn hb" id="homeBtn" aria-label="Página de inicio"><svg class="i"><use href="#i-home"/></svg></button><button class="trip" id="tripBtn" aria-label="Ajustes del viaje"><h1 id="tripName">Cuaderno de viaje</h1><p id="tripSub"></p></button>
+  <div class="tr"><button class="ibtn hb" id="homeBtn" aria-label="Página de inicio"><svg class="i"><use href="#i-home"/></svg></button><button class="trip" id="tripBtn" aria-label="Ajustes del viaje"><h1 id="tripName">Cuaderno de viaje</h1><p id="tripSub"></p></button><div class="tmenu tripmenu" id="tripMenu" hidden role="menu"></div>
   <button class="ibtn" id="srchBtn" aria-label="Buscar"><svg class="i"><use href="#i-search"/></svg></button>
   <button class="ibtn" id="pdfBtn" title="Compartir en PDF" aria-label="Compartir en PDF"><svg class="i"><use href="#i-share"/></svg></button>
   <button class="ibtn" id="undo" title="Deshacer" aria-label="Deshacer" disabled><svg class="i"><use href="#i-undo"/></svg></button></div>
@@ -1134,12 +1221,13 @@ body.pasado .tabs .tab[data-v=diario]{order:-1}
   <section class="view" id="v-calendario"><div class="page" id="cal"></div></section>
   <section class="view" id="v-datos"><div class="page" id="datos"></div></section>
   <section class="view" id="v-tareas"><div class="page" id="tareas"></div></section>
+  <section class="view" id="v-guia"><div class="page" id="guia"></div></section>
   <section class="view" id="v-diario"><div class="page" id="diary"></div></section>
 </main>
 <nav class="tabs">
   <button class="tab" data-v="viaje"><svg class="i"><use href="#i-stack"/></svg>Viaje</button>
-  <button class="tab" data-v="datos"><svg class="i"><use href="#i-chart"/></svg>Datos</button>
-  <button class="tab" data-v="tareas"><span class="tbi"><svg class="i"><use href="#i-task"/></svg><b id="tbadge" hidden></b></span>Apuntes</button>
+  <button class="tab" data-v="calendario"><span class="tbi"><svg class="i"><use href="#i-cal"/></svg><b id="tbadge" hidden></b></span>Agenda</button>
+  <button class="tab" data-v="guia"><svg class="i"><use href="#i-guia"/></svg>Guía</button>
   <button class="tab" data-v="diario"><svg class="i"><use href="#i-book"/></svg>Diario</button>
 </nav>
 <button class="fab" id="fab" aria-label="Añadir"><svg class="i"><use href="#i-plus"/></svg><span>Añadir</span></button>
@@ -1693,7 +1781,7 @@ function tTick(tok){if(!TOUR||!TOUR.play||TOUR.tok!==tok)return;if(TOUR.i>=TOUR.
   if(moved&&TOUR.map){let done=false;const go=()=>{if(done)return;done=true;if(TOUR&&TOUR.tok===tok)tSched(tok,dwell)};TOUR.map.once('moveend',go);setTimeout(go,6000)}else tSched(tok,dwell);tPlayBtn()}
 function tCarH(){const o=$('#tour'),c=$('#tcar');if(o&&c)o.style.setProperty('--carh',c.offsetHeight+'px')}
 function tourHTML(title){const st=TOUR.steps;return `<div id="tmapgl"><div class="tload">Cargando el mapa…</div></div>
-  <div class="tbar"><button class="ibtn" data-tclose aria-label="Cerrar el recorrido">${ic('x')}</button><div class="tt"><b>${esc(title)}</b><span id="tcount">1 de ${st.length}</span></div><button class="ibtn" data-tprev aria-label="Anterior">${ic('up')}</button><button class="ibtn" data-tnext aria-label="Siguiente">${ic('down')}</button><button class="ibtn" data-tfit aria-label="Ver todo el recorrido">${ic('map')}</button></div>
+  <div class="tbar">${TOUR.inTrip?`<div class="seg2 tvseg" role="group" aria-label="Vista"><button data-tclose>Etapas</button><button class="on" aria-pressed="true">Mapa</button></div>`:`<button class="ibtn" data-tclose aria-label="Cerrar el recorrido">${ic('x')}</button>`}<div class="tt"><b>${esc(title)}</b><span id="tcount">1 de ${st.length}</span></div><button class="ibtn" data-tprev aria-label="Anterior">${ic('up')}</button><button class="ibtn" data-tnext aria-label="Siguiente">${ic('down')}</button><button class="ibtn" data-tfit aria-label="Ver todo el recorrido">${ic('map')}</button></div>
   <div class="tseg" role="group" aria-label="Tipo de mapa">${TMODES.map(([k,l])=>`<button data-tmode="${k}" class="${TOUR.mode===k?'on':''}" aria-pressed="${TOUR.mode===k}">${l}</button>`).join('')}</div>
   ${TOUR.ideas&&TOUR.ideas.length?`<button class="tideas" data-tideas aria-pressed="false">${ic('spark')}<span>Ideas · ${TOUR.ideas.reduce((n,g)=>n+g.items.length,0)}</span></button>`:''}<button class="tplay" data-tplay aria-pressed="false">${ic('play')}<span>Recorrer</span></button>
   <div class="tcar" id="tcar">${st.map((x,i)=>`<article class="tvc${i?'':' on'}${x.k==='day'?' tday':x.k==='all'?' tall':''}" data-ti="${i}">${TOUR.sc.viv&&x.k==='e'&&(x.e.photos||[]).length?`<img class="tph" src="${esc(photoSrc(x.e.photos[0]))}" alt="">`:''}<div class="tch">${ic(x.icon==='traslado'?'ruta':x.icon)}<b>${esc(x.t)}</b></div><p class="tcm">${esc(x.meta)}</p>${TOUR.sc.viv&&x.k!=='day'&&x.e?.feel?`<span class="tfeel">${FEEL[x.e.feel-1][1]}${x.e.again?' · repetiría':''}</span>`:TOUR.sc.viv&&x.k==='stop'&&x.s.feel?`<span class="tfeel">${FEEL[x.s.feel-1][1]}</span>`:''}${TOUR.sc.viv&&(x.k==='e'?x.e.diary:x.k==='stop'?x.s.diary:'')?`<p class="tnote">${esc(x.k==='e'?x.e.diary:x.s.diary)}</p>`:''}${x.k==='all'?'':x.k==='tr'&&x.miss&&x.miss.length?`<p class="tcw">Sin ubicación: ${esc(x.miss.join(', '))}</p>`:!x.pos&&x.k!=='day'?'<p class="tcw">Sin ubicación: el mapa no se mueve</p>':x.approx?'<p class="tcw">Sin coordenadas propias: uso las del lugar</p>':''}${x.next?`<p class="tcn${x.warn?' w':''}">${ic(x.warn?'warn':'down')}<span>${esc(x.next)}</span></p>`:''}<div class="tcf"><span>${i+1} / ${st.length}</span>${x.k==='all'?`<button class="linkbtn" data-tplay>Recorrer día a día</button>`:`<button class="linkbtn" data-topen="${x.ref}">Abrir</button>`}</div></article>`).join('')}</div>`}
@@ -1704,7 +1792,7 @@ async function openTour(code){const [k0,id,d]=code.split('|');const viv=k0==='vi
   for(const x of steps)if(x.k==='day'&&!x.bp){x.bp=steps.filter(q=>(q.k==='e'||q.k==='tr')&&q.s===x.s&&q.date===x.date&&q.pos).flatMap(q=>[q.pos0,q.pos].filter(Boolean))}
   closeStMenu();if(ed)commitEd();closeTour();
   const s=id&&stopById(id);const title=viv?'Lo vivido · '+(s?s.name:T.name):k==='trip'?'Mapa · '+T.name:k==='stop'?'Mapa · '+s.name:`${s.name} · ${DIAF[pd(d).getDay()]} ${pd(d).getDate()}`;
-  TOUR={sc,steps,pts,i:0,map:null,mk:null,ready:false,mode:tMode(),play:false,tok:0,tm:null,ideas:viv||k==='day'?[]:tIdeas(k==='trip'?V().stops:[s]),idOn:false,idMk:[]};const o=document.createElement('div');o.id='tour';o.setAttribute('role','dialog');o.setAttribute('aria-label',title);o.innerHTML=tourHTML(title);document.body.appendChild(o);document.body.classList.add('touring');
+  TOUR={sc,steps,pts,i:0,map:null,mk:null,ready:false,mode:tMode(),play:false,tok:0,tm:null,ideas:viv||k==='day'?[]:tIdeas(k==='trip'?V().stops:[s]),idOn:false,idMk:[]};TOUR.inTrip=k0==='trip';const o=document.createElement('div');o.id='tour';if(TOUR.inTrip)o.className='intrip';o.setAttribute('role','dialog');o.setAttribute('aria-label',title);o.innerHTML=tourHTML(title);document.body.appendChild(o);document.body.classList.add('touring');
   const car=$('#tcar');let tm=null;car.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!TOUR||Date.now()<(TOUR.lock||0))return;const c=car.scrollLeft+car.clientWidth/2;let best=0,bd=1e9;car.querySelectorAll('.tvc').forEach((el,j)=>{const dd=Math.abs(el.offsetLeft+el.offsetWidth/2-c);if(dd<bd){bd=dd;best=j}});if(best!==TOUR.i)tourGo(best,true)},110)},{passive:true});
   tCarH();addEventListener('resize',tCarH);car.addEventListener('pointerdown',()=>tPause(),{passive:true});$('#tmapgl').addEventListener('pointerdown',()=>tPause(),{passive:true});
   const T0=TOUR;const ok=navigator.onLine!==false&&await mlLoad();if(TOUR!==T0)return;
@@ -1718,12 +1806,15 @@ function tourGo(i,fromScroll,force,auto){if(!TOUR)return;if(!auto)tPause();const
   const c=$('#tcount');if(c)c.textContent=`${i+1} de ${st.length}`;$('#tcar').querySelectorAll('.tvc').forEach((el,j)=>el.classList.toggle('on',j===i));
   if(!fromScroll){TOUR.lock=Date.now()+900;const el=$('#tcar').children[i];if(el)$('#tcar').scrollTo({left:el.offsetLeft-($('#tcar').clientWidth-el.offsetWidth)/2,behavior:'smooth'})}
   const map=TOUR.map;if(!map||!TOUR.ready)return;const dt=tData(i);map.getSource('t-done')?.setData(dt.done);map.getSource('t-pts')?.setData(dt.p);
-  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;const isR=(x.k==='tr'||x.k==='rt')&&x.pos0;if(TOUR.vk&&!isR){TOUR.vk.remove();TOUR.vk=null}
   if(x.k==='all'){TOUR.mk.remove();map.fitBounds(tBounds(TOUR.pts.concat(TOUR.idOn?TOUR.ideas.map(g=>g.pos):[])),{padding:tPad(),maxZoom:13,duration:rm?0:1400});return true}
-  if((x.k==='tr'||x.k==='rt')&&x.pos0){TOUR.mk.setLngLat([x.pos.lon,x.pos.lat]).addTo(map);map.fitBounds(tBounds([x.pos0,x.pos]),{padding:tPad(),maxZoom:14,duration:rm?0:1800});return true}
+  if(isR){TOUR.mk.remove();map.fitBounds(tBounds([x.pos0,x.pos]),{padding:tPad(),maxZoom:14,duration:rm?0:1800});tVeh(x,rm?0:2600);return true}
   if(x.k==='day'&&x.bp&&x.bp.length){TOUR.mk.remove();map.fitBounds(tBounds(x.bp),{padding:tPad(),maxZoom:14,duration:rm?0:1800});return true}
   if(x.pos){TOUR.mk.setLngLat([x.pos.lon,x.pos.lat]).addTo(map);if(rm){map.jumpTo({center:[x.pos.lon,x.pos.lat],zoom:x.k==='stop'?(TOUR.sc.k==='trip'?9:11):x.approx?12:14.5,padding:tPad()});return true}const z=x.k==='stop'?(TOUR.sc.k==='trip'?9:11):x.approx?12:14.5;
     map.flyTo({center:[x.pos.lon,x.pos.lat],zoom:z,padding:tPad(),speed:.9,curve:1.6,essential:true});return true}return false}
+function tVeh(x,D){const map=TOUR&&TOUR.map;if(!map)return;if(TOUR.vk)TOUR.vk.remove();const el=document.createElement('div');el.className='tveh';el.innerHTML=ic(x.icon==='traslado'?'ruta':x.icon);
+  const A=tArc(x.pos0,x.pos);if(A.length<2)A.push([x.pos.lon,x.pos.lat]);const m=new maplibregl.Marker({element:el}).setLngLat([x.pos0.lon,x.pos0.lat]).addTo(map);TOUR.vk=m;const T0=TOUR,t0=performance.now();
+  const step=t=>{if(TOUR!==T0||TOUR.vk!==m)return;let k=D?Math.min(1,Math.max(0,(t-t0-250)/D)):1;const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,f=e*(A.length-1),j=Math.min(A.length-2,Math.floor(f)),u=f-j,p0=A[j],p1=A[j+1]||p0;m.setLngLat([p0[0]+(p1[0]-p0[0])*u,p0[1]+(p1[1]-p0[1])*u]);if(k<1)requestAnimationFrame(step);else if(TOUR.mk){TOUR.mk.setLngLat([x.pos.lon,x.pos.lat]).addTo(map)}};requestAnimationFrame(step)}
 function tourFit(){if(!TOUR||!TOUR.map)return;TOUR.map.fitBounds(tBounds(TOUR.pts),{padding:tPad(),maxZoom:13,duration:1200})}
 function tIdeas(sts){const g={};for(const s of sts){if(!s)continue;for(const e of s.exps){if(e.cat==='traslado'||e.plan||e.done)continue;let pos=null;if(e.lat!=null&&e.lon!=null)pos={lat:+e.lat,lon:+e.lon};else{const b=e.sub&&s.subs.find(q=>q.id===e.sub);if(b&&b.lat!=null&&b.lon!=null)pos={lat:+b.lat,lon:+b.lon};else if(s.lat!=null&&s.lon!=null)pos={lat:+s.lat,lon:+s.lon}}
     if(!pos)continue;const k=pos.lat.toFixed(3)+','+pos.lon.toFixed(3);(g[k]=g[k]||{pos,items:[]}).items.push({ref:'e|'+e.id,t:expLabel(e)})}}return Object.values(g)}
@@ -2086,7 +2177,7 @@ function renderDatos(){migPoints();alsoMig();renderTop();const v=V(),o=tStats(v)
   h+=`<p class="dfoot">Los kilómetros son aproximados: distancia en línea recta entre los puntos, corregida según el medio de transporte. Las horas salen de tus rutas${o.auto?'; las marcadas con ≈ son estimadas porque no tienen duración puesta':''}.</p>`;
   el.innerHTML=h;dCount(el)}
 
-const segV=VW=>`<div class="seg2 seg3" role="group" aria-label="Vista"><button class="${VW==='viaje'?'on':''}" data-goview="viaje" aria-pressed="${VW==='viaje'}">Etapas</button><button class="${VW==='calendario'?'on':''}" data-goview="calendario" aria-pressed="${VW==='calendario'}">Agenda</button><button data-tour="trip" aria-pressed="false">Mapa</button></div>`;
+const segV=VW=>`<div class="seg2 seg3" role="group" aria-label="Vista"><button class="${VW==='viaje'?'on':''}" data-goview="viaje" aria-pressed="${VW==='viaje'}">Etapas</button><button data-tour="trip" aria-pressed="false">Mapa</button></div>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-goview]');if(!b)return;e.stopPropagation();vmode='cajas';placing=null;show(b.dataset.goview)},true);
 function menuHTML(s,subId){const it=(k,icn,t,cls)=>`<button data-mi="${k}" data-stop="${s.id}"${subId?` data-sub="${subId}"`:''}${cls?` class="${cls}"`:''}>${ic(icn)}${t}</button>`;
   if(subId)return `<div class="menu" role="menu">${it('comida','comida','Comida')}${it('visita','visita','Visita guiada o libre')}${it('espectaculo','espectaculo','Espectáculo')}${it('otro','otro','Otra experiencia')}<hr>${it('ruta','ruta','Ruta desde aquí')}${it('editsub','pen','Editar esta zona')}</div>`;
@@ -2097,6 +2188,7 @@ function bgMap(s){if(s.img)return `<div class="bgimg" style="background-image:ur
 function prepHTML(s,all){const ps=s.prep||[];if(!ps.length&&!all)return '';return `<div class="prep"><h4>${ic('bag')}Preparativos ${ps.filter(p=>p.done).length}/${ps.length}</h4>${ps.map(p=>`<div class="pitem ${p.done?'ok':''}"><input type="checkbox" data-prepchk="${s.id}|${p.id}" ${p.done?'checked':''} aria-label="Hecho"><input type="text" data-prept="${s.id}|${p.id}" value="${esc(p.t)}" aria-label="Preparativo">${p.ai?'<span class="aitag">IA</span>':''}<button data-preprm="${s.id}|${p.id}" aria-label="Quitar">${ic('x')}</button></div>`).join('')}${all?`<button class="linkbtn" data-prepadd="${s.id}" style="min-height:36px">+ Añadir preparativo</button>`:''}</div>`}
 function wxChip(s){const w=s.wx;if(!w||(w.tmin==null&&w.tmax==null&&w.rain==null))return '';const t=w.tmin!=null&&w.tmax!=null?`${Math.round(w.tmin)}–${Math.round(w.tmax)} °C`:w.tmax!=null?`${Math.round(w.tmax)} °C`:'';return `<button class="dch wx" data-ed="s|${s.id}" data-focus="wx" title="${w.src==='claude'?'Estimación del clima típico':'Introducido a mano'}">${ic((w.rain||0)>=50?'rain':'sun')}<span>${t?`<b>${t}</b>`:''}${w.rain!=null?`${t?' · ':''}lluvia ${Math.round(w.rain)} %`:''}</span></button>`}
 const STAGEC=['#c8553d','#3e6fa8','#2f5d50','#b07d2b','#7a4f8f','#3f7f86'];
+const pinSvg=d=>`<svg class="pinm" viewBox="0 0 30 38"><path class="pb" d="M15 36.5S3 25 3 15.5a12 12 0 0 1 24 0C27 25 15 36.5 15 36.5z"/>${d?'<path class="pk" d="M10 15.5l3.3 3.3 6.7-6.7"/>':'<circle class="pd" cx="15" cy="15.5" r="4.4"/>'}</svg>`;
 function boxHTML(v,s,i){const st=v.stops,w=warnings(v,s,i);const own=s.exps.filter(e=>!e.sub||!s.subs.find(b=>b.id===e.sub));const cats=[...new Set(s.exps.map(e=>e.cat))].filter(c=>c!=='otro'&&c!=='traslado');
   const twins=st.filter(o=>o.key===s.key);const nth=twins.indexOf(s);
   const refs=st.flatMap(o=>o===s?[]:o.exps.filter(e=>(e.also||[]).includes(s.id)).map(e=>({e,o})));
@@ -2109,11 +2201,11 @@ function boxHTML(v,s,i){const st=v.stops,w=warnings(v,s,i);const own=s.exps.filt
   const dOf=q=>q&&(q===st[0]&&!q.arrive?q.depart:(q.arrive||q.depart)),dd=dOf(s),dx=dd?pd(dd):null,dcol=dx?`<span class="bdate${i&&dOf(st[i-1])===dd?' same':''}" data-notr aria-hidden="true"><small>${DIA[dx.getDay()]}</small><b>${dx.getDate()}</b><small>${MES[dx.getMonth()]}</small></span>`:'';
   const when=first?'Salida':last?(endHome(s,v)?'Vuelta a casa':'Final'):[s.arrive&&s.depart?(s.depart>s.arrive?'→ '+sd(s.depart):''):s.arrive?'':s.depart?'Sales':undated(v)?(ntsOf(s,v)?pl(ntsOf(s,v),'noche','noches'):'de paso'):'Sin fechas',nn!=null&&!(first||last)?(nn?pl(nn,'noche','noches'):'de paso'):''].filter(Boolean).join(' · ');
   const kick=[live?'Ahora':!s.plan&&!s.done?'Tentativo':'',when,twins.length>1&&!(first||last)?(nth+1)+'.ª vez':''].filter(Boolean).join(' · ');
-  const node=`<span class="node ${s.done?'nd':live?'nl':first||last?'ne':s.plan?'nc':'nt'}" aria-hidden="true">${s.done?ic('check'):''}</span>`;
+  const node=first||last?`<span class="node ne" aria-hidden="true">${ic(first?'home':'flag')}</span>`:`<span class="node np ${s.done?'nd':live?'nl':s.plan?'nc':'nt'}" aria-hidden="true">${pinSvg(s.done)}</span>`;
   const head=`<article class="box sbox ${s.done?'done':''} ${s.plan?'conf':'tent'}${s.pin?' must':''}${OPN?' open':''}${live?' live':''}${ER?' end':''}" data-stop="${s.id}" style="--sc:${STAGEC[i%STAGEC.length]}">${node}${dcol}${OPN?bgMap(s):''}<h2 class="bhh"><button class="bh2" data-${OPN?'fold':'unfold'}="${s.id}" aria-expanded="${OPN}"><span class="bht"><span class="bkick">${esc(kick)}</span><span class="bname2">${esc(s.name)}</span></span><span class="bchev">${ic('down')}</span></button></h2>`;
   if(!OPN){const ex=s.exps.filter(e=>e.cat!=='traslado'&&e.cat!=='alojamiento'),np=ex.filter(e=>e.plan||e.done).length,ni=ex.length-np,beds=s.exps.filter(e=>e.cat==='alojamiento'),bedW=w.some(x=>x.bed),wn=w.filter(x=>!x.bed).length;
-    const ch=[bedW?`<span class="bfc bad">${ic('alojamiento')}Falta alojamiento</span>`:beds.length?`<span class="bfc">${ic('alojamiento')}${esc(beds.length===1?(beds[0].text||'Alojamiento'):pl(beds.length,'alojamiento','alojamientos'))}</span>`:'',np?`<span class="bfc"><b>${np}</b> ${np===1?'plan':'planes'}</span>`:'',ni?`<span class="bfc"><b>${ni}</b> ${ni===1?'idea':'ideas'}</span>`:'',s.subs.length?`<span class="bfc"><b>${s.subs.length}</b> ${s.subs.length===1?'zona':'zonas'}</span>`:'',wn?`<span class="bfc bad">${ic('warn')}${pl(wn,'aviso','avisos')}</span>`:'',tBadge('s|'+s.id),lfBadge(s),stopSub(s)?`<span class="bfc">${eur(stopSub(s))}</span>`:''].filter(Boolean).join('');
-    let occ='';if(!ER&&nn&&nn<=31){const ds=[];for(let d=s.arrive;d<s.depart;d=addD(d,1))ds.push(d);occ=`<span class="bocc" aria-hidden="true">${ds.map(d=>{const n=s.exps.filter(e=>e.date===d&&(e.plan||e.done)&&e.cat!=='alojamiento'&&e.cat!=='traslado').length;return `<i class="o${Math.min(n,3)}${tripNow()&&d<today?' p':''}"></i>`}).join('')}</span>`}
+    const nv=ex.filter(e=>e.done).length;const ch=s.done?[beds.length?`<span class="bfc">${ic('alojamiento')}${esc(beds.length===1?(beds[0].text||'Alojamiento'):pl(beds.length,'alojamiento','alojamientos'))}</span>`:'',nv?`<span class="bfc v2">${ic('check')}<b>${nv}</b> ${nv===1?'vivido':'vividos'}</span>`:'',lfBadge(s)].filter(Boolean).join(''):[bedW?`<span class="bfc bad">${ic('alojamiento')}Falta alojamiento</span>`:beds.length?`<span class="bfc">${ic('alojamiento')}${esc(beds.length===1?(beds[0].text||'Alojamiento'):pl(beds.length,'alojamiento','alojamientos'))}</span>`:'',np?`<span class="bfc"><b>${np}</b> ${np===1?'plan':'planes'}</span>`:'',ni?`<span class="bfc"><b>${ni}</b> ${ni===1?'idea':'ideas'}</span>`:'',s.subs.length?`<span class="bfc"><b>${s.subs.length}</b> ${s.subs.length===1?'zona':'zonas'}</span>`:'',wn?`<span class="bfc bad">${ic('warn')}${pl(wn,'aviso','avisos')}</span>`:'',tBadge('s|'+s.id),lfBadge(s),stopSub(s)?`<span class="bfc">${eur(stopSub(s))}</span>`:''].filter(Boolean).join('');
+    let occ='';if(!ER&&nn&&nn<=31&&!s.done){const ds=[];for(let d=s.arrive;d<s.depart;d=addD(d,1))ds.push(d);occ=`<span class="bocc" aria-hidden="true">${ds.map(d=>{const n=s.exps.filter(e=>e.date===d&&(e.plan||e.done)&&e.cat!=='alojamiento'&&e.cat!=='traslado').length;return `<i class="o${Math.min(n,3)}${tripNow()&&d<today?' p':''}"></i>`}).join('')}</span>`}
     return head+(ch||occ?`<button class="bsum" data-unfold="${s.id}" tabindex="-1" aria-hidden="true">${ch?`<span class="bfs">${ch}</span>`:''}${occ}</button>`:'')+`</article>`}
   const tools=`<div class="btools">${s.pin?'':`<button class="hdl" data-drag="stop" aria-label="Arrastrar para cambiar el orden">${ic('grip')}</button>`}<button class="bpin ${s.pin?'on':''}" data-pin="s|${s.id}" aria-label="${s.pin?'Fijado':'Fijar'}" aria-pressed="${!!s.pin}">${ic('tack')}</button><span class="bic">${cats.map(c=>`<span title="${CAT[c]}">${ic(c)}</span>`).join('')}</span><span class="btsp"></span><button class="ebtn" data-ia="${s.id}" aria-label="Preguntar a tu IA sobre ${esc(s.name)}">${ic('spark')}</button>${s.web?wLink(s.web):''}${mapB('s|'+s.id)}<button class="ebtn" data-ed="s|${s.id}" aria-label="Editar ${esc(s.name)}">${ic('pen')}</button><button class="chk ${s.done?'on':''}" data-done="s|${s.id}" aria-label="Marcar el lugar como vivido">${ic('check')}</button></div>`;
   const head2=head+tools+`<div class="inner">${s.unplanned?'<span class="tag uptag">Imprevisto</span>':''}${starsB('s|'+s.id,s)}${prioB(s)}${lifeChip(s)}<div class="dates">${d}</div>${s.note?`<p class="bnote">${esc(s.note)}</p>`:''}`;
@@ -2541,7 +2633,7 @@ async function askLoc(o,btn){if(!SM)return;const near=stops().filter(s=>s.lat!=n
 const FMT='cuaderno-de-viaje';
 function exportText(){return JSON.stringify({formato:FMT,version:6,exportado:today,viaje:T},null,1)}
 function fixGuide(g){g=g&&typeof g==='object'?g:null;if(!g)return null;const sa=a=>Array.isArray(a)?a.filter(z=>typeof z==='string').map(z=>z.slice(0,400)):[];return {at:typeof g.at==='string'?g.at:null,notas:String(g.notas||'').slice(0,8000),claves:sa(g.claves),paradas:sa(g.paradas),platos:sa(g.platos),consejos:sa(g.consejos),costumbres:sa(g.costumbres),historia:sa(g.historia),vocab:Array.isArray(g.vocab)?g.vocab.filter(z=>z&&typeof z==='object').map(z=>({es:String(z.es||''),local:String(z.local||''),pron:String(z.pron||'')})):[],enlaces:Array.isArray(g.enlaces)?g.enlaces.filter(z=>z&&/^https?:\/\//i.test(String(z.url||''))).map(z=>({t:String(z.t||''),url:String(z.url)})):[]}}
-function fixTrip(t){if(!t||typeof t!=='object'||!Array.isArray(t.vars)||!t.vars.length)return null;t.idea=String(t.idea||'');t.from=typeof t.from==='string'&&t.from?t.from:null;t.to=typeof t.to==='string'&&t.to?t.to:null;t.prof=t.prof?fixProf(t.prof):null;t.name=String(t.name||'Viaje importado');t.journal=t.journal&&typeof t.journal==='object'?t.journal:{};t.wxReal=t.wxReal&&typeof t.wxReal==='object'?t.wxReal:{};t.cap=t.cap==null||t.cap===''?null:+t.cap||null;t.when=typeof t.when==='string'&&t.when?t.when.slice(0,60):null;t.main=typeof t.main==='string'&&t.main?t.main:null;
+function fixTrip(t){if(!t||typeof t!=='object'||!Array.isArray(t.vars)||!t.vars.length)return null;t.guides=Array.isArray(t.guides)?t.guides.map(gFix).filter(Boolean):[];t.idea=String(t.idea||'');t.from=typeof t.from==='string'&&t.from?t.from:null;t.to=typeof t.to==='string'&&t.to?t.to:null;t.prof=t.prof?fixProf(t.prof):null;t.name=String(t.name||'Viaje importado');t.journal=t.journal&&typeof t.journal==='object'?t.journal:{};t.wxReal=t.wxReal&&typeof t.wxReal==='object'?t.wxReal:{};t.cap=t.cap==null||t.cap===''?null:+t.cap||null;t.when=typeof t.when==='string'&&t.when?t.when.slice(0,60):null;t.main=typeof t.main==='string'&&t.main?t.main:null;
   t.prep=Array.isArray(t.prep)?t.prep.filter(p=>p&&typeof p==='object').map(p=>({id:String(p.id||uid('p')),t:String(p.t||''),done:!!p.done,ai:!!p.ai})):[];t.cover=typeof t.cover==='string'&&t.cover.startsWith('data:image/')?t.cover:null;t.guide=fixGuide(t.guide);t.points=Array.isArray(t.points)?t.points.filter(q=>q&&typeof q==='object'&&q.id).map(q=>({id:String(q.id),name:String(q.name||''),addr:String(q.addr||''),lat:q.lat==null||!isFinite(+q.lat)?null:+q.lat,lon:q.lon==null||!isFinite(+q.lon)?null:+q.lon})):[];
   t.tasks=Array.isArray(t.tasks)?t.tasks.filter(k=>k&&typeof k==='object').map(k=>({id:String(k.id||uid('t')),t:String(k.t||''),due:typeof k.due==='string'&&/^\d{4}-\d\d-\d\d$/.test(k.due)?k.due:null,time:typeof k.time==='string'?k.time:'',alert:k.alert==null||k.alert===''||!isFinite(+k.alert)?null:+k.alert,done:!!k.done,doneAt:k.doneAt||null,resv:!!k.resv,ref:typeof k.ref==='string'?k.ref:'',note:String(k.note||''),alerted:!!k.alerted,...(k.kind==='apunte'?{kind:'apunte'}:{}),photos:Array.isArray(k.photos)?k.photos.filter(p=>typeof p==='string'&&p.startsWith('data:image/')):[]})):[];
   t.moments=Array.isArray(t.moments)?t.moments.filter(m=>m&&typeof m==='object').map(m=>({id:String(m.id||uid('m')),isM:true,kind:m.kind==='nota'?'nota':'',date:typeof m.date==='string'&&/^\d{4}-\d\d-\d\d$/.test(m.date)?m.date:null,time:typeof m.time==='string'?m.time.slice(0,5):'',place:String(m.place||'').slice(0,200),text:String(m.text||'').slice(0,20000),photos:Array.isArray(m.photos)?m.photos.filter(p=>typeof p==='string'&&(p.startsWith('data:image/')||p.startsWith('demo:'))):[],link:typeof m.link==='string'?m.link:'',done:true,plan:true})):[];
@@ -2564,11 +2656,21 @@ function createTrip(ia){const now=!!$('[data-ntnow]');const name=($('#t-name').v
   const ad=v('#t-ad'),ki=v('#t-ki');if(ad!==''||ki!==''){t.prof=fixProf(t.prof||{});if(ad!=='')t.prof.adults=Math.max(0,Math.min(99,Math.round(+ad)||0));if(ki!=='')t.prof.kids=Math.max(0,Math.min(99,Math.round(+ki)||0))}
   {const cp=v('#t-cap');if(cp!==''&&+cp>0)t.cap=Math.round(+cp)}if(newCover&&$('#t-idea'))t.cover=newCover;newCover=null;DB.trips[id]=t;switchTrip(id);if(ia){chProp=true;chList=null;chResp='';chPanel()}else{if(now&&t.from){agDay=t.from<=today&&(!t.to||t.to>=today)?today:t.from;show('calendario')}toast('Cuaderno nuevo')}}
 panel.addEventListener('change',e=>{if(e.target.id!=='t-cover')return;const f=e.target.files&&e.target.files[0];if(f)shrink(f,1400).then(u=>{if(!u)return toast('No pude leer la imagen');newCover=u;const p=$('#t-cprev');if(p)p.innerHTML=`<div class="imgprev" style="background-image:url(${u})"></div>`})});
+/* v9.59.0: tocar el nombre del viaje abre su menú; Datos sale de la barra y vive aquí */
+function tripMenu(){const m=$('#tripMenu');if(!m)return tripsPanel();if(!m.hidden){m.hidden=true;return}const pc=packCount(),nl=life().filter(x=>x.trip===DB.cur&&!x.seen).length;
+  m.innerHTML=`<button role="menuitem" data-tm="datos">${ic('chart')}Datos y gastos</button><button role="menuitem" data-tm="ajustes">${ic('pen')}Ajustes del viaje</button><button role="menuitem" data-tm="planes">${ic('stack')}Planes${T.vars.filter(x=>!x.archived).length>1?' · '+T.vars.filter(x=>!x.archived).length:''}</button><button role="menuitem" data-tm="lista">${ic('life')}Lista de vida${nl?' · '+nl:''}</button><button role="menuitem" data-tm="llevar">${ic('bag')}Qué llevar${pc.n?` · ${pc.d}/${pc.n}`:''}</button><button role="menuitem" data-tm="compartir">${ic('share')}Compartir</button>`;
+  setTimeout(()=>{m.hidden=false},0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;e.stopPropagation();$('#tripMenu').hidden=true;const k=b.dataset.tm;
+  if(k==='datos')return show('datos');if(k==='ajustes')return tripsPanel();if(k==='planes')return varsPanel();if(k==='lista'){TKV='lista';return show('tareas')}if(k==='llevar')return packPanel();if(k==='compartir')return $('#pdfBtn').click()},true);
 function switchTrip(id){if(ed){ed=null;edSnap=null}alertQ=[];placing=null;vmode='cajas';if(!DB.trips[id])DB.trips[id]=sample();DB.cur=id;T=DB.trips[id];hist=[];$('#undo').disabled=true;menu=null;save();closePanel();renderTop();show(isPast(T)?'diario':'viaje')}
 
 /* ---------- calendario ---------- */
 function taskChip(k,withDate){return `<button class="chip task ${k.done?'done':''}" data-ed="t|${k.id}">${ic('task')}${withDate?`<span class="tm">${sd(k.due)}</span>`:''}${k.time?`<span class="tm">${esc(k.time)}</span>`:''}${esc(k.t||'Tarea')}</button>`}
 /* ---------- agenda (cuadrícula de días y día con foco) ---------- */
+/* v9.59.0: la Agenda es un botón de la barra y reúne Tareas, Qué llevar y Apuntes */
+function agTiles(sm){const ks=tasks().filter(k=>!k.done),nl=ks.filter(k=>k.due&&k.due<=today).length,pc=packCount(),na=aps().length;
+  return `<div class="agtiles${sm?' sm':''}"><button class="agt2" data-agtk="tareas">${ic('task')}<b>Tareas</b>${sm?'':`<small>${ks.length?pl(ks.length,'pendiente','pendientes'):'Al día'}</small>`}${nl?`<em>${nl}</em>`:''}</button><button class="agt2" data-pack>${ic('bag')}<b>Qué llevar</b>${sm?'':`<small>${pc.n?pc.d+' de '+pc.n:'Vacío'}</small>`}</button><button class="agt2" data-agtk="apuntes">${ic('clip')}<b>Apuntes</b>${sm?(na?` <i>${na}</i>`:''):`<small>${na||'Ninguno'}</small>`}</button><button class="agt2 ia" data-aiagenda aria-label="Preguntar a tu IA">${ic('spark')}<b>IA</b></button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-agtk]');if(!b)return;e.stopPropagation();TKV=b.dataset.agtk;show('tareas')},true);
 let agDay=null;const agKeep={};let AGV=null;
 /* viaje sin fechas: días según las noches de cada lugar (s.nts); al poner «Desde» pasan a fechas reales */
 const DAY0='2001-01-01';
@@ -2599,7 +2701,7 @@ function agRows(it,d){let h='',nowDone=d!==today;const now=new Date(),nm=String(
     if(o.m){h+=`<button class="agm" data-agv="${o.ref}"><span class="agt">${esc(o.t)}</span><span class="dot"><i></i></span><span class="l"><span>${o.home?'Vuelta a':'Llegas a'}</span> <b>${esc(o.ti)}</b></span></button>`;continue}
     h+=`<button class="agr ${o.st}" ${o.ref[0]==='t'?'data-ed':'data-agv'}="${o.ref}"><span class="agt">${o.t?`<b>${esc(o.t)}</b>`:''}${o.t2?`<small>${esc(o.t2)}</small>`:''}</span><span class="agn">${ic(o.st==='viv'?'check':o.ic)}</span><span class="agx"><span class="ti" style="display:block">${esc(o.ti)}${o.res?'<span class="agtag">Reservado</span>':''}</span>${o.de||o.cost?`<span class="de" style="display:block">${esc(o.de||'')}${o.cost?`${o.de?' · ':''}<span class="eu">${eur(o.cost)}</span>`:''}</span>`:''}</span></button>`}
   if(!nowDone&&it.length)h+=nowL;return h}
-function renderCal(){let v=V(),r=range(v),virt=false;if(!r){const vv=virtVar(v);if(vv){v=vv;r=range(v);virt=!T.from}}if(!r&&T.from)r={a:T.from,b:T.to&&T.to>=T.from?T.to:T.from};AGV=v;let h=`<div class="toolrow tr2">${segV('calendario')}<span class="trsp"></span><button class="act iab" data-aiagenda aria-label="Preguntar a tu IA">${ic('spark')}IA</button></div>`;
+function renderCal(){let v=V(),r=range(v),virt=false;if(!r){const vv=virtVar(v);if(vv){v=vv;r=range(v);virt=!T.from}}if(!r&&T.from)r={a:T.from,b:T.to&&T.to>=T.from?T.to:T.from};AGV=v;let h=agTiles(!!agDay);
   document.body.classList.toggle('agfocus',!!agDay);
   if(!r){agDay=null;document.body.classList.remove('agfocus');$('#cal').innerHTML=h+`<div class="welcome"><h3>Sin fechas todavía</h3></div>`;return}
   const days=[];for(let d=r.a;d<=r.b&&days.length<200;d=addD(d,1))days.push(d);
@@ -2619,7 +2721,7 @@ function renderCal(){let v=V(),r=range(v),virt=false;if(!r){const vv=virtVar(v);
   h+=`<div class="agstrip" id="agStrip">${days.map((d,i)=>{const x=pd(d);return `<button class="ags${d===agDay?' on':''}${d===today?' td':''}${d<today&&during?' past':''}${i&&x.getDate()===1?' mo':''}" data-agto="${d}"><small>${virt?'Día':DIA[x.getDay()]}</small><b>${virt?i+1:x.getDate()}</b></button>`}).join('')}</div>`;
   h+=`<div class="agpager" id="agPager">${days.map(d=>{const x=pd(d),o=agInfo(v,d),past=d<today;
     const meta=past&&o.viv?[pl(o.viv,'vivido','vividos')]:[o.rows.length?pl(o.rows.length,'plan','planes'):'',o.cost?eur(o.cost):''];
-    return `<section class="agcard" data-d="${d}"><header><div class="big"><b>${virt?'Día '+dN(d):agCap(DIAL[x.getDay()])+' '+x.getDate()}</b>${d===today?'<span class="aghoy">Hoy</span>':''}</div><div class="agsum">${o.sum?`<span>${o.sum}</span>`:''}${meta.filter(Boolean).map((m,j)=>`<span class="m">${o.sum||j?' · ':''}</span><span class="m">${m}</span>`).join('')}</div></header><div class="agbody${o.it.length?' has':''}">${agRows(o.it,d)}${o.bed?`<div class="warn">${ic('warn')}Noche sin alojamiento</div>`:''}</div></section>`}).join('')}</div>`;
+    return `<section class="agcard" data-d="${d}"><header><div class="big"><b>${virt?'Día '+dN(d):agCap(DIAL[x.getDay()])+' '+x.getDate()}</b>${d===today?'<span class="aghoy">Hoy</span>':''}</div><div class="agsum">${o.sum?`<span>${o.sum}</span>`:''}${meta.filter(Boolean).map((m,j)=>`<span class="m">${o.sum||j?' · ':''}</span><span class="m">${m}</span>`).join('')}</div></header><div class="agbody${o.it.length?' has':''}">${(()=>{if(d!==today)return agRows(o.it,d);const pk=tasks().filter(k=>!k.done&&k.due&&k.due<=today);if(!pk.length)return agRows(o.it,d);const ids=new Set(pk.map(k=>'t|'+k.id));return `<div class="agpend"><b>Pendiente hoy</b>${pk.map(k=>`<button class="agpt" data-ed="t|${k.id}"><span class="bx"></span><span>${esc(k.t||'Tarea')}${k.due<today?` <small>${sd(k.due)}</small>`:''}</span></button>`).join('')}</div>`+agRows(o.it.filter(x=>!ids.has(x.ref)),d)})()}${o.bed?`<div class="warn">${ic('warn')}Noche sin alojamiento</div>`:''}</div></section>`}).join('')}</div>`;
   $('#cal').innerHTML=h;agFit(true)}
 function agFit(jump){const pg=document.getElementById('agPager');if(!pg)return;const M=document.getElementById('main');if(jump)M.scrollTop=0;
   const tb=document.querySelector('.tabs'),bot=tb?tb.getBoundingClientRect().top:innerHeight;pg.style.height=Math.max(260,bot-pg.getBoundingClientRect().top-10)+'px';
@@ -2932,10 +3034,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-tkind],[da
   if(b.dataset.aprm!=null&&ed){const o=get(ed);if(!o)return;push();o.photos.splice(+b.dataset.aprm,1);save();renderAll();return openEd(ed)}},true);
 function renderTasks(){const ks=tasks();const g={vencida:[],hoy:[],proxima:[],sinfecha:[],hecha:[]};for(const k of ks)g[tState(k)].push(k);
   const by=(a,b)=>((a.due||'9')+(a.time||'99')).localeCompare((b.due||'9')+(b.time||'99'));
-  const seg=`<div class="seg2 tkview" role="group" aria-label="Ver"><button class="${TKV==='tareas'?'on':''}" data-tkv="tareas" aria-pressed="${TKV==='tareas'}">${ic('task')}Tareas${ks.filter(k=>!k.done).length?` <em>${ks.filter(k=>!k.done).length}</em>`:''}</button><button class="${TKV==='apuntes'?'on':''}" data-tkv="apuntes" aria-pressed="${TKV==='apuntes'}">${ic('clip')}Apuntes${aps().length?` <em>${aps().length}</em>`:''}</button><button class="${TKV==='lista'?'on':''}" data-tkv="lista" aria-pressed="${TKV==='lista'}">${ic('life')}Lista${(n=>n?` <em>${n}</em>`:'')(life().filter(x=>x.trip===DB.cur&&!x.seen).length)}</button></div>`;
-  if(TKV==='apuntes'){$('#tareas').innerHTML=seg+apListHTML();return}
-  if(TKV==='lista'){$('#tareas').innerHTML=seg+lfTabHTML();return}
-  let h=seg+`<div class="thead"><h2>Tareas</h2>${ks.some(k=>k.due&&!k.done)?`<button class="act" data-ics>${ic('cal')}Al calendario</button>`:''}<button class="act go" data-newtask="">${ic('plus')}Tarea</button></div>`;
+  const seg=`<div class="seg2 tkview" role="group" aria-label="Ver"><button class="${TKV==='tareas'?'on':''}" data-tkv="tareas" aria-pressed="${TKV==='tareas'}">${ic('task')}Tareas${ks.filter(k=>!k.done).length?` <em>${ks.filter(k=>!k.done).length}</em>`:''}</button><button class="${TKV==='apuntes'?'on':''}" data-tkv="apuntes" aria-pressed="${TKV==='apuntes'}">${ic('clip')}Apuntes${aps().length?` <em>${aps().length}</em>`:''}</button></div>`;const back=`<div class="tkback"><button class="act" data-goview="${TKV==='lista'?'viaje':'calendario'}">${ic(TKV==='lista'?'stack':'cal')}${TKV==='lista'?'Viaje':'Agenda'}</button>${TKV==='lista'?'<h2>Lista de vida</h2>':''}</div>`;
+  if(TKV==='apuntes'){$('#tareas').innerHTML=back+seg+apListHTML();return}
+  if(TKV==='lista'){$('#tareas').innerHTML=back+lfTabHTML();return}
+  let h=back+seg+`<div class="thead"><h2>Tareas</h2>${ks.some(k=>k.due&&!k.done)?`<button class="act" data-ics>${ic('cal')}Al calendario</button>`:''}<button class="act go" data-newtask="">${ic('plus')}Tarea</button></div>`;
   const sec=(t,arr,cls)=>arr.length?`<h3 class="tsec ${cls||''}">${t} <span>${arr.length}</span></h3>${arr.sort(by).map(k=>taskRow(k)).join('')}`:'';
   h+=sec('Vencidas',g.vencida,'late')+sec('Hoy',g.hoy)+sec('Próximas',g.proxima)+sec('Sin fecha',g.sinfecha);
   if(g.hecha.length)h+=`<details class="tdone" ${tdOpen?'open':''}><summary>Hechas <span>${g.hecha.length}</span></summary>${g.hecha.sort(by).map(k=>taskRow(k)).join('')}</details>`;
@@ -3790,6 +3892,7 @@ function chItems(o){const it=[],news=[];
     else if(a==='tarea'){const t=chS(x.texto,200);if(!t)continue;it.push({sec:'t',x,l:t+(chD(x.fecha)?' · '+sd(chD(x.fecha)):'')+(x.reserva===true?' · '+L3('reserva','booking','rezerwacja'):'')})}
     else if(a==='preparativo'){const t=chS(x.texto,200);if(!t)continue;const s=x.lugar?chStop(x.lugar,news):null;it.push({sec:'p',x,l:t+(s?' · '+s.name:'')})}
     else if(a==='consejo'){const t=chS(x.texto,400);if(!t)continue;const s=x.lugar?chStop(x.lugar,news):null;it.push({sec:'g',x,l:t+(s?' · '+s.name:'')})}
+    else if(a==='guia'){const t=chS(x.titulo,160);const n=Array.isArray(x.secciones)?x.secciones.length:0;if(!t&&!n)continue;it.push({sec:'G',x,l:(t||'Guía')+(n?' · '+pl(n,'sección','secciones'):'')})}
     else if(a==='lista_vida'||a==='lista_de_vida'){const t=chS(x.texto||x.nombre,120);if(!t)continue;const s=x.lugar?chStop(x.lugar):null,c=chS(x.coleccion,40),n=chS(x.notas,160);it.push({sec:'l',x,l:t+(c?' · '+c:'')+(s?' · '+s.name:'')+(n?' — '+n:'')})}}
   for(const s of o.sugerencias)it.push({sec:'x',v:s,l:s});return it}
 function chFields(t,x,o){const F=[],add=(k,lab,val,show,old)=>{if(val==null||val==='')return;F.push({k,lab:tr(lab),val,show:show??val,old:old??''})};
@@ -3800,7 +3903,7 @@ function chFields(t,x,o){const F=[],add=(k,lab,val,show,old)=>{if(val==null||val
   {const wu=wUrl(chS(x.web,500));add('web','Web',wu,null,o.web)}{const c=parseCoord(chS(x.coordenadas,80));if(c)add('coord','Coordenadas',c,c.join(', '),o.lat!=null?o.lat+', '+o.lon:'')}
   if(t!=='s'){const rv=typeof x.reserva==='string'?x.reserva:typeof x.localizador==='string'?x.localizador:'';add('ref','Reserva',chS(rv,80),null,o.ref)}
   const n=chS(x.notas);add('note','Notas',n,'+ '+n);return F}
-const CHSEC={s:'Lugares',e:'Experiencias',c:'Completar',r:'Rutas',b:'Lugar dentro',l:'Lista de vida',t:'Tareas',p:'Preparativos',g:'Consejos',x:'Sugerencias'};
+const CHSEC={G:'Guía',s:'Lugares',e:'Experiencias',c:'Completar',r:'Rutas',b:'Lugar dentro',l:'Lista de vida',t:'Tareas',p:'Preparativos',g:'Consejos',x:'Sugerencias'};
 function chPanel(){if(ed)commitEd();const sc=panel.classList.contains('open')&&panel.dataset.mode==='chat'?panel.scrollTop:0;panel.dataset.mode='chat';
   const prev=chList?(chList.length?Object.keys(CHSEC).filter(k=>chList.some(x=>x.sec===k)).map(k=>`<h4 class="iah">${CHSEC[k]}</h4>${k==='x'?`<p class="small" style="margin:0 0 4px">Se guardan en Mis notas del viaje</p>`:''}${chList.map((x,i)=>x.sec===k?`<label class="cbx"><input type="checkbox" data-chsel="${i}" ${chSel.has(i)?'checked':''}><span>${esc(x.l)}${x.ok===false?` <span class="w">${ic('warn')}Lugar no encontrado</span>`:''}</span></label>`:'').join('')}`).join('')+`<button class="act go" data-chapply style="width:100%;justify-content:center;margin-top:14px;min-height:50px;position:sticky;bottom:10px;z-index:3;box-shadow:0 6px 18px rgba(0,0,0,.18)">${ic('plus')}Aplicar al viaje</button>`:'<p class="small">No hay cambios en esa respuesta.</p>'):'';
   panel.innerHTML=`<div class="ph"><b style="font-size:20px;display:flex;gap:8px;align-items:center">${ic('spark')}Hablar del viaje con tu IA</b><button class="ibtn" data-close aria-label="Cerrar">${ic('x')}</button></div>
@@ -3835,6 +3938,7 @@ function chApply(after){if(!chList)return;const pick=chList.filter((x,i)=>chSel.
     else if(it.sec==='p'){const s=x.lugar?chStop(x.lugar,news):null;const o=s||TRIPO;o.prep=o.prep||[];o.prep.push({id:uid('p'),t:chS(x.texto,400),done:false,ai:true});n++}
     else if(it.sec==='g'){const s=x.lugar?chStop(x.lugar,news):null;const o=s||TRIPO;if(!o.guide)o.guide=fixGuide({});o.guide.at=today;o.guide.consejos.push(chS(x.texto,400));n++}
     else if(it.sec==='l'){const t=chS(x.texto||x.nombre,120),s=x.lugar?chStop(x.lugar):null,c=chS(x.coleccion,40);if(life().some(q=>q.trip===DB.cur&&norm(q.t)===norm(t))){skip++;continue}life().push({id:uid('l'),t,c,trip:DB.cur,stop:s?s.key:'',seen:null,at:''});if(c)LFO.add(c);n++}
+    else if(it.sec==='G'){gAdd(x);n++}
     else if(it.sec==='x'){if(!TRIPO.guide)TRIPO.guide=fixGuide({});TRIPO.guide.notas=[TRIPO.guide.notas,'• '+it.v].filter(Boolean).join('\n');n++}}catch(err){skip++}}
   chList=null;chResp='';chSel=new Set();save();renderAll();(typeof after==='function'?after:chPanel)();toast(pl(n,'cambio aplicado','cambios aplicados')+(skip?' · '+pl(skip,'no se pudo aplicar','no se pudieron aplicar'):''))}
 panel.addEventListener('input',e=>{if(e.target.id==='chresp')chResp=e.target.value});
@@ -3857,9 +3961,71 @@ function undateTrip(t){for(const v of t.vars){const r=range(v);if(!r)continue;co
 /* al volver a poner «Desde», lo que estaba en «Día N» pasa a su fecha real */
 function vdShift(t){if(!t.from)return;const g=d=>d&&d.startsWith('2001-')?addD(t.from,nights(DAY0,d)):d;for(const v of t.vars){for(const s of v.stops)for(const e of s.exps){e.date=g(e.date);e.date2=g(e.date2)}for(const k in v.routes){const q=v.routes[k];q.date=g(q.date);q.adate=g(q.adate)}}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-tundate]');if(!b)return;e.stopPropagation();if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Toca otra vez para quitarlas';return}push();undateTrip(T);save();renderAll();tripsPanel();toast('Fechas quitadas. Puedes deshacerlo.')},true);
+
+/* ---------- Guía (v9.59.0): biblioteca de guías a medida que crea tu IA o escribes tú ---------- */
+let GUIDE=null,GF='',GLAST='';
+function gFix(g){if(!g||typeof g!=='object')return null;const S=(v,m)=>typeof v==='string'?v.slice(0,m):'';const sc=['t','s','d','e'].includes(g.sc)?g.sc:'t';
+  const secs=Array.isArray(g.secs)?g.secs.filter(x=>x&&typeof x==='object').slice(0,30).map(x=>({t:S(x.t,140),x:S(x.x,8000)})).filter(x=>x.t||x.x):[];
+  return {id:S(g.id,40)||uid('g'),t:S(g.t,160)||'Guía',sc,ref:S(g.ref,60),foc:S(g.foc,60),secs,ai:!!g.ai,at:S(g.at,10)}}
+const gList=()=>T.guides||(T.guides=[]);
+const gGet=id=>gList().find(g=>g.id===id);
+const gKey=g=>[g.sc,g.ref,norm(g.foc||'')].join('|');
+function gStop(g){if(g.sc==='s')return stopById(g.ref);if(g.sc==='d')return aiStopOfDay(g.ref);if(g.sc==='e'){const f=findExp(g.ref);return f?f.s:null}return null}
+function gLab(g){if(g.sc==='s'){const s=stopById(g.ref);return s?s.name:'Lugar'}if(g.sc==='d'){const s=aiStopOfDay(g.ref);return g.ref?sd(g.ref)+(s?' · '+s.name:''):'Un día'}if(g.sc==='e'){const f=findExp(g.ref);return f?expLabel(f.e):'Experiencia'}return 'Todo el viaje'}
+function gIc(g){if(g.sc==='s')return 'pin';if(g.sc==='d')return 'cal';if(g.sc==='e'){const f=findExp(g.ref);return f?(f.e.cat==='traslado'?'ruta':f.e.cat):'spark'}return 'stack'}
+function gMd(t){const L=String(t||'').split('\n');let h='',ul=false,p=[];const inl=x=>esc(x).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+  const fp=()=>{if(p.length){h+=`<p>${p.map(inl).join('<br>')}</p>`;p=[]}};
+  for(const raw of L){const l=raw.trim();const m=l.match(/^(?:[-•*]|\d+[.)])\s+(.*)$/);if(m){fp();if(!ul){h+='<ul>';ul=true}h+=`<li>${inl(m[1])}</li>`;continue}if(ul){h+='</ul>';ul=false}if(!l){fp();continue}p.push(l)}
+  fp();if(ul)h+='</ul>';return h}
+function gSecs(body){const out=[];let cur=null;for(const l of String(body||'').split('\n')){const m=l.match(/^\s*#{1,3}\s+(.*)$/);if(m){cur={t:m[1].trim().slice(0,140),x:''};out.push(cur);continue}if(!cur){cur={t:'',x:''};out.push(cur)}cur.x+=(cur.x?'\n':'')+l}
+  return out.map(x=>({t:x.t,x:x.x.replace(/^\n+|\n+$/g,'').slice(0,8000)})).filter(x=>x.t||x.x.trim())}
+const gBody=g=>g.secs.map(x=>(x.t?'## '+x.t+'\n':'')+x.x).join('\n\n');
+function renderGuia(){const el=$('#guia');if(!el||!T)return;const L=gList();const g=GUIDE&&gGet(GUIDE);if(GUIDE&&!g)GUIDE=null;
+  if(g){const toc=g.secs.filter(x=>x.t).length>1?`<div class="gtoc">${g.secs.map((x,i)=>x.t?`<button data-gto="${i}">${esc(x.t)}</button>`:'').join('')}</div>`:'';
+    el.innerHTML=`<div class="gtop"><button class="ibtn" data-gback aria-label="Volver a la Guía"><svg class="i" style="transform:rotate(-90deg)"><use href="#i-up"/></svg></button><span class="trsp"></span>${g.ai?`<button class="act" data-gregen>${ic('undo')}Regenerar</button>`:''}<button class="ibtn" data-gedit aria-label="Editar">${ic('pen')}</button><button class="ibtn" data-gdel aria-label="Eliminar">${ic('trash')}</button></div>
+    <article class="gread"><div class="gk">${ic(gIc(g))}${esc(gLab(g))}${g.foc?' · '+esc(g.foc):''}</div><h1>${esc(g.t)}</h1><div class="gm"><span class="gtg${g.ai?' ia':''}">${g.ai?ic('spark')+'IA':ic('pen')+'Tuya'}</span>${g.at?sd(g.at):''}</div>${toc}${g.secs.map((x,i)=>`${x.t?`<h3 id="gs-${i}">${esc(x.t)}</h3>`:''}${gMd(x.x)}`).join('')}</article>`;return}
+  const leg=[TRIPO,...aiUniq()].filter(o=>gCount(o.guide));
+  const grp=[];for(const x of L){const s=gStop(x),k=s?s.id:'t';if(!grp.some(q=>q.k===k))grp.push({k,l:s?s.name:'Viaje'})}
+  if(GF&&!grp.some(q=>q.k===GF))GF='';
+  const vis=L.filter(x=>!GF||(gStop(x)?.id||'t')===GF);
+  let h=`<div class="ghd"><h2>Guía</h2>${L.length?`<span>${pl(L.length,'guía','guías')}</span>`:''}</div><div class="gacts"><button class="act go" data-gnew>${ic('spark')}Crear una guía</button><button class="act" data-gwrite>${ic('pen')}Escribir</button></div>`;
+  if(grp.length>1)h+=`<div class="gchips"><button class="${GF?'':'on'}" data-gf="">Todas</button>${grp.sort((a,b)=>a.k==='t'?-1:b.k==='t'?1:0).map(q=>`<button class="${GF===q.k?'on':''}" data-gf="${q.k}">${esc(q.l)}</button>`).join('')}</div>`;
+  h+=`<div class="glist">${vis.map(x=>`<button class="gcard${x.sc==='t'?' feat':''}" data-gopen="${x.id}"><span class="gk">${ic(gIc(x))}${esc(gLab(x))}${x.foc?' · '+esc(x.foc):''}</span><b>${esc(x.t)}</b><span class="gm"><span class="gtg${x.ai?' ia':''}">${x.ai?ic('spark')+'IA':ic('pen')+'Tuya'}</span><span class="gs">${esc(x.secs.filter(q=>q.t).slice(0,4).map(q=>q.t).join(' · ')||pl(x.secs.length,'sección','secciones'))}</span></span></button>`).join('')}</div>`;
+  if(leg.length&&!GF)h+=`<h3 class="gsec">Consejos guardados</h3><div class="glist">${leg.map(o=>`<button class="gcard" data-guide="${o.id}"><span class="gk">${ic(o.id==='_trip'?'stack':'pin')}${esc(o.id==='_trip'?'Todo el viaje':o.name)}</span><b>${esc(o.id==='_trip'?'Consejos del viaje':'Consejos de '+o.name)}</b><span class="gm"><span class="gtg ia">${ic('spark')}IA</span><span class="gs">${pl(gCount(o.guide),'nota','notas')}</span></span></button>`).join('')}</div>`;
+  el.innerHTML=h}
+function gNew(pre){AI.act='gcrea';if(pre){AI.sc=pre.sc;if(pre.sid)AI.sid=pre.sid;if(pre.day)AI.day=pre.day;AI.gexp=pre.gexp||'';AI.gf=pre.gf||''}aiKeep();chList=null;aiDone=0;aiPanel();setTimeout(()=>$('.aiextra')?.scrollIntoView({block:'start',behavior:'smooth'}),60)}
+function gEdit(id){const g=id?gGet(id):null;panel.dataset.mode='gedit';panel.dataset.gid=g?g.id:'';const cur=g?g.sc+'|'+g.ref:'t|';
+  const opts=[['t|','Todo el viaje'],...aiUniq().map(s=>['s|'+s.id,s.name])];if(g&&!opts.some(o=>o[0]===cur))opts.push([cur,gLab(g)]);
+  panel.innerHTML=`<div class="ph"><b style="font-size:20px">${g?'Editar la guía':'Nueva guía'}</b><button class="ibtn" data-close aria-label="Cerrar">${ic('x')}</button></div>
+  <label class="fld"><span>Título</span><input class="inp" id="gTitle" value="${esc(g?g.t:'')}" autocomplete="off"></label>
+  <label class="fld"><span>Sobre</span><select class="inp" id="gScope">${opts.map(o=>`<option value="${esc(o[0])}"${o[0]===cur?' selected':''}>${esc(o[1])}</option>`).join('')}</select></label>
+  <label class="fld"><span>Texto</span><textarea class="inp notes" id="gBody" rows="14">${esc(g?gBody(g):'')}</textarea></label>
+  <div class="pfoot"><button class="act" data-close>Cancelar</button><button class="act go" data-gsave>${ic('check')}Guardar</button></div>`;panel.classList.add('open');panel.scrollTop=0;if(!g)setTimeout(()=>$('#gTitle')?.focus(),80)}
+function gSave(){const t=($('#gTitle')?.value||'').trim();if(!t){$('#gTitle')?.focus();return toast('Ponle un título')}const [sc,ref]=($('#gScope')?.value||'t|').split('|');const secs=gSecs($('#gBody')?.value||'');
+  push();let g=gGet(panel.dataset.gid);if(!g){g=gFix({id:uid('g'),t,sc,ref,secs,ai:false,at:today});gList().unshift(g)}else Object.assign(g,{t:t.slice(0,160),sc,ref,secs,ai:false,at:today});
+  GUIDE=g.id;save();closePanel();show('guia');toast('Guía guardada')}
+function gAdd(x){const sc=AI.act==='gcrea'?(AI.gexp?'e':AI.sc):'t',ref=sc==='e'?AI.gexp:sc==='s'?AI.sid:sc==='d'?AI.day:'',foc=AI.act==='gcrea'?chS(x.enfoque,60)||AI.gf||'':chS(x.enfoque,60);
+  const secs=(Array.isArray(x.secciones)?x.secciones:[]).filter(q=>q&&typeof q==='object').map(q=>({t:chS(q.titulo,140),x:String(Array.isArray(q.texto)?q.texto.map(l=>'- '+l).join('\n'):q.texto||'').slice(0,8000)})).filter(q=>q.t||q.x);
+  if(!secs.length&&typeof x.texto==='string')secs.push(...gSecs(x.texto));
+  const g=gFix({id:uid('g'),t:chS(x.titulo,160)||'Guía',sc,ref,foc,secs,ai:true,at:today});const old=gList().find(q=>gKey(q)===gKey(g));
+  if(old){Object.assign(old,{t:g.t,secs:g.secs,ai:true,at:today});GLAST=old.id}else{gList().unshift(g);GLAST=g.id}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gopen],[data-gback],[data-gnew],[data-gwrite],[data-gf],[data-gto],[data-gregen],[data-gedit],[data-gdel],[data-gview]');if(!b||!T)return;e.stopPropagation();
+  if(b.dataset.gopen){GUIDE=b.dataset.gopen;renderGuia();$('#main').scrollTop=0;return}
+  if(b.hasAttribute('data-gback')){GUIDE=null;renderGuia();return}
+  if(b.hasAttribute('data-gnew'))return gNew();
+  if(b.hasAttribute('data-gwrite'))return gEdit('');
+  if(b.dataset.gf!=null){GF=b.dataset.gf;return renderGuia()}
+  if(b.dataset.gto!=null){document.getElementById('gs-'+b.dataset.gto)?.scrollIntoView({block:'start',behavior:'smooth'});return}
+  if(b.hasAttribute('data-gview')){closePanel();GUIDE=GLAST;return show('guia')}
+  const g=gGet(GUIDE);if(!g)return;
+  if(b.hasAttribute('data-gedit'))return gEdit(g.id);
+  if(b.hasAttribute('data-gregen')){const f=g.sc==='e'?findExp(g.ref):null;return gNew(g.sc==='e'?{sc:f?'s':'t',sid:f?f.s.id:'',gexp:f?g.ref:'',gf:g.foc}:{sc:g.sc,sid:g.sc==='s'?g.ref:'',day:g.sc==='d'?g.ref:'',gf:g.foc})}
+  if(b.hasAttribute('data-gdel')){push();T.guides=gList().filter(q=>q!==g);GUIDE=null;save();renderGuia();toast('Guía eliminada. Puedes deshacerlo.')}},true);
+panel.addEventListener('click',e=>{const b=e.target.closest('[data-gsave]');if(b&&panel.dataset.mode==='gedit')gSave()});
+Object.assign(D,{'Guía':['Guide','Przewodnik'],'Agenda':['Agenda','Plan dnia'],'Crear una guía':['Create a guide','Utwórz przewodnik'],'Escribir':['Write','Napisz'],'Todas':['All','Wszystkie'],'Consejos guardados':['Saved tips','Zapisane wskazówki'],'Regenerar':['Regenerate','Wygeneruj ponownie'],'Nueva guía':['New guide','Nowy przewodnik'],'Editar la guía':['Edit guide','Edytuj przewodnik'],'Título':['Title','Tytuł'],'Sobre':['About','O czym'],'Texto':['Text','Tekst'],'Tuya':['Yours','Twój'],'Con qué enfoque':['Focus','Z jakim naciskiem'],'Tu guía':['Your guide','Twój przewodnik'],'A tu medida, para tu Guía':['Made for you, for your Guide','Na miarę, do Twojego przewodnika'],'Ver la guía':['See the guide','Zobacz przewodnik'],'Datos y gastos':['Data and spending','Dane i wydatki'],'Ajustes del viaje':['Trip settings','Ustawienia podróży'],'Planes':['Plans','Plany'],'Pendiente hoy':['Due today','Na dziś'],'Etapas':['Stages','Etapy'],'Guía guardada':['Guide saved','Przewodnik zapisany'],'Guía guardada en tu Guía.':['Guide saved in your Guide.','Przewodnik zapisany.']});
 /* ---------- pantalla IA del viaje (v9.53.0): 3 pasos, cajitas de acción y alcance (viaje, etapa o día) ---------- */
 const AIK='cuaderno-ai',AIINTRO='cuaderno-ai-intro';
-let AI={sc:'t',sid:'',day:'',act:'',hob:'',q:''},aiResp='',aiDone=0;
+let AI={sc:'t',sid:'',day:'',act:'',hob:'',q:'',gexp:'',gf:''},aiResp='',aiDone=0;
 try{const o=JSON.parse(localStorage.getItem(AIK)||'null');if(o&&typeof o==='object')AI=Object.assign(AI,o)}catch(e){}
 function aiKeep(){try{localStorage.setItem(AIK,JSON.stringify(AI))}catch(e){}}
 const aiIntroDone=()=>{try{return localStorage.getItem(AIINTRO)==='1'}catch(e){return false}};
@@ -3870,12 +4036,12 @@ const AIACTS=[
  {k:'dia',ic:'cal',t:{t:'Ideas para un día',s:'Ideas para un día',d:'Ideas para este día'},d:'Plan de mañana a noche'},
  {k:'llevar',ic:'bag',t:{t:'Qué llevar',s:'Qué llevar',d:'Qué llevar'},d:'Equipaje y tareas antes de salir'},
  {k:'aficion',ic:'life',t:{t:'Completar una colección',s:'Completar una colección',d:'Completar una colección'},d:'Aves de Costa Rica, arte, vinos…'},
- {k:'guia',ic:'book',t:{t:'Guía local',s:'Guía local',d:'Guía local'},d:'Comida, palabras y costumbres'},
+ {k:'gcrea',ic:'guia',t:{t:'Crear una guía',s:'Crear una guía',d:'Crear una guía'},d:'A tu medida, para tu Guía'},
  {k:'libre',ic:'spark',t:{t:'Pregunta libre',s:'Pregunta libre',d:'Pregunta libre'},d:'Lo que quieras saber'}];
 const AIHOBS=['Aves','Plantas','Mariposas','Mamíferos','Arte','Arquitectura','Vinos','Gastronomía','Fotografía','Estrellas'];
 function aiDays(){const r=range(V());if(!r)return [];const a=[];for(let d=r.a;d<=r.b&&a.length<200;d=addD(d,1))a.push(d);return a}
 function aiUniq(){const seen=new Set(),o=[];for(const s of stops())if(!seen.has(s.id)){seen.add(s.id);o.push(s)}return o}
-function aiFix(){const st=stops(),ds=aiDays();if(AI.sc==='s'&&!stopById(AI.sid)){const r=range(V()),s=r&&today>=r.a&&today<=r.b?stayAt(V(),today):null;AI.sid=(s||st[0]||{}).id||'';if(!AI.sid)AI.sc='t'}
+function aiFix(){const st=stops(),ds=aiDays();if(AI.act==='guia')AI.act='gcrea';if(AI.sc==='s'&&!stopById(AI.sid)){const r=range(V()),s=r&&today>=r.a&&today<=r.b?stayAt(V(),today):null;AI.sid=(s||st[0]||{}).id||'';if(!AI.sid)AI.sc='t'}
   if(AI.sc==='d'&&!ds.includes(AI.day)){AI.day=ds.includes(today)?today:ds[0]||'';if(!AI.day)AI.sc='t'}if(!AIACTS.some(a=>a.k===AI.act))AI.act=''}
 function aiStopOfDay(d){const v=V();return d?stayAt(v,d)||dStay(v,d):null}
 function aiKey(){return [AI.act,AI.sc,AI.sc==='s'?AI.sid:AI.sc==='d'?AI.day:''].join('|')}
@@ -3883,7 +4049,8 @@ function aiKey(){return [AI.act,AI.sc,AI.sc==='s'?AI.sid:AI.sc==='d'?AI.day:''].
 function aiScope(){if(AI.sc==='s'){const s=stopById(AI.sid);if(s){const f=[s.arrive,s.depart].filter(Boolean);return {txt:L3(`la etapa «${s.name}»`,`the stage «${s.name}»`,`etap «${s.name}»`)+` [s:${s.id}]${f.length?' ('+f.join(' → ')+')':''}`,s}}}
   if(AI.sc==='d'&&AI.day){const s=aiStopOfDay(AI.day),x=pd(AI.day);return {txt:L3('el día ','the day ','dzień ')+AI.day+` (${DIAL[x.getDay()]})`+(s?L3(', en ',', in ',', w: ')+s.name+` [s:${s.id}]`:''),s,d:AI.day}}
   return {txt:L3('todo el viaje','the whole trip','całą podróż'),all:1}}
-function aiWant(){const S=aiScope(),x=S.txt,L=[L3('## Qué quiero de ti','## What I want from you','## Czego od ciebie chcę')];
+function aiGTitle(){const S=aiScope(),f=AI.gexp?findExp(AI.gexp):null;return (f?expLabel(f.e):S.all?T.name:S.d?sd(S.d)+(S.s?' · '+S.s.name:''):S.s?S.s.name:T.name)+(AI.gf?' · '+AI.gf:'')}
+function aiWant(){const S=aiScope(),x=AI.act==='gcrea'&&AI.gexp&&findExp(AI.gexp)?(f=>L3(`la experiencia «${expLabel(f.e)}» en ${f.s.name}`,`the experience «${expLabel(f.e)}» in ${f.s.name}`,`doświadczenie «${expLabel(f.e)}» w ${f.s.name}`)+` [e:${f.e.id}]`)(findExp(AI.gexp)):S.txt,L=[L3('## Qué quiero de ti','## What I want from you','## Czego od ciebie chcę')];
   if(!S.all)L.push(L3(`- Céntrate en ${x}. Usa el resto del itinerario solo como contexto.`,`- Focus on ${x}. Use the rest of the itinerary only as context.`,`- Skup się na: ${x}. Resztę planu traktuj tylko jako kontekst.`));
   const a=AI.act;
   if(a==='valora')L.push(L3(`- Valora ${x} con sinceridad: lo que está bien, el ritmo, los huecos, rutas poco lógicas, noches sin alojamiento, fechas incoherentes, lo que sobra o falta y el coste.`,`- Give an honest review of ${x}: what works, pace, gaps, illogical routes, nights without accommodation, inconsistent dates, what is missing or too much, and cost.`,`- Oceń szczerze ${x}: co jest dobre, tempo, luki, nielogiczne trasy, noce bez noclegu, niespójne daty, czego brakuje lub jest za dużo, i koszty.`),
@@ -3900,6 +4067,9 @@ function aiWant(){const S=aiScope(),x=S.txt,L=[L3('## Qué quiero de ti','## Wha
   else if(a==='aficion'){const h=AI.hob||L3('lo más interesante','the most interesting things','najciekawsze rzeczy');L.push(L3(`- Quiero completar la colección «${h}» de mi lista de vida. Hazme una lista de lo que merece la pena ver o vivir de ${h} en ${x}, en esas fechas: especies, lugares, obras, productos…, lo que corresponda.`,`- I want to complete the «${h}» collection of my life list. Make me a list of what is worth seeing or experiencing about ${h} in ${x}, on those dates: species, places, works, products… whatever applies.`,`- Chcę uzupełnić kolekcję «${h}» z mojej listy życia. Zrób listę tego, co warto zobaczyć lub przeżyć (${h}) — ${x}, w tych dniach: gatunki, miejsca, dzieła, produkty… co pasuje.`),
     L3(`- Como mucho 15 elementos, de los más fáciles de ver a los más difíciles. Usa la acción "lista_vida": texto (nombre concreto; si es una especie, nombre común y científico), coleccion ("${h}"), lugar (id o nombre del lugar del viaje donde es más fácil verlo, opcional) y notas (dónde y cuándo, en una línea).`,`- At most 15 items, from easiest to hardest to see. Use the action "lista_vida": texto (specific name; for a species, common and scientific name), coleccion ("${h}"), lugar (id or name of the trip place where it is easiest to see, optional) and notas (where and when, one line).`,`- Najwyżej 15 pozycji, od najłatwiejszych do najtrudniejszych. Użyj akcji "lista_vida": texto (konkretna nazwa; dla gatunku nazwa zwyczajowa i łacińska), coleccion ("${h}"), lugar (id lub nazwa miejsca z podróży, gdzie najłatwiej to zobaczyć, opcjonalnie) i notas (gdzie i kiedy, jedna linijka).`),
     L3('- Pon solo lo que de verdad se puede ver en esa zona y época; si dudas, no lo pongas. Si encaja una visita o excursión para verlo, añádela con "nueva_experiencia".','- Only include what can really be seen in that area and season; if in doubt, leave it out. If a visit or excursion fits, add it with "nueva_experiencia".','- Podaj tylko to, co naprawdę można zobaczyć w tym miejscu i porze roku; w razie wątpliwości pomiń. Jeśli pasuje wycieczka, dodaj ją przez "nueva_experiencia".'))}
+  else if(a==='gcrea'){const f=AI.gf;L.push(L3(`- Escríbeme una guía de viaje a medida sobre ${x}${f?`, con el enfoque «${f}»`:''}. Práctica, concreta y del sitio: nada genérico como «lleva agua» o «cuidado con los carteristas».`,`- Write me a tailor-made travel guide about ${x}${f?`, focused on «${f}»`:''}. Practical, specific and local: nothing generic like «bring water» or «watch out for pickpockets».`,`- Napisz mi przewodnik szyty na miarę o: ${x}${f?`, z naciskiem na «${f}»`:''}. Praktyczny, konkretny i lokalny: nic ogólnego w stylu «weź wodę».`),
+    L3('- Organízala en 4 a 7 secciones con título (por ejemplo: imprescindibles, por zonas, cómo entenderlo, comer, comprar, consejos prácticos). Cada sección, un texto breve o una lista.','- Organise it in 4 to 7 sections with a title (for example: must-sees, by area, how to understand it, eating, shopping, practical tips). Each section: a short text or a list.','- Podziel go na 4–7 sekcji z tytułami (np. must-see, według okolic, jak to rozumieć, jedzenie, zakupy, praktyczne rady). Każda sekcja: krótki tekst lub lista.'),
+    L3('- En el bloque pon una sola acción "guia": {"accion":"guia","titulo":"…","enfoque":"…","secciones":[{"titulo":"…","texto":"…"}]}. En "texto" usa líneas que empiecen por "- " para las listas y **negrita** para los nombres. No añadas otros cambios. La guía completa va solo en el bloque: fuera de él basta una línea de presentación.','- In the block put a single "guia" action: {"accion":"guia","titulo":"…","enfoque":"…","secciones":[{"titulo":"…","texto":"…"}]}. In "texto" use lines starting with "- " for lists and **bold** for names. Do not add other changes. The full guide goes only in the block: outside it, one introductory line is enough.','- W bloku umieść jedną akcję "guia": {"accion":"guia","titulo":"…","enfoque":"…","secciones":[{"titulo":"…","texto":"…"}]}. W "texto" używaj linii zaczynających się od "- " dla list i **pogrubienia** dla nazw. Nie dodawaj innych zmian.'))}
   else{const q=String(AI.q||'').trim();L.push(L3('- Mi pregunta: ','- My question: ','- Moje pytanie: ')+(q||L3('(la escribo en el chat)','(I will write it in the chat)','(napiszę je w czacie)')),
     L3('- Respóndeme bien y con detalle. Si tu respuesta incluye algo que se pueda añadir al viaje, ponlo también en el bloque.','- Answer properly and in detail. If your answer includes something that can be added to the trip, also put it in the block.','- Odpowiedz porządnie i szczegółowo. Jeśli w odpowiedzi jest coś, co można dodać do podróży, umieść to też w bloku.'))}
   L.push(L3('- Responde en español, claro y breve. Sé honesto: si no sabes un dato (horario, precio), dilo.','- Answer in English, clear and short. Be honest: if you don’t know something (opening hours, prices), say so.','- Odpowiadaj po polsku, jasno i krótko. Bądź uczciwy: jeśli czegoś nie wiesz (godziny, ceny), powiedz to.'),'',
@@ -3927,12 +4097,15 @@ function aiPanel(pre){if(ed)commitEd();if(pre){if(pre.sc)AI.sc=pre.sc;if(pre.sid
   ${AI.sc==='d'?`<select class="inp aisel" data-aiday aria-label="Día">${ds.map(d=>{const s=aiStopOfDay(d);return `<option value="${d}"${d===AI.day?' selected':''}>${sd(d)}${s?' · '+esc(s.name):''}</option>`}).join('')}</select>`:''}
   <div class="aigrid">${AIACTS.map(a=>`<button class="aicard${a.k===AI.act?' on':''}" data-aiact="${a.k}" aria-pressed="${a.k===AI.act}">${ic(a.ic)}<b>${aiActT(a)}</b><small>${a.d}</small></button>`).join('')}</div>`;
   if(act&&act.k==='aficion')h+=`<div class="fld aiextra"><span>Colección</span><div class="aihobs">${[...new Set([...lfCols().filter(Boolean),...AIHOBS])].map(x=>`<button class="${norm(AI.hob)===norm(x)?'on':''}" data-aihob="${x}">${x}</button>`).join('')}</div><label class="aihobo"><span>Nueva</span><input class="inp" data-aihobt value="${esc([...lfCols(),...AIHOBS].some(x=>norm(x)===norm(AI.hob))?'':AI.hob)}" aria-label="Nueva colección" autocomplete="off"></label></div>`;
+  if(act&&act.k==='gcrea'){const S=aiScope(),xs=(S.s?S.s.exps:[]).filter(e=>e.cat!=='alojamiento'&&e.cat!=='traslado'&&(!S.d||e.date===S.d));if(AI.gexp&&!xs.some(e=>e.id===AI.gexp))AI.gexp='';
+    const fs=[...new Set(['General',...tProf().interests,'Gastronomía','Historia','Arte y museos','Fotografía','Con niños'])],fo=AI.gf&&!fs.some(x=>norm(x)===norm(AI.gf));
+    h+=`<div class="fld aiextra">${xs.length?`<span>Sobre</span><select class="inp aisel" data-aigexp aria-label="Sobre qué"><option value="">${esc(S.all?'Todo el viaje':S.d?sd(S.d)+(S.s?' · '+S.s.name:''):S.s.name)}</option>${xs.map(e=>`<option value="${e.id}"${e.id===AI.gexp?' selected':''}>${esc(expLabel(e))}</option>`).join('')}</select>`:''}<span>Con qué enfoque</span><div class="aihobs">${fs.map(x=>`<button class="${(x==='General'&&!AI.gf)||norm(AI.gf)===norm(x)?'on':''}" data-aigf="${esc(x==='General'?'':x)}">${esc(x)}</button>`).join('')}</div><label class="aihobo"><span>Otro</span><input class="inp" data-aigft value="${esc(fo?AI.gf:'')}" aria-label="Otro enfoque" autocomplete="off"></label><div class="aigprev"><small>Tu guía</small>${esc(aiGTitle())}</div></div>`}
   if(act&&act.k==='libre')h+=`<label class="fld aiextra"><span>Tu pregunta</span><textarea class="inp notes" data-aiq rows="3">${esc(AI.q)}</textarea></label>`;
   if(act&&act.k!=='guia'){
     h+=`<h3 class="aih" id="aistep2"><b>2</b>Pregunta a tu IA</h3>${PWA?askBar(true).replace('</div>\n  <details class="iap askcfg">',`<button class="act" data-aicopy>${ic('copy')}Otra IA</button></div>\n  <details class="iap askcfg">`):`<div class="aicopy"><button class="act go" data-aicopy>${ic('copy')}Copiar la consulta</button></div>`}<details class="iap"><summary class="small">Ver la consulta</summary><textarea class="inp" id="aiprompt" rows="9" readonly>${esc(aiPrompt())}</textarea></details>
     <h3 class="aih"><b>3</b>Pega aquí la respuesta</h3><button class="act go aipaste${pend?' askpaste':''}" data-aipaste>${ic('in')}Pegar respuesta${pend&&pend.ia?' · '+esc(pend.ia):''}</button>
     <details class="iap aihand"${aiResp&&!chList?' open':''}><summary class="small">Pegarla a mano</summary><textarea class="inp" id="airesp" rows="5">${esc(aiResp)}</textarea><button class="act" data-airead style="margin-top:8px">Leer respuesta</button></details>
-    <div>${aiPrev()}</div>${aiDone?`<div class="aiok">${ic('check')}<span>${pl(aiDone,'cambio añadido','cambios añadidos')}. Lo nuevo entra como idea y puedes cambiarlo o borrarlo cuando quieras.</span></div>`:''}`}
+    <div>${aiPrev()}</div>${aiDone?(act.k==='gcrea'&&GLAST&&gGet(GLAST)?`<div class="aiok">${ic('check')}<span>Guía guardada en tu Guía.</span></div><button class="act go" data-gview style="margin-top:10px">${ic('guia')}Ver la guía</button>`:`<div class="aiok">${ic('check')}<span>${pl(aiDone,'cambio añadido','cambios añadidos')}. Lo nuevo entra como idea y puedes cambiarlo o borrarlo cuando quieras.</span></div>`):''}`}
   h+=`<div class="disc">${ic('warn')}<span>Las respuestas las genera una IA externa que tú eliges. Pueden ser inexactas o estar desactualizadas: compruébalas antes de reservar o desplazarte. La consulta lleva los datos del viaje, nunca las fotos.</span></div>${profBar()}`;
   panel.innerHTML=h;panel.classList.add('open');panel.scrollTop=sc0}
 function askCtx0(){return {k:'ai',r:aiKey()}}
@@ -3946,14 +4119,15 @@ function aiCopy(){const tx=aiPrompt();askCopy(tx).then(()=>{askSave(askCtx0(),'c
 panel.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||panel.dataset.mode!=='ai')return;
   if(b.dataset.aisc){AI.sc=b.dataset.aisc;aiFix();aiKeep();chList=null;aiDone=0;return aiPanel()}
   if(b.dataset.aiact){const k=b.dataset.aiact;if(k==='guia'){const s=AI.sc==='s'?stopById(AI.sid):AI.sc==='d'?aiStopOfDay(AI.day):null;AI.act='';aiKeep();return iaPanel(s?s.id:'_trip')}
-    AI.act=AI.act===k?'':k;if(k==='dia'&&AI.sc==='t'&&aiDays().length&&AI.act){AI.sc='d';aiFix()}aiKeep();chList=null;aiDone=0;aiPanel();if(AI.act)setTimeout(()=>{const x=$(k==='aficion'||k==='libre'?'.aiextra':'#aistep2');if(x)x.scrollIntoView({block:'start',behavior:'smooth'});if(k==='libre')$('[data-aiq]')?.focus()},60);return}
+    AI.act=AI.act===k?'':k;if(k==='dia'&&AI.sc==='t'&&aiDays().length&&AI.act){AI.sc='d';aiFix()}aiKeep();chList=null;aiDone=0;aiPanel();if(AI.act)setTimeout(()=>{const x=$(k==='aficion'||k==='libre'||k==='gcrea'?'.aiextra':'#aistep2');if(x)x.scrollIntoView({block:'start',behavior:'smooth'});if(k==='libre')$('[data-aiq]')?.focus()},60);return}
+  if(b.dataset.aigf!=null){AI.gf=b.dataset.aigf;aiKeep();chList=null;return aiPanel()}
   if(b.dataset.aihob){AI.hob=norm(AI.hob)===norm(b.dataset.aihob)?'':b.dataset.aihob;aiKeep();return aiPanel()}
   if(b.hasAttribute('data-aicopy'))return aiCopy();
   if(b.hasAttribute('data-aipaste'))return aiPaste();
   if(b.hasAttribute('data-airead'))return aiRead($('#airesp')?.value||'');
   if(b.hasAttribute('data-aiapply'))return aiApply();
   if(b.hasAttribute('data-aiclear')){chList=null;aiResp='';return aiPanel()}});
-panel.addEventListener('change',e=>{const t=e.target;if(panel.dataset.mode!=='ai')return;if(t.dataset.aisid!=null){AI.sid=t.value;aiKeep();chList=null;return aiPanel()}if(t.dataset.aiday!=null){AI.day=t.value;aiKeep();chList=null;return aiPanel()}if(t.hasAttribute('data-aihobt')){AI.hob=t.value.trim().slice(0,40);aiKeep();return aiPanel()}});
+panel.addEventListener('change',e=>{const t=e.target;if(panel.dataset.mode!=='ai')return;if(t.dataset.aisid!=null){AI.sid=t.value;aiKeep();chList=null;return aiPanel()}if(t.dataset.aiday!=null){AI.day=t.value;aiKeep();chList=null;return aiPanel()}if(t.hasAttribute('data-aihobt')){AI.hob=t.value.trim().slice(0,40);aiKeep();return aiPanel()}if(t.dataset.aigexp!=null){AI.gexp=t.value;aiKeep();chList=null;return aiPanel()}if(t.hasAttribute('data-aigft')){AI.gf=t.value.trim().slice(0,60);aiKeep();chList=null;return aiPanel()}});
 panel.addEventListener('input',e=>{const t=e.target;if(panel.dataset.mode!=='ai')return;if(t.hasAttribute('data-aiq')){AI.q=t.value.slice(0,1500);aiKeep();const p=$('#aiprompt');if(p)p.value=aiPrompt()}if(t.id==='airesp')aiResp=t.value});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-aiagenda],[data-iag]');if(!b)return;e.stopPropagation();if(b.dataset.iag)return iaPanel(b.dataset.iag);aiPanel(agDay?{sc:'d',day:agDay}:{sc:'t'})},true);
 Object.assign(D,{'IA del viaje':['Trip AI','AI podróży'],'Cómo funciona':['How it works','Jak to działa'],'Elige qué quieres':['Choose what you want','Wybierz, czego chcesz'],'Pregunta a tu IA':['Ask your AI','Zapytaj swoją AI'],'Pega aquí la respuesta':['Paste the answer here','Wklej tu odpowiedź'],'Una etapa':['One stage','Jeden etap'],'Un día':['One day','Jeden dzień'],'Valora mi viaje':['Review my trip','Oceń moją podróż'],'Valora esta etapa':['Review this stage','Oceń ten etap'],'Valora este día':['Review this day','Oceń ten dzień'],'Mejora el viaje':['Improve the trip','Ulepsz podróż'],'Mejora esta etapa':['Improve this stage','Ulepsz ten etap'],'Mejora este día':['Improve this day','Ulepsz ten dzień'],'Sugiere cambios':['Suggest changes','Zaproponuj zmiany'],'Ideas para un día':['Ideas for a day','Pomysły na dzień'],'Ideas para este día':['Ideas for this day','Pomysły na ten dzień'],'Qué llevar':['What to pack','Co zabrać'],'Lista por afición':['List by hobby','Lista według pasji'],'Completar una colección':['Complete a collection','Uzupełnij kolekcję'],'Aves de Costa Rica, arte, vinos…':['Birds of Costa Rica, art, wine…','Ptaki Kostaryki, sztuka, wina…'],'Nueva colección':['New collection','Nowa kolekcja'],'Colección':['Collection','Kolekcja'],'Nueva':['New','Nowa'],'+ Nueva':['+ New','+ Nowa'],'Ahora':['Now','Teraz'],'Próximo':['Upcoming','Nadchodząca'],'Pasado':['Past','Miniona'],'Ya estás de viaje':['You are travelling now','Już podróżujesz'],'Lo estás preparando':['You are planning it','Planujesz ją'],'Para recordarlo':['To remember it','Aby ją zapamiętać'],'Viaje de ahora':['Current trip','Obecna podróż'],'Próximo viaje':['Upcoming trip','Nadchodząca podróż'],'Más detalles':['More details','Więcej szczegółów'],'Fechas exactas':['Exact dates','Dokładne daty'],'Borrar fecha':['Clear date','Wyczyść datę'],'Quitar las fechas del viaje':['Remove the trip dates','Usuń daty podróży'],'Cuándo llegas':['When you arrive','Kiedy przyjeżdżasz'],'Guía local':['Local guide','Przewodnik lokalny'],'Pregunta libre':['Free question','Dowolne pytanie'],'Opinión sincera y una nota':['Honest opinion and a score','Szczera opinia i ocena'],'Horarios, precios y huecos':['Times, prices and gaps','Godziny, ceny i luki'],'Propuestas que tú revisas':['Proposals you review','Propozycje do przejrzenia'],'Plan de mañana a noche':['Plan from morning to night','Plan od rana do wieczora'],'Equipaje y tareas antes de salir':['Packing and tasks before you go','Bagaż i zadania przed wyjazdem'],'Aves, plantas, arte… a tu lista de vida':['Birds, plants, art… to your life list','Ptaki, rośliny, sztuka… na twoją listę życia'],'Comida, palabras y costumbres':['Food, words and customs','Jedzenie, słowa i zwyczaje'],'Lo que quieras saber':['Whatever you want to know','Cokolwiek chcesz wiedzieć'],'Tu afición':['Your hobby','Twoja pasja'],'Tu pregunta':['Your question','Twoje pytanie'],'Copiar la consulta':['Copy the request','Kopiuj zapytanie'],'Otra IA':['Another AI','Inna AI'],'Otra':['Other','Inna'],'Ver la consulta':['Show the request','Pokaż zapytanie'],'Pegar respuesta':['Paste answer','Wklej odpowiedź'],'Pegarla a mano':['Paste it by hand','Wklej ręcznie'],'Elige qué añadir':['Choose what to add','Wybierz, co dodać'],'Descartar':['Discard','Odrzuć'],'Lista de vida':['Life list','Lista życia'],'Pega la respuesta aquí':['Paste the answer here','Wklej tu odpowiedź'],'Lo que has copiado no es la respuesta de la IA':['What you copied is not the AI’s answer','To, co skopiowałeś, nie jest odpowiedzią AI'],'Consulta copiada. Pégala en tu IA y vuelve con la respuesta.':['Request copied. Paste it into your AI and come back with the answer.','Zapytanie skopiowane. Wklej je do swojej AI i wróć z odpowiedzią.'],'No hay nada que añadir en esa respuesta.':['There is nothing to add in that answer.','W tej odpowiedzi nie ma nic do dodania.'],'Revisa la lista antes de añadirla: la IA puede equivocarse con especies, lugares o épocas.':['Check the list before adding it: the AI can get species, places or seasons wrong.','Sprawdź listę przed dodaniem: AI może się mylić co do gatunków, miejsc lub pór roku.'],'Las respuestas las genera una IA externa que tú eliges. Pueden ser inexactas o estar desactualizadas: compruébalas antes de reservar o desplazarte. La consulta lleva los datos del viaje, nunca las fotos.':['Answers come from an external AI of your choice. They may be inaccurate or out of date: check them before booking or travelling. The request carries the trip data, never the photos.','Odpowiedzi tworzy zewnętrzna AI, którą wybierasz. Mogą być nieścisłe lub nieaktualne: sprawdź je przed rezerwacją lub wyjazdem. Zapytanie zawiera dane podróży, nigdy zdjęcia.'],'Aves':['Birds','Ptaki'],'Plantas':['Plants','Rośliny'],'Mariposas':['Butterflies','Motyle'],'Mamíferos':['Mammals','Ssaki'],'Arte':['Art','Sztuka'],'Vinos':['Wines','Wina'],'Estrellas':['Stars','Gwiazdy'],'Etapa':['Stage','Etap'],'Elige':['Choose','Wybierz'],'qué quieres y sobre qué parte del viaje.':['what you want and which part of the trip it is about.','czego chcesz i której części podróży to dotyczy.'],'La app prepara la consulta. Ábrela en ChatGPT, Claude, Gemini u otra.':['The app prepares the request. Open it in ChatGPT, Claude, Gemini or another.','Aplikacja przygotowuje zapytanie. Otwórz je w ChatGPT, Claude, Gemini lub innej.'],'Copia lo que conteste, vuelve y elige qué añadir. Nada cambia sin tu visto bueno.':['Copy its answer, come back and choose what to add. Nothing changes without your OK.','Skopiuj odpowiedź, wróć i wybierz, co dodać. Nic się nie zmieni bez twojej zgody.']});
@@ -4019,7 +4193,7 @@ new MutationObserver(()=>requestAnimationFrame(()=>document.querySelectorAll('#p
 document.addEventListener('click',e=>{const inMenu=e.target.closest('.menu,[data-menu]');if(menu&&!inMenu&&!e.target.closest('[data-mi]')){menu=null;renderViaje();if(!e.target.isConnected)return}
   if(e.target.closest('#panel')||!e.target.isConnected)return;
   if(e.target.closest('#homeBtn'))return show('inicio');
-  if(e.target.closest('#tripBtn'))return tripsPanel();
+  if(e.target.closest('#tripBtn'))return tripMenu();
   if(e.target.closest('#budget'))return budgetPanel();
   if(e.target.closest('#pdfBtn'))return pdfPanel();
   const mapEl=e.target.closest('#tmap');
@@ -4036,7 +4210,7 @@ document.addEventListener('click',e=>{const inMenu=e.target.closest('.menu,[data
   if(t.dataset.tdone)return toggleTask(t.dataset.tdone);
   if(t.dataset.newtask!==undefined)return newTask(t.dataset.newtask);
   if(t.hasAttribute('data-ics'))return exportIcs();
-  if(t.classList.contains('tab'))return show(t.dataset.v);
+  if(t.classList.contains('tab')){if(t.dataset.v==='calendario'&&view!=='calendario'&&T){const r=range(V());agDay=r&&today>=r.a&&today<=r.b?today:null}if(t.dataset.v==='guia')GUIDE=null;return show(t.dataset.v)}
   if(t.dataset.unfold){setBox(t.dataset.unfold,true);renderViaje();const el=document.querySelector(`[data-stop="${t.dataset.unfold}"]`);if(el)el.scrollIntoView({block:'nearest'});return}
   if(t.dataset.fold){setBox(t.dataset.fold,false);renderViaje();const el=document.querySelector(`[data-stop="${t.dataset.fold}"]`);if(el&&el.getBoundingClientRect().top<0)el.scrollIntoView({block:'start'});return}
   if(t.dataset.vmode){vmode=t.dataset.vmode;placing=null;return renderViaje()}
@@ -4084,10 +4258,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(ed)cancelEd();el
 $('#undo').onclick=undo;
 $('#fab').onclick=()=>view==='diario'?dNew():addPanel();
 
-const VIEWS=['inicio','viaje','calendario','datos','tareas','diario'];
-function show(v){if(!VIEWS.includes(v))v='inicio';if(v==='viaje'&&view!=='viaje'&&T){const u=BXU();u.open=[];u.closed=[]}view=v;document.body.classList.toggle('athome',v==='inicio');if(v==='inicio'&&ed)commitEd();if(v==='inicio')closePanel();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.v===v||(v==='calendario'&&b.dataset.v==='viaje');b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});$('#fab').style.display=v==='inicio'||v==='datos'?'none':'';{const fs=$('#fab span');if(fs)fs.textContent=v==='diario'?'Escribir':'Añadir'}
+const VIEWS=['inicio','viaje','calendario','datos','tareas','guia','diario'];
+function show(v){if(!VIEWS.includes(v))v='inicio';if(TOUR&&$('#tour.intrip'))closeTour();if(v==='viaje'&&view!=='viaje'&&T){const u=BXU();u.open=[];u.closed=[]}view=v;document.body.classList.toggle('athome',v==='inicio');if(v==='inicio'&&ed)commitEd();if(v==='inicio')closePanel();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('.tab').forEach(b=>{const on=b.dataset.v===v||(v==='tareas'&&b.dataset.v==='calendario')||(v==='datos'&&b.dataset.v==='viaje');b.classList.toggle('on',on);b.setAttribute('aria-current',on?'page':'false')});$('#fab').style.display=v==='inicio'||v==='datos'||v==='guia'?'none':'';{const fs=$('#fab span');if(fs)fs.textContent=v==='diario'?'Escribir':'Añadir'}
   if(location.hash!=='#'+v)try{history.replaceState(null,'','#'+v)}catch(e){}renderView();$('#main').scrollTop=0;if(v==='calendario'){const t=$('.day.today');if(t)t.scrollIntoView({block:'start'})}if(v==='diario'){document.body.classList.toggle('dgfocus',!!dDay);const t=!dDay&&document.getElementById('pg-'+today);if(t)t.scrollIntoView({block:'center'})}else document.body.classList.remove('dgfocus')}
-function renderView(){if(view==='inicio')renderHome();if(view==='viaje')renderViaje();if(view==='calendario')renderCal();if(view==='datos')renderDatos();if(view==='tareas')renderTasks();if(view==='diario'&&!(document.activeElement&&document.activeElement.dataset.j))renderDiary()}
+function renderView(){if(view==='inicio')renderHome();if(view==='viaje')renderViaje();if(view==='calendario')renderCal();if(view==='datos')renderDatos();if(view==='tareas')renderTasks();if(view==='guia')renderGuia();if(view==='diario'&&!(document.activeElement&&document.activeElement.dataset.j))renderDiary()}
 function renderAll(){renderTop();renderView();if(PWA&&DB.cur&&!GSW.has(DB.cur))setTimeout(gSweep,2000);if(panel.dataset.mode==='view'&&panel.classList.contains('open')&&panel.dataset.vref){const sc=panel.scrollTop;openView(panel.dataset.vref,1);panel.scrollTop=sc}}
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 function start(d){let db=d&&d.trips?d:null;if(!db){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r&&r.trips&&r.trips[r.cur])db=r}catch(e){}}
