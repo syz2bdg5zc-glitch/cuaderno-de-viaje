@@ -1121,6 +1121,8 @@ body.pasado #budget .bar{display:none}
 .gchips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .glist{display:flex;flex-direction:column;gap:10px}
 .gcard{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+/* nada de una tarjeta o una guía puede ser más ancho que la pantalla */
+#guia{overflow-wrap:anywhere}.gcard>*{max-width:100%;min-width:0}.gcard:not(.jxc)>.gm{width:100%;flex-wrap:nowrap}.gcard .gtg{flex:none}.gcard .gs{min-width:0}
 .gcard.feat{background:linear-gradient(135deg,color-mix(in srgb,var(--pos) 13%,var(--card)),var(--card) 62%)}
 .gcard>b{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.15;letter-spacing:-.01em}
 .gk{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
