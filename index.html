@@ -1278,6 +1278,12 @@ details[open]>summary::after{transform:rotate(90deg)}
 .exp.offx,.sbox .exp.offx{background:none;border:0;color:var(--mut);cursor:default}.exp.offx[data-ed]{cursor:pointer}.exp.offx b{font-weight:500;text-decoration:line-through;text-decoration-thickness:1px}.exp.offx .act{flex:none;min-height:44px;padding:0 6px;border:0;background:none;color:var(--ink);font-size:14px}.exp.offx .act .i{width:16px;height:16px}
 #stmenu .sd.off{border:1.5px solid var(--mut);background:none;opacity:.6}
 
+/* v9.78: compartir un día */
+.agcard .agplay+.agplay{margin-left:0}
+.dzseg{display:flex;margin:2px 0 10px}.dzseg button{flex:1;justify-content:center}.dzth{width:max-content;margin:0 0 12px}
+.dzim{min-height:300px;display:grid;gap:12px;align-content:start}.dzim img{display:block;width:100%;border-radius:18px;border:1.5px solid var(--line)}
+.dztx{white-space:pre-line;overflow-wrap:anywhere;font-size:15px;line-height:1.4;padding:14px 16px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);-webkit-user-select:text;user-select:text}.dztx a{color:var(--pos)}
+.dzgo{display:flex;gap:8px;position:sticky;bottom:-40px;z-index:3;margin:14px -18px -40px;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line)}.dzgo .act{min-height:50px}.dzgo .go{flex:1;justify-content:center}.dzgo .act:disabled{opacity:.5}
 /* v9.77: copia de toda la app */
 .bkr{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 0;border-bottom:1px solid var(--line);font-size:16px}.bkr input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--ink)}.bkr>span{flex:1;min-width:0}.bkr b{display:block;font-weight:600;overflow-wrap:anywhere}.bkr small{color:var(--mut);font-size:13px}.bkr em{flex:none;font-style:normal;font-size:13px;color:var(--mut)}.bkr em.red{color:var(--res);font-weight:600}
 .bkw{width:100%;justify-content:center;min-height:52px;margin-top:16px}.bkw+.act{width:100%;justify-content:center;margin-top:8px}
@@ -1413,6 +1419,8 @@ const LKEY='cuaderno-lang';
 let LANG=(()=>{try{const s=localStorage.getItem(LKEY);if(['es','en','pl'].includes(s))return s}catch(e){}const n=(navigator.language||'es').toLowerCase();return n.startsWith('es')?'es':n.startsWith('pl')?'pl':'en'})();
 const LL=(en,pl)=>LANG==='en'?en:pl;
 const D={
+// v9.78: compartir un día
+'Compartir el día':['Share the day','Udostępnij dzień'],'Imagen':['Image','Obraz'],'Texto con enlaces':['Text with links','Tekst z linkami'],'Claro':['Light','Jasny'],'Oscuro':['Dark','Ciemny'],'Enviar imagen':['Send image','Wyślij obraz'],'Enviar texto':['Send text','Wyślij tekst'],'Esta noche':['Tonight','Dziś w nocy'],'No se pudo crear la imagen':['Couldn’t create the image','Nie udało się utworzyć obrazu'],
 // pestañas y cabecera
 'Viaje':['Trip','Podróż'],'Calendario':['Calendar','Kalendarz'],'Tareas':['Tasks','Zadania'],'Diario':['Journal','Dziennik'],'Presupuesto':['Budget','Budżet'],
 'Cuaderno de viaje':['Travel notebook','Notatnik podróży'],'Cuaderno nuevo':['New notebook','Nowy notatnik'],
@@ -1492,6 +1500,7 @@ const DTX={
  es:{DIA:['dom','lun','mar','mié','jue','vie','sáb'],DIAL:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MES:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],MESL:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],nf:'es-ES'}};
 const t1=s=>trCore(s);
 const PAT=[
+ [/^imagen (\d+) de (\d+)$/,m=>LL(`image ${m[1]} of ${m[2]}`,`obraz ${m[1]} z ${m[2]}`)],
  [/^(\d+ \S+) no se han podido leer y no van en la copia\.$/,m=>LL(t1(m[1])+' couldn’t be read and won’t be in the backup.','Nie udało się odczytać: '+t1(m[1])+'. Nie trafią do kopii.')],
  [/^(\d+ \S+) no venían en la copia\.$/,m=>LL(t1(m[1])+' weren’t in the backup.','W kopii zabrakło: '+t1(m[1])+'.')],
  [/^Restaurando… (\d+\/\d+)$/,m=>LL('Restoring… '+m[1],'Przywracam… '+m[1])],
@@ -3145,7 +3154,7 @@ function renderCal(){const v=V(),days=AGD=agDays(v),none=!agDates(v).length;let 
   h+=`<div class="agstrip" id="agStrip">${days.map((d,i)=>{const x=pd(d);return `<button class="ags${d===agDay?' on':''}${d===today?' td':''}${d<today&&during?' past':''}${i&&x.getDate()===1?' mo':''}" data-agto="${d}"><small>${DIA[x.getDay()]}</small><b>${x.getDate()}</b></button>`}).join('')}</div>`;
   h+=`<div class="agpager" id="agPager">${days.map(d=>{const x=pd(d),o=agInfo(v,d),past=d<today;
     const meta=past&&o.viv?[pl(o.viv,'hecho','hechos')]:[o.rows.length?pl(o.rows.length,'plan','planes'):'',o.cost?eur(o.cost):''];
-    return `<section class="agcard" data-d="${d}"><header><div class="big"><b>${agCap(DIAL[x.getDay()])+' '+x.getDate()}</b>${d===today?'<span class="aghoy">Hoy</span>':''}${(()=>{const p=v.stops.filter(q=>q.exps.some(e=>e.date===d&&(e.plan||e.done)&&e.cat!=='alojamiento')).at(-1);return p?`<button class="agplay" data-tour="day|${p.id}|${d}" aria-label="Recorrido del ${sd(d)} en el mapa">${ic('play')}</button>`:''})()}</div><div class="agsum">${o.sum?`<span>${o.sum}</span>`:''}${meta.filter(Boolean).map((m,j)=>`<span class="m">${o.sum||j?' · ':''}</span><span class="m">${m}</span>`).join('')}</div></header><div class="agbody${o.it.length?' has':''}">${(()=>{if(d!==today)return agRows(o.it,d);const pk=tasks().filter(k=>!k.done&&k.due&&k.due<=today);if(!pk.length)return agRows(o.it,d);const ids=new Set(pk.map(k=>'t|'+k.id));return `<div class="agpend"><b>Pendiente hoy</b>${pk.map(k=>`<button class="agpt" data-ed="t|${k.id}"><span class="bx"></span><span>${esc(k.t||'Tarea')}${k.due<today?` <small>${sd(k.due)}</small>`:''}</span></button>`).join('')}</div>`+agRows(o.it.filter(x=>!ids.has(x.ref)),d)})()}${o.bed?`<div class="warn">${ic('warn')}Noche sin alojamiento</div>`:''}${RVC[d]?`<button class="act rvday" data-rv="${d}">${ic('check')}Cuadrar horas · ${RVC[d]}</button>`:RVO[d]?`<button class="linkbtn rvday" data-rv="${d}">Sugerir horas</button>`:''}</div></section>`}).join('')}</div>`;
+    return `<section class="agcard" data-d="${d}"><header><div class="big"><b>${agCap(DIAL[x.getDay()])+' '+x.getDate()}</b>${d===today?'<span class="aghoy">Hoy</span>':''}${(()=>{const p=v.stops.filter(q=>q.exps.some(e=>e.date===d&&(e.plan||e.done)&&e.cat!=='alojamiento')).at(-1);return p?`<button class="agplay" data-tour="day|${p.id}|${d}" aria-label="Recorrido del ${sd(d)} en el mapa">${ic('play')}</button>`:''})()}${dzHas(v,d)?`<button class="agplay" data-dz="${d}" aria-label="Compartir el día">${ic('share')}</button>`:''}</div><div class="agsum">${o.sum?`<span>${o.sum}</span>`:''}${meta.filter(Boolean).map((m,j)=>`<span class="m">${o.sum||j?' · ':''}</span><span class="m">${m}</span>`).join('')}</div></header><div class="agbody${o.it.length?' has':''}">${(()=>{if(d!==today)return agRows(o.it,d);const pk=tasks().filter(k=>!k.done&&k.due&&k.due<=today);if(!pk.length)return agRows(o.it,d);const ids=new Set(pk.map(k=>'t|'+k.id));return `<div class="agpend"><b>Pendiente hoy</b>${pk.map(k=>`<button class="agpt" data-ed="t|${k.id}"><span class="bx"></span><span>${esc(k.t||'Tarea')}${k.due<today?` <small>${sd(k.due)}</small>`:''}</span></button>`).join('')}</div>`+agRows(o.it.filter(x=>!ids.has(x.ref)),d)})()}${o.bed?`<div class="warn">${ic('warn')}Noche sin alojamiento</div>`:''}${RVC[d]?`<button class="act rvday" data-rv="${d}">${ic('check')}Cuadrar horas · ${RVC[d]}</button>`:RVO[d]?`<button class="linkbtn rvday" data-rv="${d}">Sugerir horas</button>`:''}</div></section>`}).join('')}</div>`;
   $('#cal').innerHTML=h;agFit(true)}
 function agFit(jump){const pg=document.getElementById('agPager');if(!pg)return;const M=document.getElementById('main');if(jump)M.scrollTop=0;
   const tb=document.querySelector('.tabs'),bot=tb?tb.getBoundingClientRect().top:innerHeight;pg.style.height=Math.max(260,bot-pg.getBoundingClientRect().top-10)+'px';
@@ -4967,6 +4976,114 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rv],[data-
   if(b.hasAttribute('data-rvrec')){for(const x of RVL||[])if(x.rec&&(!RVD||x.day===RVD))RVSEL.add(x.i);return rvPanel(RVD,1)}
   if(b.hasAttribute('data-rvapply'))return rvApply();rvPanel(b.dataset.rv||null)},true);
 panel.addEventListener('change',e=>{const c=e.target.closest('[data-rvsel]');if(!c)return;const i=+c.dataset.rvsel;c.checked?RVSEL.add(i):RVSEL.delete(i);rvPanel(RVD,1)});
+/* ---------- v9.78.0: compartir un día de la Agenda ----------
+   Dos formas, que se envían por separado: imagen (canvas propio, se parte en varias si no cabe) y texto con enlaces a Google Maps.
+   No salen precios, reservas, tareas ni ideas. El inicio y el final del viaje (la casa) no llevan enlace. */
+let DZ=null;
+const DZG='https://www.google.com/maps/search/?api=1&query=',DZHAS=o=>!!o&&o.lat!=null&&o.lon!=null&&isFinite(+o.lat)&&isFinite(+o.lon);
+const dzRd=n=>String(Math.round(+n*1e5)/1e5);
+function dzUrl(o,...q){if(DZHAS(o))return DZG+dzRd(o.lat)+','+dzRd(o.lon);const t=q.map(x=>String(x||'').trim()).filter(Boolean).join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[,\s]+/g,' ').trim();return t?DZG+encodeURIComponent(t).replace(/%20/g,'+').replace(/[()'*!~]/g,c=>'%'+c.charCodeAt(0).toString(16).toUpperCase()):''}
+/* enlace del extremo de un trayecto: solo si es un sitio concreto, no el lugar entero */
+function dzEnd(s,id){if(!s||!id)return '';if(id.startsWith('p:')){const q=tPoint(id);return q?dzUrl(q,q.addr||q.name):''}const b=s.subs.find(x=>x.id===id);if(b)return dzUrl(b,b.addr||b.name,b.addr?'':s.name);const e=s.exps.find(x=>x.id===id);return e?dzUrl(e,e.addr||e.text,e.addr?'':s.name):''}
+function dzBeds(v,d){const L=[];for(const s of v.stops)for(const e of s.exps){if(e.cat!=='alojamiento'||!(e.plan||e.done))continue;
+    if(e.date&&e.date2?d>=e.date&&d<e.date2:e.date?e.date===d||(s.depart&&d>e.date&&d<s.depart):!e.date2&&s.arrive&&s.depart&&d>=s.arrive&&d<s.depart)L.push({e,s})}
+  const dated=L.filter(x=>x.e.date);return (dated.length?dated:L).slice(-1)[0]||null}
+function dzLink(e,s){const b=e.sub&&s.subs.find(x=>x.id===e.sub);if(DZHAS(e))return dzUrl(e);if(e.addr)return dzUrl(null,e.addr);if(!String(e.text||'').trim())return b?dzUrl(b,b.name,s.name):'';return dzUrl(null,e.text,b?b.name:'',s.name)}
+/* las filas del día en orden: manda la hora y lo que no la tiene va junto a su lugar */
+function dzData(v,d){const src=agItems(v,d).filter(o=>o.ref[0]!=='t'&&o.st!=='idea'),row=o=>{const id=o.ref.slice(2);let i,e=null,s,r=null;
+    if(o.ref[0]==='s')i=v.stops.findIndex(x=>x.id===id);else if(o.ref[0]==='r'){i=v.stops.findIndex(x=>x.id===id.split('>')[0]);r=v.routes[id]}else{i=v.stops.findIndex(x=>x.exps.some(y=>y.id===id));e=v.stops[i]?.exps.find(y=>y.id===id)}
+    s=v.stops[i];return {o,i,s,e,r,m:!!o.m,k:o.key??o.t??''}};
+  const all=src.map(row).filter(x=>x.s),L=all.filter(x=>x.k);
+  for(const x of all.filter(x=>!x.k).sort((a,b)=>a.i-b.i||(b.m-a.m)||(!!a.r-!!b.r))){let at=0;L.forEach((y,j)=>{if(x.m||(y.r&&!x.r)?y.i<x.i:y.i<=x.i)at=j+1});L.splice(at,0,x)}
+  const home=s=>!!endRole(s,v),names=agPlaces(v,d),out=[];let cur=null;
+  const put=s=>{if(cur!==s.key){cur=s.key;out.push({p:s.name,home:home(s),u:home(s)?'':dzUrl(s,s.name,s.country)})}};
+  const bed=dzBeds(v,d);
+  for(const x of L){put(x.s);if(x.m)continue;const {o,e,s,r}=x;let ti=o.ti,de=o.de||'',u='';
+    if(e&&e.cat==='comida'&&e.text){ti=e.text;de=[e.kind||'Comida',o.de].filter(Boolean).join(' · ')}
+    if(e&&e.cat==='traslado')u=home(s)?'':dzEnd(s,e.to);else if(r){const n=v.stops[x.i+1];u=n&&!home(n)?dzEnd(n,r.toSub):''}else if(e)u=o.ic==='out'||(bed&&bed.e===e)?'':dzLink(e,s);
+    out.push({t:o.t||'',t2:o.t2||'',ic:o.ic,ti,de,u,e,mode:r?r.mode:e&&e.cat==='traslado'?e.kind:''})}
+  if(!out.length)for(const s of names)put(s);
+  const P=out.filter(x=>x.p),pn=P.length?P.map(x=>x.p):names.map(s=>s.name);
+  const days=agDays(v),n=days.indexOf(d)+1;
+  return {d,rows:out.filter(x=>!x.p).length,list:out,places:P,pl:pn.length>1?(pn[0]===pn.at(-1)?pn[0]:pn[0]+' → '+pn.at(-1)):pn[0]||'',bed:bed?{ti:bed.e.text||bed.e.kind||'Alojamiento',u:dzLink(bed.e,bed.s)}:null,n,N:days.length}}
+const dzHas=(v,d)=>{const D=dzData(v,d);return !!(D.rows||D.places.length||D.bed)};
+const dzCount=D=>D.N>1?tr(`día ${D.n} de ${D.N}`):'';
+
+/* texto */
+const DZM={'Avión':'✈️','Tren':'🚆','Autobús':'🚌','Coche':'🚗','Taxi':'🚕','Barco':'⛴️','A pie':'🚶','Bicicleta':'🚲','Metro':'🚇','Tranvía':'🚊'},DZK={Desayuno:'☕',Comida:'🍽️',Merienda:'🍰',Cena:'🍷',Picoteo:'🥨'};
+const DZW=[[/\b(playa|beach|cala)\b/,'🏖️'],[/\b(volcan|volcano|wulkan)\b/,'🌋'],[/\b(catarata|cascada|waterfall|wodospad)/,'💦'],[/\b(atardecer|puesta de sol|sunset|amanecer|sunrise|mirador|viewpoint|zachod slonca)\b/,'🌅'],[/\b(museo|museum|muzeum|galeria|gallery)\b/,'🖼️'],[/\b(castillo|palacio|castle|palace|zamek|palac)\b/,'🏰'],[/\b(iglesia|catedral|basilica|church|cathedral|kosciol|katedra)\b/,'⛪'],[/\b(parque|jardin|jardines|bosque|selva|park|garden|ogrod)\b/,'🌳'],[/\b(mercado|mercadillo|market|targ|compras|shopping)\b/,'🛍️'],[/\b(libreria|livraria|biblioteca|bookshop|library)\b/,'📚'],[/\b(cata|vino|vinos|bodega|wine)\b/,'🍷'],[/\b(barco|crucero|kayak|boat|cruise)\b/,'🛶'],[/\b(ruta|senderismo|caminata|hike|hiking|trekking)\b/,'🥾'],[/\b(puente|bridge)\b/,'🌉'],[/\b(concierto|fado|musica|concert|music)\b/,'🎶'],[/\b(coche|car)\b/,'🚗']];
+function dzEmoji(x){if(x.ic==='in')return '🔑';if(x.ic==='out')return '🧳';if(x.mode)return DZM[x.mode]||'🧭';const e=x.e;if(!e)return '🧭';if(e.cat==='alojamiento')return '🔑';if(e.cat==='comida')return DZK[e.kind]||'🍽️';
+  const w=String(e.text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();for(const [re,m] of DZW)if(re.test(w)&&!(m==='🍷'&&e.cat==='espectaculo'))return m;return e.cat==='espectaculo'?'🎭':e.cat==='visita'?(e.kind==='Guiada'?'🚶':'🏛️'):'⭐'}
+const dz1=s=>String(tr(s)||'').replace(/\s+/g,' ').trim();
+function dzText(D){const b=s=>`*${dz1(s).replace(/\*/g,'')}*`,G=[[`🗓️ ${b(longD(D.d))}`,`🧭 ${dz1(T.name)}${D.N>1?' · '+dzCount(D):''}`]];
+  for(const x of D.list){if(x.p){G.push([`${x.home?'🏠':'📍'} ${b(x.p)}`,x.u]);continue}
+    const t=x.t?`*${x.t}${x.t2?'–'+x.t2.replace('≈ ','≈'):''}* `:'';G.push([`${dzEmoji(x)} ${t}${dz1(x.ti)}`,x.de&&!(x.e&&x.e.cat==='comida'&&x.de===(x.e.kind||'Comida'))?dz1(x.de):'',x.u])}
+  if(D.bed)G.push([`🌙 ${b('Esta noche')} ${dz1(D.bed.ti)}`,D.bed.u]);
+  return G.map(g=>g.filter(Boolean).join('\n')).join('\n\n')}
+const dzPrev=t=>esc(t).replace(/https:\/\/www\.google\.com\/maps\/\S+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`).replace(/\*([^*\n]+)\*/g,'<b>$1</b>');
+
+/* imagen: medidas en una rejilla de 540 puntos, dibujada al doble */
+const DZC={l:{ink:'#1b1d22',mut:'#655e51',line:'#e1dbcd',card:'#ffffff',cov:'#efe9dc',pos:'#3e6fa8',dash:'#b9ae97'},d:{ink:'#ece8df',mut:'#aaa497',line:'#2f323b',card:'#15171b',cov:'#22262e',pos:'#82a9d9',dash:'#565c69'}};
+const dzF=(w,s)=>`${w} ${s}px Outfit, system-ui, sans-serif`,dzY=s=>`400 ${s}px 'Young Serif', Newsreader, Georgia, serif`;
+async function dzIcon(n,c){const y=document.getElementById('i-'+n);if(!y)return null;const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${y.innerHTML}</svg>`);try{await im.decode();return im}catch(e){return null}}
+async function dzDraw(D,dark){const C=DZC[dark?'d':'l'],W=540,MAX=960,MIN=D.rows>2?675:0;
+  try{await Promise.all(['400 30px "Young Serif"','400 30px Outfit','500 30px Outfit','600 30px Outfit','700 30px Outfit'].map(f=>document.fonts.load(f,'Añó→')))}catch(e){}
+  const I={};for(const n of new Set(['pin','alojamiento',...D.list.filter(x=>x.ic).map(x=>x.ic)]))I[n]=await dzIcon(n,C.pos);
+  const m=document.createElement('canvas').getContext('2d');
+  const wrap=(t,f,w,max)=>{m.font=f;let l=wrapT(m,t,w).map(q=>fitT(m,q,w));if(l.length>max){l.length=max;l[max-1]=fitT(m,l[max-1]+'…',w)}return l};
+  const x0=pd(D.d),es=LANG==='es',big=agCap(DIAL[x0.getDay()])+' '+x0.getDate(),mon=(es?'de ':'')+MESL[x0.getMonth()],plL=D.pl?wrap(D.pl,dzF(600,24),410,2):[],HH=180+plL.length*30+(plL.length?16:0);
+  const R=D.list.map(x=>{if(x.p)return D.places.length>1?{p:wrap(x.p,dzY(25),480,2)}:null;const ti=wrap(x.ti,dzF(500,23),366,3),de=x.de?wrap(x.de,dzF(400,18),366,2):[];return {x,ti,de}}).filter(Boolean);
+  const rh=r=>r.p?18+r.p.length*30:26+Math.max(r.ti.length*28+r.de.length*24,x2(r)?52:28);function x2(r){return r.x&&r.x.t2}
+  const bedL=D.bed?wrap(D.bed.ti,dzF(600,23),390,2):[],BH=D.bed?28+42+bedL.length*28:0,LH=46,sum=a=>a.reduce((n,r)=>n+rh(r),0);
+  const cut=(cap,capL)=>{const P=[[]];let head=null;for(let i=0;i<R.length;i++){const r=R[i],c=P.at(-1),need=sum(c)+rh(r)+(r.p&&R[i+1]?rh(R[i+1]):0);if(c.some(q=>!q.p)&&need>cap){P.push(head&&!r.p?[{p:head.p}]:[])}P.at(-1).push(r);if(r.p)head=r}
+    if(sum(P.at(-1))>capL)return null;return P};
+  let pages=sum(R)<=MAX-HH-26-BH?[R]:null;
+  if(!pages){const cap=MAX-HH-26-LH,capL=cap-BH;let n=99;for(let c=cap;c>=160;c-=10){const P=cut(c,capL);if(P&&P.length<=n){n=P.length;pages=P}else if(P)break}
+    if(!pages)pages=[...(cut(cap,1e9)||[R])]}
+  const N=pages.length;return pages.map((L,pi)=>{const last=pi===N-1,foot=(last?BH:0)+(N>1?LH:0),body=sum(L)+26,H=Math.max(MIN,HH+body+foot);
+    const c=document.createElement('canvas');c.width=W*2;c.height=Math.round(H*2);const x=c.getContext('2d');x.scale(2,2);x.textBaseline='alphabetic';
+    x.fillStyle=C.card;x.fillRect(0,0,W,H);x.fillStyle=C.cov;x.fillRect(0,0,W,HH);x.fillStyle='#e9b949';x.fillRect(W-39,0,13,HH);x.fillStyle='rgba(0,0,0,.12)';x.fillRect(W-39,0,2,HH);
+    x.font=dzF(500,18);const top=[T.name,D.N>1?dzCount(D):''].filter(Boolean),cw=top[1]?x.measureText(' · '+top[1]).width:0,nm=fitT(x,top[0],440-cw),tw=x.measureText(nm).width+cw;
+    if(tw<300){x.save();x.strokeStyle=C.dash;x.globalAlpha=.75;x.lineWidth=2;x.lineCap='round';x.setLineDash([3,6]);x.translate(326,6);x.scale(.85,.85);x.beginPath();x.moveTo(4,34);x.bezierCurveTo(40,-6,76,58,112,30);x.bezierCurveTo(148,2,168,8,196,60);x.stroke();x.restore()}
+    x.fillStyle=C.mut;x.fillText(nm+(top[1]?' · '+top[1]:''),30,44);
+    x.fillStyle=C.ink;let fs=58;x.font=dzY(fs);while(fs>38&&x.measureText(big).width>440)x.font=dzY(--fs);x.fillText(big,30,110);x.font=dzY(25);x.fillText(mon,30,146);
+    let y=188;x.fillStyle=C.pos;if(plL.length&&I.pin)x.drawImage(I.pin,27,y-22,27,27);x.font=dzF(600,24);for(const l of plL){x.fillText(l,61,y);y+=30}
+    const gap=L.length?Math.min(26,(H-HH-body-foot)/(L.length+1)):0;y=HH+13+gap;let prev=null;
+    for(const r of L){if(r.p){x.fillStyle=C.ink;x.font=dzY(25);r.p.forEach((l,j)=>x.fillText(l,30,y+34+j*30));y+=rh(r)+gap;prev=null;continue}
+      if(prev){x.fillStyle=C.line;x.fillRect(30,y-gap/2,W-60,1.5)}const b=y+13+21;x.fillStyle=C.ink;x.font=dzF(700,23);if(r.x.t)x.fillText(r.x.t,30,b);
+      if(r.x.t2){x.fillStyle=C.mut;let q=18;const t2=r.x.t2.replace('≈ ','≈').replace(/ \((\+\d+)\)/,' $1');x.font=dzF(400,q);while(q>14&&x.measureText(t2).width>76)x.font=dzF(400,--q);x.fillText(t2,30,b+25)}
+      if(I[r.x.ic])x.drawImage(I[r.x.ic],113,b-21,27,27);x.fillStyle=C.ink;x.font=dzF(500,23);let q=b;for(const l of r.ti){x.fillText(l,156,q);q+=28}x.fillStyle=C.mut;x.font=dzF(400,18);q-=3;for(const l of r.de){x.fillText(l,156,q);q+=24}
+      y+=rh(r)+gap;prev=r}
+    if(last&&D.bed){const h=BH-28,by=H-28-h-(N>1?LH-14:0);x.fillStyle=C.cov;rrect(x,30,by,W-60,h,20);x.fill();if(I.alojamiento)x.drawImage(I.alojamiento,50,by+h/2-17,34,34);x.fillStyle=C.mut;x.font=dzF(400,18);x.fillText('Esta noche',100,by+27);x.fillStyle=C.ink;x.font=dzF(600,23);bedL.forEach((l,j)=>x.fillText(l,100,by+54+j*28))}
+    if(N>1){x.fillStyle=C.mut;x.font=dzF(600,19);x.textAlign='right';x.fillText(tr(`imagen ${pi+1} de ${N}`),W-30,H-24);x.textAlign='left'}
+    return c})}
+
+/* panel */
+const dzDarkNow=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+function dzOpen(d){if(ed)commitEd();DZ={d,k:DZ?.k||'img',dark:dzDarkNow(),b:null,u:[],D:dzData(V(),d)};dzPanel()}
+function dzFree(){if(DZ)for(const u of DZ.u)URL.revokeObjectURL(u)}
+function dzPanel(){const Z=DZ;if(!Z)return;panel.dataset.mode='dz';const img=Z.k==='img';
+  panel.innerHTML=`<div class="ph"><b style="font-size:20px">Compartir el día</b><button class="ibtn" data-close aria-label="Cerrar">${ic('x')}</button></div>
+  <div class="seg2 seg3 dzseg">${[['img','Imagen'],['txt','Texto con enlaces']].map(([k,l])=>`<button data-dzk="${k}" class="${Z.k===k?'on':''}" aria-pressed="${Z.k===k}">${l}</button>`).join('')}</div>
+  ${img?`<div class="seg2 seg3 dzth">${[['','Claro'],['1','Oscuro']].map(([k,l])=>`<button data-dzth="${k}" class="${!!k===Z.dark?'on':''}" aria-pressed="${!!k===Z.dark}">${l}</button>`).join('')}</div><div class="dzim" id="dzim" aria-busy="true"></div>`:`<div class="dztx" id="dztx" data-notr>${dzPrev(dzText(Z.D))}</div>`}
+  <div class="dzgo"><button class="act go" data-dzgo${img?' disabled':''}>${ic('share')}${img?'Enviar imagen':'Enviar texto'}</button>${img?`<button class="act" data-dzdl disabled>Descargar</button>`:`<button class="act" data-dzcp>${ic('copy')}Copiar</button>`}</div>`;
+  panel.classList.add('open');panel.scrollTop=0;if(img)dzRender()}
+async function dzRender(){const Z=DZ,dark=Z.dark;Z.b=null;let b=null;try{const cs=await dzDraw(Z.D,dark);b=await Promise.all(cs.map(c=>new Promise((r,j)=>c.toBlob(q=>q?r(q):j(),'image/jpeg',.92))))}catch(e){}
+  if(DZ!==Z||Z.dark!==dark||Z.k!=='img'||panel.dataset.mode!=='dz')return;const box=$('#dzim');if(!box)return;if(!b)return toast('No se pudo crear la imagen');
+  dzFree();Z.b=b;Z.u=b.map(q=>URL.createObjectURL(q));box.innerHTML=Z.u.map((u,i)=>`<img src="${u}" alt="${esc(longD(Z.d))}${b.length>1?` · ${i+1}/${b.length}`:''}">`).join('');box.removeAttribute('aria-busy');
+  panel.querySelectorAll('[data-dzgo],[data-dzdl]').forEach(q=>q.disabled=false)}
+const dzName=(i,n)=>`${slug(T.name)}-${DZ.d}${n>1?'-'+(i+1):''}.jpg`;
+async function dzDl(){const b=DZ&&DZ.b;if(!b)return;for(let i=0;i<b.length;i++)await shSave1(dzName(i,b.length),b[i])}
+function dzCopy(){askCopy(dzText(DZ.D)).then(()=>toast('Copiado')).catch(()=>{const n=$('#dztx');if(n){const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r)}toast('Selecciona el texto y cópialo')})}
+async function dzGo(){const Z=DZ;if(!Z)return;
+  if(Z.k==='txt'){if(!navigator.share)return dzCopy();try{await navigator.share({text:dzText(Z.D)})}catch(e){if(e&&e.name==='AbortError')return;dzCopy()}return}
+  if(!Z.b)return;const fs=Z.b.map((q,i)=>new File([q],dzName(i,Z.b.length),{type:'image/jpeg'}));
+  try{if(navigator.canShare&&navigator.canShare({files:fs})){await navigator.share({files:fs});return}}catch(e){if(e&&e.name==='AbortError')return}
+  dzDl()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dz],[data-dzk],[data-dzth],[data-dzgo],[data-dzdl],[data-dzcp]');if(!b)return;e.stopPropagation();const D=b.dataset;
+  if(D.dz)return dzOpen(D.dz);if(!DZ)return;if(D.dzk){if(DZ.k!==D.dzk){DZ.k=D.dzk;dzPanel()}return}if(D.dzth!=null){const k=!!D.dzth;if(DZ.dark!==k){DZ.dark=k;dzPanel()}return}
+  if(D.dzgo!=null)return dzGo();if(D.dzdl!=null)return dzDl();if(D.dzcp!=null)return dzCopy()},true);
+
 /* ---------- v9.77.0: copia de toda la app ----------
    Un solo archivo JSON con DB entera (viajes, perfil, lista de vida, puntos frecuentes), los ajustes y cada foto una sola vez.
    Va por líneas: la primera lleva todo menos las fotos y después hay una foto por línea, así se escribe y se lee por trozos sin tener todas las fotos en memoria. */
