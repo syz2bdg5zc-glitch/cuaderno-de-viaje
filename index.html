@@ -1278,6 +1278,8 @@ details[open]>summary::after{transform:rotate(90deg)}
 .exp.offx,.sbox .exp.offx{background:none;border:0;color:var(--mut);cursor:default}.exp.offx[data-ed]{cursor:pointer}.exp.offx b{font-weight:500;text-decoration:line-through;text-decoration-thickness:1px}.exp.offx .act{flex:none;min-height:44px;padding:0 6px;border:0;background:none;color:var(--ink);font-size:14px}.exp.offx .act .i{width:16px;height:16px}
 #stmenu .sd.off{border:1.5px solid var(--mut);background:none;opacity:.6}
 
+/* v9.79: compartir una guía en PDF */
+.gzim{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:240px;align-content:start}.gzim img{display:block;width:100%;border:1.5px solid var(--line);border-radius:8px;background:#fdfbf7}.gzst{margin:10px 0 0}.gtop .act{white-space:nowrap}@media(max-width:374px){.gtop .act:has(+[data-gz]){font-size:0;gap:0}}
 /* v9.78: compartir un día */
 .agcard .agplay+.agplay{margin-left:0}
 .dzseg{display:flex;margin:2px 0 10px}.dzseg button{flex:1;justify-content:center}.dzth{width:max-content;margin:0 0 12px}
@@ -4456,7 +4458,7 @@ const gBody=g=>g.secs.map(x=>(x.t?'## '+x.t+'\n':'')+x.x).join('\n\n');
 function renderGuia(){const el=$('#guia');if(!el||!T)return;const L=gList();const g=GUIDE&&gGet(GUIDE);if(GUIDE&&!g)GUIDE=null;
   if(g&&g.game)return renderGame(el,g);
   if(g){const toc=g.secs.filter(x=>x.t).length>1?`<div class="gtoc">${g.secs.map((x,i)=>x.t?`<button data-gto="${i}">${esc(x.t)}</button>`:'').join('')}</div>`:'';
-    el.innerHTML=`<div class="gtop"><button class="ibtn" data-gback aria-label="${GFROM?'Volver a la etapa':'Volver a la Guía'}"><svg class="i" style="transform:rotate(-90deg)"><use href="#i-up"/></svg></button><span class="trsp"></span>${g.ai?`<button class="act" data-gregen>${ic('undo')}Regenerar</button>`:''}<button class="ibtn" data-gedit aria-label="Editar">${ic('pen')}</button><button class="ibtn" data-gdel aria-label="Eliminar">${ic('trash')}</button></div>
+    el.innerHTML=`<div class="gtop"><button class="ibtn" data-gback aria-label="${GFROM?'Volver a la etapa':'Volver a la Guía'}"><svg class="i" style="transform:rotate(-90deg)"><use href="#i-up"/></svg></button><span class="trsp"></span>${g.ai?`<button class="act" data-gregen>${ic('undo')}Regenerar</button>`:''}<button class="ibtn" data-gz="${g.id}" aria-label="Compartir en PDF">${ic('share')}</button><button class="ibtn" data-gedit aria-label="Editar">${ic('pen')}</button><button class="ibtn" data-gdel aria-label="Eliminar">${ic('trash')}</button></div>
     <article class="gread">${(k=>k?`<div class="gk">${ic(gIcC(g))}${k}</div>`:'')([gStops(g).length&&(g.sc==='s'||g.sc==='t')?'':esc(g.sc==='s'?tr('Todo el viaje'):gLab(g)),g.foc?esc(g.foc):''].filter(Boolean).join(' · '))}<h1>${esc(g.t)}</h1><div class="gm"><span class="gtg${g.ai?' ia':''}">${g.ai?ic('spark')+'IA':ic('pen')+'Tuya'}</span>${g.at?sd(g.at):''}</div>${gLinks(g)}${toc}${g.secs.map((x,i)=>`${x.t?`<h3 id="gs-${i}">${esc(x.t)}</h3>`:''}${gMd(x.x)}`).join('')}</article>`;return}
   const leg=[TRIPO,...aiUniq()].filter(o=>gCount(o.guide));
   const grp=[];const gKs=x=>{const S=gStops(x);return S.length?S.map(s=>[s.key||s.id,s.name]):[['t','Viaje']]};for(const x of L)for(const [k,l] of gKs(x))if(!grp.some(q=>q.k===k))grp.push({k,l});
@@ -4504,7 +4506,7 @@ panel.addEventListener('click',e=>{const b=e.target.closest('[data-gsave]');if(b
 Object.assign(D,{'Añadir aquí':['Add here','Dodaj tutaj'],'Dormir':['Sleep','Nocleg'],'Visita':['Visit','Zwiedzanie'],'Otro':['Other','Inne'],'Un lugar nuevo':['A new place','Nowe miejsce'],'No, es la siguiente parada':['No, it’s the next stop','Nie, to następny przystanek'],'Abrir':['Open','Otwórz'],'Subir':['Move up','W górę'],'Bajar':['Move down','W dół'],'Sin día':['No day','Bez dnia'],'Zonas':['Areas','Strefy'],'Sigue':['Continues','Dalej'],'De camino':['On the way','Po drodze'],'Ahora no tiene día':['It has no day now','Teraz bez dnia'],'Dentro de':['Inside','W'],'lugar dentro':['place inside','miejsce w środku'],'lugares dentro':['places inside','miejsca w środku'],'Un traslado interno no sale de su lugar':['An internal transfer stays in its place','Przejazd wewnętrzny zostaje w swoim miejscu']});
 PAT.unshift([/^Sí, dentro de (.+)$/,m=>LL('Yes, inside '+m[1],'Tak, w: '+m[1])],[/^¿Está dentro de (.+)\?$/,m=>LL(`Is it inside ${m[1]}?`,`Czy to w: ${m[1]}?`)],[/^Poner dentro de (.+)$/,m=>LL('Put inside '+m[1],'Umieść w: '+m[1])],[/^Sacar de (.+)$/,m=>LL('Take out of '+m[1],'Wyjmij z: '+m[1])],[/^Ahora está en (.+)$/,m=>LL('Now in '+m[1],'Teraz w: '+m[1])],[/^Ahora es el (.+)$/,m=>LL('Now on '+t1(m[1]),'Teraz: '+t1(m[1]))],[/^De camino a (.+)$/,m=>LL('On the way to '+m[1],'W drodze do: '+m[1])],[/^después de «(.+)»$/,m=>LL('after “'+m[1]+'”','po „'+m[1]+'”')],[/^· no cuadra con las (.+)$/,m=>LL('· doesn’t fit with '+m[1],'· nie pasuje do '+m[1])],[/^Se solapa (.+) con lo anterior$/,m=>LL(`Overlaps the previous one by ${m[1]}`,`Nakłada się na poprzednie o ${m[1]}`)],[/^Muy justo: (.+) (a pie|en coche) desde lo anterior$/,m=>LL(`Very tight: ${m[1]} ${m[2]==='a pie'?'on foot':'by car'} from the previous one`,`Bardzo mało czasu: ${m[1]} ${m[2]==='a pie'?'pieszo':'autem'} od poprzedniego`)],[/^(\d+) (?:plan|planes) sin día$/,m=>LL(m[1]+(m[1]==='1'?' plan':' plans')+' with no day',m[1]+' bez dnia')],[/^(Entrada|Salida) · (.+)$/,m=>LL((m[1]==='Entrada'?'Check-in':'Check-out')+' · '+m[2],(m[1]==='Entrada'?'Zameldowanie':'Wymeldowanie')+' · '+m[2])],[/^desde (.+)$/,m=>LL('from '+t1(m[1]),'z: '+t1(m[1]))]);
 Object.assign(D,{'Guías':['Guides','Przewodniki'],'Conectar una guía':['Connect a guide','Połącz przewodnik'],'Cambiar guías conectadas':['Change connected guides','Zmień połączone przewodniki'],'Conectar con etapas':['Connect to stages','Połącz z etapami'],'Cambiar etapas':['Change stages','Zmień etapy'],'Etapas de esta guía':['Stages of this guide','Etapy tego przewodnika'],'Guías de esta etapa':['Guides for this stage','Przewodniki tego etapu'],'Crear una guía para esta etapa':['Create a guide for this stage','Utwórz przewodnik dla tego etapu'],'Aún no hay guías en este viaje.':['No guides in this trip yet.','W tej podróży nie ma jeszcze przewodników.'],'Este viaje aún no tiene etapas.':['This trip has no stages yet.','Ta podróż nie ma jeszcze etapów.'],'Conexiones guardadas. Puedes deshacerlo.':['Connections saved. You can undo it.','Połączenia zapisane. Możesz to cofnąć.'],'Volver a la etapa':['Back to the stage','Wróć do etapu']});
-Object.assign(D,{'Guía':['Guide','Przewodnik'],'Agenda':['Agenda','Plan dnia'],'Crear una guía':['Create a guide','Utwórz przewodnik'],'Escribir':['Write','Napisz'],'Todas':['All','Wszystkie'],'Consejos guardados':['Saved tips','Zapisane wskazówki'],'Regenerar':['Regenerate','Wygeneruj ponownie'],'Nueva guía':['New guide','Nowy przewodnik'],'Editar la guía':['Edit guide','Edytuj przewodnik'],'Título':['Title','Tytuł'],'Sobre':['About','O czym'],'Texto':['Text','Tekst'],'Tuya':['Yours','Twój'],'Con qué enfoque':['Focus','Z jakim naciskiem'],'Tu guía':['Your guide','Twój przewodnik'],'A tu medida, para tu Guía':['Made for you, for your Guide','Na miarę, do Twojego przewodnika'],'Ver la guía':['See the guide','Zobacz przewodnik'],'Datos y gastos':['Data and spending','Dane i wydatki'],'Ajustes del viaje':['Trip settings','Ustawienia podróży'],'Planes':['Plans','Plany'],'Pendiente hoy':['Due today','Na dziś'],'Etapas':['Stages','Etapy'],'Guía guardada':['Guide saved','Przewodnik zapisany'],'Guía guardada en tu Guía.':['Guide saved in your Guide.','Przewodnik zapisany.']});
+Object.assign(D,{'Guía':['Guide','Przewodnik'],'Agenda':['Agenda','Plan dnia'],'Crear una guía':['Create a guide','Utwórz przewodnik'],'Escribir':['Write','Napisz'],'Todas':['All','Wszystkie'],'Consejos guardados':['Saved tips','Zapisane wskazówki'],'Regenerar':['Regenerate','Od nowa'],'Nueva guía':['New guide','Nowy przewodnik'],'Editar la guía':['Edit guide','Edytuj przewodnik'],'Título':['Title','Tytuł'],'Sobre':['About','O czym'],'Texto':['Text','Tekst'],'Tuya':['Yours','Twój'],'Con qué enfoque':['Focus','Z jakim naciskiem'],'Tu guía':['Your guide','Twój przewodnik'],'A tu medida, para tu Guía':['Made for you, for your Guide','Na miarę, do Twojego przewodnika'],'Ver la guía':['See the guide','Zobacz przewodnik'],'Datos y gastos':['Data and spending','Dane i wydatki'],'Ajustes del viaje':['Trip settings','Ustawienia podróży'],'Planes':['Plans','Plany'],'Pendiente hoy':['Due today','Na dziś'],'Etapas':['Stages','Etapy'],'Guía guardada':['Guide saved','Przewodnik zapisany'],'Guía guardada en tu Guía.':['Guide saved in your Guide.','Przewodnik zapisany.']});
 /* ---------- juegos para niños en la Guía (v9.71.0; temática y nº de preguntas, v9.73.0) ----------
    Un juego es una guía más de T.guides con g.game={age,tema,quiz:[{q,o,a,w}],ans:[índice elegido],retos:[{t,h,done,ph}],pass,art,st:{idLugar:dibujo}}.
    Se crea con «Crear una guía» y el enfoque «Con niños». Las fotos de los retos son momentos del Diario (r.ph = id del momento).
@@ -5083,6 +5085,56 @@ async function dzGo(){const Z=DZ;if(!Z)return;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dz],[data-dzk],[data-dzth],[data-dzgo],[data-dzdl],[data-dzcp]');if(!b)return;e.stopPropagation();const D=b.dataset;
   if(D.dz)return dzOpen(D.dz);if(!DZ)return;if(D.dzk){if(DZ.k!==D.dzk){DZ.k=D.dzk;dzPanel()}return}if(D.dzth!=null){const k=!!D.dzth;if(DZ.dark!==k){DZ.dark=k;dzPanel()}return}
   if(D.dzgo!=null)return dzGo();if(D.dzdl!=null)return dzDl();if(D.dzcp!=null)return dzCopy()},true);
+
+/* ---------- v9.79.0: compartir una guía en PDF ----------
+   gzLay reparte el texto en páginas sin pintarlo y gzPage pinta cada una justo cuando pdfFromCanvases la pide: así solo hay un lienzo en memoria.
+   El PDF se prepara al abrir el panel, porque Safari exige compartir en el mismo toque. Los juegos no llevan este botón. */
+Object.assign(D,{'Compartir la guía':['Share the guide','Udostępnij przewodnik'],'Enviar PDF':['Send PDF','Wyślij PDF']});
+let GZ=null;
+/* líneas de trozos {t,b}: respeta **negrita** y parte lo que no cabe, como un enlace largo */
+function gzWrap(x,text,size,w){const F=b=>FF(b?700:400,size),W=(t,b)=>{x.font=F(b);return x.measureText(t).width},out=[],sp=W(' ',false);
+  for(const para of String(text).split('\n')){let line=[],lw=0;const words=[[]];
+    para.trim().split(/(\*\*[^*]+\*\*)/).forEach(q=>{const b=/^\*\*[^*]+\*\*$/.test(q);(b?q.slice(2,-2):q).split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))words.push([]);else words.at(-1).push({t,b})})});
+    const flush=()=>{if(line.length)out.push(line);line=[];lw=0};
+    for(const wd of words){if(!wd.length)continue;let ww=wd.reduce((a,q)=>a+W(q.t,q.b),0);if(line.length&&lw+sp+ww>w)flush();if(line.length)lw+=sp;
+      for(const q of wd){let cur='',cx=lw;for(const ch of ww>w?[...q.t]:[q.t]){if(cur&&cx+W(cur+ch,q.b)>w){line.push({t:cur,b:q.b,x:cx});flush();cx=0;cur=''}cur+=ch}line.push({t:cur,b:q.b,x:cx});lw=cx+W(cur,q.b)}}
+    flush()}
+  return out}
+function gzLay(g){const x=document.createElement('canvas').getContext('2d'),CW=PW-2*PM,BOT=PH-PM-50,P=[[]];let y=PM;
+  const put=(h,f)=>{if(y+h>BOT){P.push([]);y=PM}const Y=y;P.at(-1).push(c=>f(c,Y));y+=h};
+  const L=gLabC(g),all=(g.sc==='t'&&!gStops(g).length),kick=[all?T.name:tr(L),g.foc?tr(g.foc):''].filter(Boolean).join(' · '),icn=gIcC(g);
+  put(58,(c,Y)=>{drawIc(c,icn,PM,Y,34,PC.red);c.font=FF(600,28);c.fillStyle=PC.red;c.fillText(fitT(c,kick,CW-50),PM+48,Y+27)});
+  x.font=FS(500,76);for(const l of wrapT(x,g.t,CW))put(84,(c,Y)=>{c.font=FS(500,76);c.fillStyle=PC.ink;c.fillText(l,PM,Y+64)});
+  put(40,(c,Y)=>{c.fillStyle=PC.yel;c.fillRect(PM,Y+16,150,7)});
+  if(g.ai)put(46,(c,Y)=>{c.font='italic '+FF(400,24);c.fillStyle=PC.mut;c.fillText(tr('Sugerido por IA · por verificar'),PM,Y+26)});
+  const lines=(R,ind,first)=>R.forEach((l,i)=>put(43,(c,Y)=>{if(!i&&first)first(c,Y);c.fillStyle=PC.ink;for(const q of l){c.font=FF(q.b?700:400,28);c.fillText(q.t,PM+ind+q.x,Y+30)}}));
+  for(const s of g.secs){if(s.t){x.font=FS(500,46);const H=wrapT(x,s.t,CW);if(y>PM)y+=34;if(y+H.length*54+110>BOT){P.push([]);y=PM}
+      for(const l of H)put(54,(c,Y)=>{c.font=FS(500,46);c.fillStyle=PC.ink;c.fillText(l,PM,Y+40)});y+=8}
+    let p=[];const fp=()=>{if(p.length){lines(gzWrap(x,p.join('\n'),28,CW),0);y+=14;p=[]}};
+    for(const raw of s.x.split('\n')){const l=raw.trim(),m=l.match(/^(?:[-•*]|\d+[.)])\s+(.*)$/);
+      if(m){fp();lines(gzWrap(x,m[1],28,CW-36),36,(c,Y)=>{c.fillStyle=PC.red;c.beginPath();c.arc(PM+9,Y+21,5,0,7);c.fill()});y+=8}else if(!l)fp();else p.push(l)}
+    fp()}
+  return P}
+function gzPage(P,i,foot){const {c,x}=newPage();for(const f of P[i])f(x);x.font=FF(500,22);x.fillStyle=PC.mut;x.textAlign='right';const n=`${i+1} / ${P.length}`;x.fillText(n,PW-PM,PH-48);const w=x.measureText(n).width;x.textAlign='left';x.fillText(fitT(x,foot,PW-2*PM-w-40),PM,PH-48);return c}
+async function gzMake(g){try{await Promise.all(['400 28px Outfit','500 28px Outfit','600 28px Outfit','700 28px Outfit','italic 400 24px Outfit','500 76px Newsreader'].map(f=>document.fonts.load(f,g.t+gBody(g).slice(0,4000))))}catch(e){}
+  const P=gzLay(g),im=[],foot=P.length>1?g.t:T.name;
+  const b=await pdfFromCanvases(P.map((_,i)=>({width:PW,height:PH,toBlob(cb,...a){const c=gzPage(P,i,foot);c.toBlob(q=>{c.width=c.height=0;if(q&&i<6)im.push(q);cb(q)},...a)}})),g.t);
+  return {b,im,n:P.length}}
+function gzFree(){if(GZ)for(const u of GZ.u)URL.revokeObjectURL(u)}
+function gzOpen(id){const g=gGet(id);if(!g||g.game)return;if(ed)commitEd();closeStMenu();gzFree();GZ={id,b:null,u:[],fn:`guia-${slug(g.t)}.pdf`};panel.dataset.mode='gz';panel.dataset.vref='';
+  panel.innerHTML=`<div class="ph"><b style="font-size:20px">Compartir la guía</b><button class="ibtn" data-close aria-label="Cerrar">${ic('x')}</button></div><div class="gzim" id="gzim" aria-busy="true"></div><p class="small gzst" id="gzst" role="status">Preparando…</p>
+  <div class="dzgo"><button class="act go" data-gzgo disabled>${ic('share')}Enviar PDF</button><button class="act" data-gzdl disabled>Descargar</button></div>`;
+  panel.classList.add('open');panel.scrollTop=0;gzRender(g)}
+async function gzRender(g){const Z=GZ;let R=null;try{R=await gzMake(g)}catch(e){console.error(e)}
+  if(GZ!==Z||panel.dataset.mode!=='gz')return;const box=$('#gzim'),st=$('#gzst');if(!box)return;box.removeAttribute('aria-busy');if(!R){st.textContent='No se pudo crear el PDF';return}
+  Z.b=R.b;Z.u=R.im.map(q=>URL.createObjectURL(q));box.innerHTML=Z.u.map((u,i)=>`<img src="${u}" alt="${i+1} / ${R.n}">`).join('');
+  const mb=R.b.size/1048576;st.textContent=L3(pl(R.n,'página','páginas'),R.n+(R.n===1?' page':' pages'),R.n+' str.')+' · '+(LANG==='en'?mb.toFixed(1):mb.toFixed(1).replace('.',','))+' MB';
+  panel.querySelectorAll('[data-gzgo],[data-gzdl]').forEach(q=>q.disabled=false)}
+async function gzDl(){const Z=GZ;if(!Z||!Z.b)return;if(!DL)return toast('Aquí no se pueden descargar archivos');try{await DL.save({filename:Z.fn,data:Z.b});toast('PDF descargado')}catch(e){toast('No se pudo descargar')}}
+async function gzGo(){const Z=GZ;if(!Z||!Z.b)return;const f=new File([Z.b],Z.fn,{type:'application/pdf'});
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==='AbortError')return}
+  return gzDl()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gz],[data-gzgo],[data-gzdl]');if(!b||!T)return;e.stopPropagation();const d=b.dataset;if(d.gz)return gzOpen(d.gz);if(d.gzgo!=null)return gzGo();return gzDl()},true);
 
 /* ---------- v9.77.0: copia de toda la app ----------
    Un solo archivo JSON con DB entera (viajes, perfil, lista de vida, puntos frecuentes), los ajustes y cada foto una sola vez.
